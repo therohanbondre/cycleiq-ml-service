@@ -1,0 +1,245 @@
+"""
+CycleIQ ML Service
+FastAPI service for hormone level detection from test strip images
+"""
+
+from fastapi import FastAPI, UploadFile, File, HTTPException, Request
+from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+import logging
+import os
+from dotenv import load_dotenv
+
+from app.models.color_detector import ColorDetector
+from app.schemas.analysis import AnalysisResponse
+
+# Load environment variables
+load_dotenv()
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+# Create FastAPI app
+app = FastAPI(
+    title="CycleIQ ML Service",
+    description="Hormone level detection from LH/FSH test strips",
+    version="0.2.3",
+)
+
+# Add CORS middleware - allow all origins (must be first middleware)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Global exception handler to ensure CORS headers on error responses
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    logger.error(
+        "Unhandled request error: %s",
+        exc,
+        exc_info=(type(exc), exc, exc.__traceback__),
+    )
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "Internal server error"},
+    )
+
+# Initialize color detector
+color_detector = None
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+
+
+async def _read_image_upload(file: UploadFile) -> bytes:
+    if file.content_type and not file.content_type.startswith("image/"):
+        raise HTTPException(status_code=400, detail="File must be an image")
+
+    contents = await file.read(MAX_UPLOAD_BYTES + 1)
+    if not contents:
+        raise HTTPException(status_code=400, detail="Image file is empty")
+    if len(contents) > MAX_UPLOAD_BYTES:
+        raise HTTPException(status_code=413, detail="Image file exceeds the 10 MB limit")
+    return contents
+
+
+def _build_analysis_response(result: dict) -> AnalysisResponse:
+    return AnalysisResponse(
+        test_result=result["test_result"],
+        hormone_level=result.get("hormone_level"),
+        hormone_range=result.get("hormone_range"),
+        model_confidence=result.get("model_confidence", 0.0),
+        image_quality_flag=result.get("image_quality_flag", "INVALID"),
+        analysis_status=result.get("analysis_status", "COMPLETED"),
+        analysis_error=result.get("analysis_error"),
+        error_type=result.get("error_type"),
+        error=result.get("error"),
+        debug=result.get("debug"),
+    )
+
+
+@app.on_event("startup")
+async def startup_event():
+    """Initialize ML model on startup"""
+    global color_detector
+    try:
+        logger.info("Loading color detection model...")
+        color_detector = ColorDetector()
+        logger.info("Color detection model loaded successfully")
+    except Exception as e:
+        logger.error(f"Failed to load model: {e}")
+
+
+@app.get("/health")
+async def health_check():
+    """Health check endpoint"""
+    if color_detector is None:
+        raise HTTPException(status_code=503, detail="Model not loaded")
+    return {
+        "status": "healthy",
+        "service": "cycleiq-ml-prod",
+        "version": "0.1.0",
+        "model_loaded": True,
+    }
+
+
+@app.post("/analyze", response_model=AnalysisResponse)
+async def analyze_test_strip(
+    file: UploadFile = File(...),
+    hormone_type: str = "LH",
+):
+    """
+    Analyze a test strip image to extract hormone levels
+
+    Args:
+        file: Test strip image file
+        hormone_type: "LH" or "FSH" for hormone-specific threshold mapping (default: "LH")
+
+    Returns:
+        Analysis results with hormone level, range, and confidence score
+    """
+    if color_detector is None:
+        raise HTTPException(status_code=503, detail="Model not loaded")
+
+    # Validate hormone_type
+    hormone_type = hormone_type.strip().upper()
+    if hormone_type not in ["LH", "FSH"]:
+        raise HTTPException(status_code=400, detail="hormone_type must be 'LH' or 'FSH'")
+
+    try:
+        # Read image file
+        contents = await _read_image_upload(file)
+        logger.info(f"[ANALYZE] File: {file.filename}, Size: {len(contents)} bytes, hormone_type: {hormone_type}")
+
+        # Analyze image
+        logger.info(f"[ANALYZE] Calling color_detector.analyze_image()...")
+        result = color_detector.analyze_image(contents, hormone_type=hormone_type)
+
+        logger.info(f"[ANALYZE] Result keys: {result.keys()}")
+        logger.info(f"[ANALYZE] test_result: {result.get('test_result')}")
+        logger.info(f"[ANALYZE] hormone_level: {result.get('hormone_level')}")
+        logger.info(f"[ANALYZE] model_confidence: {result.get('model_confidence')}")
+        logger.info(f"[ANALYZE] image_quality_flag: {result.get('image_quality_flag')}")
+        logger.info(f"[ANALYZE] analysis_status: {result.get('analysis_status')}")
+
+        response = _build_analysis_response(result)
+
+        logger.info(f"[ANALYZE] ✓ Response built successfully: {response.test_result}")
+        return response
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.exception("[ANALYZE] Analysis failed")
+        raise HTTPException(
+            status_code=500,
+            detail="Analysis failed. Please try again.",
+        ) from e
+
+
+@app.post("/batch-analyze")
+async def batch_analyze(
+    files: list[UploadFile] = File(...),
+    hormone_type: str = "LH",
+):
+    """
+    Analyze multiple test strip images
+
+    Args:
+        files: List of test strip image files
+
+    Returns:
+        List of analysis results
+    """
+    if color_detector is None:
+        raise HTTPException(status_code=503, detail="Model not loaded")
+    hormone_type = hormone_type.strip().upper()
+    if hormone_type not in ["LH", "FSH"]:
+        raise HTTPException(status_code=400, detail="hormone_type must be 'LH' or 'FSH'")
+
+    results = []
+    for file in files:
+        try:
+            contents = await _read_image_upload(file)
+            result = color_detector.analyze_image(contents, hormone_type=hormone_type)
+            response = _build_analysis_response(result)
+            results.append(
+                {
+                    "filename": file.filename,
+                    "status": "FAILED" if result.get("analysis_status") == "FAILED" else "COMPLETED",
+                    "data": response.model_dump(),
+                }
+            )
+        except HTTPException as e:
+            results.append(
+                {"filename": file.filename, "status": "FAILED", "error": e.detail}
+            )
+        except Exception:
+            logger.exception(f"Batch analysis error for {file.filename}")
+            results.append(
+                {
+                    "filename": file.filename,
+                    "status": "FAILED",
+                    "error": "Analysis failed. Please try again.",
+                }
+            )
+
+    return {"results": results}
+
+
+@app.get("/info")
+async def model_info():
+    """Get information about the loaded model"""
+    if color_detector is None:
+        raise HTTPException(status_code=503, detail="Model not loaded")
+
+    return color_detector.get_model_info()
+
+
+@app.get("/")
+async def root():
+    """Root endpoint"""
+    return {
+        "service": "CycleIQ ML Service",
+        "version": "0.1.0",
+        "endpoints": {
+            "health": "/health",
+            "analyze": "/analyze (POST)",
+            "batch_analyze": "/batch-analyze (POST)",
+            "info": "/info",
+        },
+    }
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(
+        "app.main:app",
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", 8000)),
+        reload=os.getenv("ENVIRONMENT") == "development",
+    )

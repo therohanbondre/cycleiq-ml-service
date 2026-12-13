@@ -1,0 +1,13 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+python-multipart==0.0.6
+pydantic==2.5.3
+pydantic-settings==2.1.0
+Pillow==10.1.0
+numpy==1.26.4
+opencv-python-headless==4.9.0.80
+scikit-image==0.22.0
+tensorflow==2.15.0
+scipy==1.12.0
+boto3==1.34.0
+python-dotenv==1.0.0
