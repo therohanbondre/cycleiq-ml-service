@@ -44,17 +44,22 @@ class ColorDetector:
         self.validator = CassetteValidator()
         logger.info("ColorDetector v2.0.2 initialized (original resolution line detection)")
 
-    def analyze_image(self, image_bytes: bytes, hormone_type: str = "LH") -> Dict:
+    def analyze_image(self, image_bytes: bytes, hormone_type: str = "LH", req_id: str = "?") -> Dict:
         """
-        Analyze a test strip image and return hormone level
+        Analyze a test strip image and return hormone level.
 
         Args:
             image_bytes: Image file bytes
-            hormone_type: Either "LH" or "FSH" for different threshold mappings
+            hormone_type: Either "LH" or "FSH"
+            req_id: Optional request ID for log correlation
 
         Returns:
             Dictionary with hormone_level (mIU/mL), range, and confidence
         """
+        import time
+        _t = time.perf_counter
+        t_start = _t()
+
         try:
             # Load image
             with Image.open(io.BytesIO(image_bytes)) as opened_image:
@@ -62,25 +67,26 @@ class ColorDetector:
                     raise ValueError(f"Image exceeds the {MAX_IMAGE_PIXELS}-pixel limit")
                 image = ImageOps.exif_transpose(opened_image).convert("RGB")
                 image_array = np.asarray(image, dtype=np.float32) / 255.0
+            t_load = _t()
+            logger.debug(f"[{req_id}] decode={int((t_load-t_start)*1000)}ms  size={image.width}x{image.height}")
 
-            # STEP 0: Cassette extraction (Strip Testbench, see Strip Testbench/NOTES.md).
-            # Straightens the cassette and crops it to the framing the line reader was tuned
-            # on. If extraction is not confident it returns the photo unchanged, so the rest
-            # of this function behaves exactly as before.
+            # STEP 0: Cassette extraction
             step0_status = None
             if image_array.ndim == 3 and image_array.shape[2] == 3:
                 extraction = extract_cassette(np.array(image))
                 step0_status = extraction.status
-                logger.info(f"STEP 0: Cassette extraction -> {extraction.status} ({extraction.reason})")
+                logger.debug(f"[{req_id}] STEP0 cassette={extraction.status} t={int((_t()-t_load)*1000)}ms")
                 if extraction.status == "extracted":
                     image_array = extraction.image_rgb.astype(np.float32) / 255.0
+            t_step0 = _t()
 
             # STEP 1: CASSETTE VALIDATION SKIPPED (direct image processing mode)
-            logger.info("STEP 1: Skipping cassette validation (direct processing mode)...")
+            logger.debug(f"[{req_id}] STEP1 skipped")
 
             # STEP 2: Validate image quality
-            logger.info("STEP 2: Assessing image quality...")
             quality_flag, quality_score = self._assess_image_quality(image_array)
+            t_quality = _t()
+            logger.debug(f"[{req_id}] STEP2 quality={quality_flag} t={int((t_quality-t_step0)*1000)}ms")
             if quality_flag != "GOOD":
                 return {
                     "test_result": "INVALID",
@@ -99,35 +105,24 @@ class ColorDetector:
                 }
 
             # STEP 3: ORIENTATION CHECK SKIPPED (direct processing mode)
-            logger.info("STEP 3: Skipping orientation check (direct processing mode)...")
             analysis_image = image_array
 
-            # NOTE: Skip 224x224 preprocessing for line detection
-            # 224x224 letterboxing destroys the original aspect ratio and line positioning
-            # For tall narrow strips (LH/FSH), this causes line detection to fail completely
-            # Line detection works better on original resolution
-
-            # STEP 4: Image normalization - DIRECT RESIZE (no letterboxing)
-            # Load raw image, convert to grayscale, directly resize to 100×400
-            logger.info("STEP 4: Image processing (direct resize, no letterboxing)...")
-
+            # STEP 4: Image normalization — DIRECT RESIZE to 100×400
+            # (No letterboxing — preserves line positions for tall narrow strips)
             if len(analysis_image.shape) == 3:
                 gray = cv2.cvtColor((analysis_image * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32)
             else:
                 gray = analysis_image
 
-            logger.info(f"Grayscale image: {gray.shape}, range: {gray.min():.1f}-{gray.max():.1f}")
-
-            # Direct resize to 100×400 (no aspect ratio preservation, no letterboxing)
             normalized_strip = cv2.resize(gray, (100, 400), interpolation=cv2.INTER_LINEAR)
-            logger.info(f"Resized directly to 100×400 (no letterboxing), range: {normalized_strip.min():.1f}-{normalized_strip.max():.1f}")
-
-            # Create minimal reading_roi for compatibility with _extract_three_lines
             reading_roi = {"x": 0, "y": 0, "w": 100, "h": 400}
+            t_norm = _t()
+            logger.debug(f"[{req_id}] STEP4 norm t={int((t_norm-t_quality)*1000)}ms")
 
             # STEP 5: Extract all 3 lines (T, R, C) from normalized strip
-            logger.info("STEP 5: Detecting and extracting T, R, C lines...")
             lines_info = self._extract_three_lines(normalized_strip, reading_roi)
+            t_lines = _t()
+            logger.debug(f"[{req_id}] STEP5 lines t={int((t_lines-t_norm)*1000)}ms")
 
             if lines_info is None or 'control_line' not in lines_info:
                 # Capture partial detection debug info even on failure
@@ -166,11 +161,9 @@ class ColorDetector:
                     "debug": partial_debug if partial_debug else None,
                 }
 
-            # STEP 5b: Control-line check (ADDED 2026-11-02). The C check inside
-            # _extract_three_lines() can never fail (peak floored at 1.5, check is < 1.5),
-            # so faces and other non-strip photos came back VALID with a level.
+            # STEP 5b: Control-line check
             c_ok, c_check = self._control_line_present(normalized_strip)
-            logger.info(f"STEP 5b: Control-line check -> {'OK' if c_ok else 'FAILED'} {c_check}")
+            logger.debug(f"[{req_id}] STEP5b control={'OK' if c_ok else 'FAIL'}")
             if not c_ok:
                 return {
                     "test_result": "INVALID",
@@ -185,15 +178,11 @@ class ColorDetector:
                     "debug": {"control_line_check": c_check},
                 }
 
-            # STEP 5c: Retake when the lines can't be read (ADDED 2026-11-05). If step 0 could not
-            # find the cassette, the lines are read at fixed positions on the photo as it is. When R
-            # or T then measures lighter than the gap paper (below 0), the "paper" band is sitting on
-            # something dark (a line, a shadow, the background), so the reading is unreliable. Strong
-            # positives came back Not Detected this way (testbench #04; a /scan photo on Nov 5).
+            # STEP 5c: Retake when lines can't be read
             raw_peaks = lines_info.get("raw_peaks", {})
             raw_r, raw_t = raw_peaks.get("reference"), raw_peaks.get("test")
             if step0_status == "fallback" and raw_r is not None and raw_t is not None and (raw_r < 0 or raw_t < 0):
-                logger.info(f"STEP 5c: Lines unreadable -> retake (cassette not found, raw R={raw_r:.2f}, raw T={raw_t:.2f})")
+                logger.debug(f"[{req_id}] STEP5c unreadable raw_r={raw_r:.2f} raw_t={raw_t:.2f}")
                 return {
                     "test_result": "INVALID",
                     "hormone_level": None,
@@ -207,66 +196,37 @@ class ColorDetector:
                     "debug": {"step0": step0_status, "raw_r": raw_r, "raw_t": raw_t},
                 }
 
-            # STEP 6: Calculate hormone level based on T vs R line darkness
-            logger.info("STEP 6: Calculating hormone level from T/R darkness comparison...")
+            # STEP 6: Calculate hormone level
             hormone_level = None
             hormone_range = None
             confidence = 0.0
 
             try:
-                logger.info(f"[BEFORE CALC] lines_info keys: {lines_info.keys() if isinstance(lines_info, dict) else 'N/A'}")
-                if isinstance(lines_info, dict):
-                    logger.info(f"[BEFORE CALC] T darkness: {lines_info.get('test_line', {}).get('darkness')}, R darkness: {lines_info.get('reference_line', {}).get('darkness')}, relative_darkness: {lines_info.get('relative_darkness')}")
-
                 hormone_level, hormone_range, confidence = self._calculate_hormone_level_from_darkness(
                     lines_info, quality_score, hormone_type
                 )
-                logger.info(f"Hormone calc succeeded: level={hormone_level}, range={hormone_range}, conf={confidence}")
+                t_calc = _t()
+                logger.debug(f"[{req_id}] STEP6 level={hormone_level} range={hormone_range} t={int((t_calc-t_lines)*1000)}ms")
             except Exception as e:
-                logger.warning(f"Hormone calculation failed: {e}, using fallback")
-                logger.exception(f"Full exception traceback:")
+                logger.warning(f"[{req_id}] Hormone calc failed: {e}")
 
             # CRITICAL: If we have lines detected, ALWAYS return a result
             is_valid = False
-            logger.info(f">>> CHECKPOINT 1: lines_info type={type(lines_info)}, has control_line={'control_line' in lines_info if isinstance(lines_info, dict) else 'NOT DICT'}")
-            logger.info(f">>> CHECKPOINT 2: hormone_level={hormone_level}, type={type(hormone_level)}, is None={hormone_level is None}")
-
             if isinstance(lines_info, dict) and 'control_line' in lines_info:
-                logger.info("✓✓✓ Control line found - marking as VALID")
                 is_valid = True
-
-                # FIXED 2026-09-18: Do NOT apply fallback values when hormone_level is None (RD < 1.0)
-                # When RD < 1.0, it means no clear hormone signal (T line not visible enough)
-                # Return None to indicate "Not Detected" instead of creating a fake minimum value
-                # If hormone_level is None, keep it as None - no fallback to 7.5 or 12.5
-                if hormone_level is None:
-                    logger.info("✓✓✓ No hormone detected (RD < 1.0) - keeping hormone_level=None")
-                    logger.info(f"✓✓✓ Test is VALID (control line found) but hormone_level=None (not detected)")
-            else:
-                logger.warning(f">>> NO CONTROL LINE: lines_info dict={isinstance(lines_info, dict)}, keys={lines_info.keys() if isinstance(lines_info, dict) else 'N/A'}")
-
-            logger.info(f">>> CHECKPOINT 3: Before return: is_valid={is_valid}, test_result={'VALID' if is_valid else 'INVALID'}, hormone_level={hormone_level}")
-
-            # Ensure hormone_level is properly converted (handles numpy types too)
-            logger.info(f">>> CHECKPOINT 4: About to convert hormone_level={hormone_level}, type={type(hormone_level).__name__}, is_valid={is_valid}")
 
             try:
                 if hormone_level is not None:
-                    logger.info(f">>> Converting hormone_level {hormone_level} to float...")
                     hormone_level_final = float(hormone_level)
-                    logger.info(f">>> Converted successfully: {hormone_level_final}")
                 else:
-                    logger.info(f">>> hormone_level is None, setting final to None")
                     hormone_level_final = None
             except (TypeError, ValueError) as e:
-                logger.error(f">>> CONVERSION FAILED: Could not convert hormone_level {hormone_level} (type: {type(hormone_level)}) to float. Error: {e}")
+                logger.warning(f"[{req_id}] level conversion failed: {e}")
                 hormone_level_final = None
 
             try:
                 confidence_final = float(confidence) if confidence is not None else 0.0
-                logger.info(f">>> confidence converted: {confidence_final}")
-            except (TypeError, ValueError) as e:
-                logger.error(f">>> CONFIDENCE CONVERSION FAILED: {e}")
+            except (TypeError, ValueError):
                 confidence_final = 0.0
 
             # Build simple debug info (avoid complex nesting to prevent serialization errors)
@@ -304,7 +264,7 @@ class ColorDetector:
                     logger.error(f"Error building debug info: {e}")
                     debug_info = {"error": str(e)}
 
-            logger.info(f"✓✓✓ FINAL RETURN: test_result={'VALID' if is_valid else 'INVALID'}, hormone_level_final={hormone_level_final}, hormone_range={hormone_range}, confidence_final={confidence_final}")
+            logger.debug(f"[{req_id}] FINAL result={('VALID' if is_valid else 'INVALID')} level={hormone_level_final} range={hormone_range}")
 
             return {
                 "test_result": "VALID" if is_valid else "INVALID",

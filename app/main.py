@@ -8,6 +8,8 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 import logging
 import os
+import time
+import uuid
 from dotenv import load_dotenv
 
 from app.models.color_detector import ColorDetector
@@ -16,9 +18,18 @@ from app.schemas.analysis import AnalysisResponse
 # Load environment variables
 load_dotenv()
 
-# Configure logging
-logging.basicConfig(level=logging.INFO)
+# Configure logging — use WARNING in production to avoid ~100 INFO lines per request
+LOG_LEVEL = os.getenv("LOG_LEVEL", "WARNING").upper()
+logging.basicConfig(level=getattr(logging, LOG_LEVEL, logging.WARNING))
 logger = logging.getLogger(__name__)
+
+# Timing logger always at INFO so we can see performance without all the CV noise
+perf_logger = logging.getLogger("cycleiq.perf")
+perf_logger.setLevel(logging.INFO)
+if not perf_logger.handlers:
+    _h = logging.StreamHandler()
+    _h.setFormatter(logging.Formatter("%(asctime)s [PERF] %(message)s"))
+    perf_logger.addHandler(_h)
 
 # Create FastAPI app
 app = FastAPI(
@@ -112,17 +123,15 @@ async def analyze_test_strip(
     hormone_type: str = "LH",
 ):
     """
-    Analyze a test strip image to extract hormone levels
-
-    Args:
-        file: Test strip image file
-        hormone_type: "LH" or "FSH" for hormone-specific threshold mapping (default: "LH")
-
-    Returns:
-        Analysis results with hormone level, range, and confidence score
+    Analyze a test strip image to extract hormone levels.
+    Each request gets a unique request_id for log correlation.
     """
     if color_detector is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
+
+    # Unique request ID — echoed back in response debug field for log correlation
+    req_id = uuid.uuid4().hex[:8].upper()
+    t0 = time.perf_counter()
 
     # Validate hormone_type
     hormone_type = hormone_type.strip().upper()
@@ -130,29 +139,36 @@ async def analyze_test_strip(
         raise HTTPException(status_code=400, detail="hormone_type must be 'LH' or 'FSH'")
 
     try:
-        # Read image file
+        # Stage 1: Read upload
+        t1 = time.perf_counter()
         contents = await _read_image_upload(file)
-        logger.info(f"[ANALYZE] File: {file.filename}, Size: {len(contents)} bytes, hormone_type: {hormone_type}")
+        t2 = time.perf_counter()
+        perf_logger.info(f"[{req_id}] READ  {len(contents)//1024}KB in {(t2-t1)*1000:.0f}ms  type={hormone_type}")
 
-        # Analyze image
-        logger.info(f"[ANALYZE] Calling color_detector.analyze_image()...")
-        result = color_detector.analyze_image(contents, hormone_type=hormone_type)
+        # Stage 2: Analyze
+        result = color_detector.analyze_image(contents, hormone_type=hormone_type, req_id=req_id)
+        t3 = time.perf_counter()
 
-        logger.info(f"[ANALYZE] Result keys: {result.keys()}")
-        logger.info(f"[ANALYZE] test_result: {result.get('test_result')}")
-        logger.info(f"[ANALYZE] hormone_level: {result.get('hormone_level')}")
-        logger.info(f"[ANALYZE] model_confidence: {result.get('model_confidence')}")
-        logger.info(f"[ANALYZE] image_quality_flag: {result.get('image_quality_flag')}")
-        logger.info(f"[ANALYZE] analysis_status: {result.get('analysis_status')}")
+        perf_logger.info(
+            f"[{req_id}] DONE  total={int((t3-t0)*1000)}ms  "
+            f"analyze={int((t3-t2)*1000)}ms  "
+            f"result={result.get('test_result')}  "
+            f"level={result.get('hormone_level')}"
+        )
+
+        # Inject request ID into debug field
+        if isinstance(result.get("debug"), dict):
+            result["debug"]["request_id"] = req_id
+        elif result.get("debug") is None:
+            result["debug"] = {"request_id": req_id}
 
         response = _build_analysis_response(result)
-
-        logger.info(f"[ANALYZE] ✓ Response built successfully: {response.test_result}")
         return response
 
     except HTTPException:
         raise
     except Exception as e:
+        perf_logger.error(f"[{req_id}] FAIL  {type(e).__name__}: {e}")
         logger.exception("[ANALYZE] Analysis failed")
         raise HTTPException(
             status_code=500,
