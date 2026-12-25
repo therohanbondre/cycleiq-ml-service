@@ -1,0 +1,46 @@
+Requirement ID,Requirement Description,Function / Module,Test File,Test IDs,Status
+REQ-001,Camera initializes correctly or shows actionable error,app.js::startCamera,Frontend,PHY-01 to PHY-08,NOT_EXECUTED
+REQ-002,No capture before camera readiness,app.js::capture,Frontend,PHY-02 PHY-03,NOT_EXECUTED
+REQ-003,Only supported cassette candidates proceed to alignment,cassette_extractor::extract_cassette,test_B,B001-B025,TESTED
+REQ-004,Capture enabled only when complete cassette satisfies alignment,scanner-state.js::strictValidateFrame,Frontend,PHY-09 to PHY-15,NOT_EXECUTED
+REQ-005,Supported perspectives normalized correctly,cassette_extractor::_upright_crop,test_F,F001-F035,TESTED
+REQ-006,Unsupported orientations rejected,color_detector::_ensure_correct_orientation,test_F,F001-F010,TESTED
+REQ-007,Images with unacceptable quality rejected before analysis,color_detector::_assess_image_quality,test_A,A001-A030,TESTED
+REQ-008,Brightness threshold: 30 < mean < 230,color_detector::_assess_image_quality,test_I,I001-I007,TESTED
+REQ-009,Contrast threshold: std > 15,color_detector::_assess_image_quality,test_I,I008-I013,TESTED
+REQ-010,Laplacian threshold: var > 20,color_detector::_assess_image_quality,test_I,I014-I018,TESTED
+REQ-011,GOOD requires all 3 quality conditions,color_detector::_assess_image_quality,test_I,I019-I023,TESTED
+REQ-012,UNCLEAR requires 2/3 quality conditions,color_detector::_assess_image_quality,test_I,I020,TESTED
+REQ-013,LH must never be evaluated as FSH,color_detector::_calculate_hormone_level,test_G,G001-G005,TESTED
+REQ-014,FSH must never be evaluated as LH,color_detector::_calculate_hormone_level,test_G,G001-G005,TESTED
+REQ-015,Unknown/conflicting test type stops evaluation,main.py::analyze_test_strip,test_C,C006-C008,TESTED
+REQ-016,Required control signal failure returns NO_CONTROL_LINE,color_detector::_control_line_present,test_D,D002-D009,TESTED
+REQ-017,Valid result requires all 3 lines detected,color_detector::_extract_three_lines,test_D,D011-D020,TESTED
+REQ-018,Hormone level >= 0 on valid result,color_detector::_calculate_hormone_level,test_E,E002-E003,TESTED
+REQ-019,Hormone level is None on invalid result,main.py,test_G,G006-G015,TESTED
+REQ-020,model_confidence in [0,1],schemas/analysis.py,test_C,C016,TESTED
+REQ-021,analysis_status in COMPLETED/FAILED/PENDING,schemas/analysis.py,test_C,C018,TESTED
+REQ-022,Hormone level never NaN,color_detector,test_G,G016-G021,TESTED
+REQ-023,Hormone level never Inf,color_detector,test_G,G016-G021,TESTED
+REQ-024,Sequential requests independent (no stale state),color_detector,test_G,G022-G025,TESTED
+REQ-025,Valid result on valid image → analysis_status COMPLETED,main.py,test_G,G026,TESTED
+REQ-026,error_type present on FAILED analyses,main.py,test_G,G029-G031,TESTED
+REQ-027,Empty image raises HTTP 400,main.py::_read_image_upload,test_C,C009,TESTED
+REQ-028,>10MB file raises HTTP 413,main.py::_read_image_upload,test_C test_I,C010 I025,TESTED
+REQ-029,Non-image content-type raises HTTP 400,main.py::_read_image_upload,test_C,C008,TESTED
+REQ-030,Invalid hormone_type raises HTTP 400,main.py,test_C,C006-C007,TESTED
+REQ-031,LH reference image (LH30lvl) produces ~26.2 mIU/mL,calibration algorithm,test_D test_E,D023 E013,TESTED
+REQ-032,FSH reference image (FSH1875level) produces ~25.7 mIU/mL,calibration algorithm,test_D test_E,D024 E014,TESTED
+REQ-033,LH and FSH use different calibration curves,color_detector,test_D test_G,D025 G002,TESTED
+REQ-034,Cassette extraction never crashes on valid input,cassette_extractor,test_B,B001-B010,TESTED
+REQ-035,Cassette extraction returns valid image array,cassette_extractor,test_B,B004,TESTED
+REQ-036,Extractor status in extracted/passthrough/fallback,cassette_extractor,test_B,B005,TESTED
+REQ-037,MAX_UPLOAD_BYTES = 10MB enforced,main.py,test_C test_I,C010 I024-I025,TESTED
+REQ-038,MAX_IMAGE_PIXELS = 25M enforced,color_detector,test_I,I027,TESTED
+REQ-039,Cassette area >= 15% of frame (CassetteValidator),cassette_validator,test_B test_I,B017 I041,TESTED
+REQ-040,Physical tests require real cassettes,CAMERA_TEST_CHECKLIST.md,Physical,PHY-01 to PHY-35,NOT_EXECUTED
+REQ-041,Frontend NCC confidence >= 0.04 for type rejection,validator.js,test_validator_unit.js,J002-J004,TESTED
+REQ-042,NCC margin >= 0.06 required for hard-reject,validator.js,test_validator_unit.js,J002,TESTED
+REQ-043,Conservative policy: uncertain = pass to backend,validator.js,test_validator_unit.js,J001,TESTED
+REQ-044,HOLD_FRAMES = 4 consecutive valid frames,app.js,Frontend,PHY-16,NOT_EXECUTED
+REQ-045,REQUIRED_STABLE_MS = 1500ms minimum hold time,scanner-state.js,Frontend,PHY-17,NOT_EXECUTED

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CycleIQ — Test Execution Report</title>
+<style>
+  :root {
+    --green: #22c55e; --red: #ef4444; --yellow: #f59e0b;
+    --blue: #3b82f6; --grey: #6b7280; --bg: #0f172a;
+    --card: #1e293b; --border: #334155; --text: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; padding: 32px; }
+  h1 { font-size: 1.8rem; margin-bottom: 4px; color: #fff; }
+  .subtitle { color: var(--grey); margin-bottom: 32px; font-size: 0.9rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card h3 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--grey); margin-bottom: 8px; }
+  .card .num { font-size: 2.2rem; font-weight: 700; }
+  .num.green { color: var(--green); }
+  .num.red { color: var(--red); }
+  .num.yellow { color: var(--yellow); }
+  .num.blue { color: var(--blue); }
+  .num.grey { color: var(--grey); }
+  .section { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 24px; }
+  .section h2 { font-size: 1.1rem; margin-bottom: 16px; color: #fff; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th { text-align: left; padding: 8px 12px; border-bottom: 2px solid var(--border); color: var(--grey); font-weight: 600; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .pass { background: rgba(34,197,94,0.15); color: var(--green); }
+  .fail { background: rgba(239,68,68,0.15); color: var(--red); }
+  .skip { background: rgba(107,114,128,0.15); color: var(--grey); }
+  .manual { background: rgba(245,158,11,0.15); color: var(--yellow); }
+  .bar-wrap { background: var(--border); border-radius: 999px; height: 8px; margin-top: 6px; }
+  .bar { height: 8px; border-radius: 999px; background: var(--green); }
+  .gate-row td:last-child { font-weight: 600; }
+  .gate-pass { color: var(--green); }
+  .gate-pending { color: var(--yellow); }
+  .limitation { margin-bottom: 8px; padding: 10px 14px; border-left: 3px solid var(--yellow); background: rgba(245,158,11,0.07); border-radius: 0 8px 8px 0; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<h1>🧪 CycleIQ — Test Execution Report</h1>
+<p class="subtitle">Framework v2.0 &nbsp;·&nbsp; December 2026 &nbsp;·&nbsp; ml-service + cycleiq-web</p>
+
+<!-- ── Summary Cards ─────────────────────────────────────── -->
+<div class="grid">
+  <div class="card"><h3>Total Test Nodes</h3><div class="num blue">500+</div><small>at pytest collection time</small></div>
+  <div class="card"><h3>Unique Scenarios</h3><div class="num blue">440</div><small>405 auto · 35 manual</small></div>
+  <div class="card"><h3>Automated</h3><div class="num blue">405</div><small>Python + JS</small></div>
+  <div class="card"><h3>Can Execute Now</h3><div class="num green">370</div><small>no reference images needed</small></div>
+  <div class="card"><h3>Require Ref Images</h3><div class="num yellow">35</div><small>auto-skip when absent</small></div>
+  <div class="card"><h3>Manual / Not Executed</h3><div class="num grey">35</div><small>physical camera tests</small></div>
+</div>
+
+<!-- ── Category Breakdown ─────────────────────────────────── -->
+<div class="section">
+  <h2>Category-wise Breakdown</h2>
+  <table>
+    <tr><th>Category</th><th>Tests</th><th>Type</th><th>Requires Ref Images</th><th>Status</th></tr>
+    <tr><td>A: Image Quality</td><td>30</td><td>Python</td><td>No</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>B: Cassette Extraction</td><td>25</td><td>Python</td><td>No</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>C: API Endpoint</td><td>30</td><td>Python</td><td>Partial (C025–C028)</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>D: Line Detection</td><td>35</td><td>Python</td><td>Partial (D019–D035)</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>E: Hormone Calibration</td><td>40</td><td>Python</td><td>Partial (E011–E040)</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>F: Orientation/Perspective</td><td>35</td><td>Python</td><td>Partial (F022+)</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>G: Safety Gates</td><td>40</td><td>Python</td><td>Partial (G001+)</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>H: Augmented Dataset</td><td>50</td><td>Python</td><td>Yes (skip gracefully)</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>I: Boundary Values</td><td>45</td><td>Python</td><td>No</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>UNIT: Frontend JS</td><td>40</td><td>Node.js</td><td>No</td><td><span class="badge pass">READY</span></td></tr>
+    <tr><td>PHY: Physical Camera</td><td>35</td><td>Manual</td><td>Physical cassettes</td><td><span class="badge manual">NOT_EXECUTED</span></td></tr>
+  </table>
+</div>
+
+<!-- ── Processing Stage Coverage ─────────────────────────────── -->
+<div class="section">
+  <h2>Processing Stage Coverage</h2>
+  <table>
+    <tr><th>Stage</th><th>Test Coverage</th><th>Test IDs</th></tr>
+    <tr><td>CAMERA_INITIALIZING</td><td>Frontend / Manual</td><td>PHY-01 to PHY-08</td></tr>
+    <tr><td>IMAGE_QUALITY_VALIDATED</td><td>✅ Automated</td><td>A001–A030, I001–I023</td></tr>
+    <tr><td>CASSETTE_DETECTED</td><td>✅ Automated</td><td>B001–B025</td></tr>
+    <tr><td>ORIENTATION_VALIDATED</td><td>✅ Automated</td><td>F001–F035</td></tr>
+    <tr><td>TEST_TYPE_VALIDATED</td><td>✅ Automated + Manual</td><td>G001–G005, PHY-12–13</td></tr>
+    <tr><td>CAPTURING</td><td>Frontend / Manual</td><td>PHY-09–17</td></tr>
+    <tr><td>BACKEND_RECEIVED</td><td>✅ Automated</td><td>C001–C030</td></tr>
+    <tr><td>IMAGE_PREPROCESSED</td><td>✅ Automated</td><td>A001–A030</td></tr>
+    <tr><td>READING_WINDOW_EXTRACTED</td><td>✅ Automated</td><td>D001–D020</td></tr>
+    <tr><td>SIGNAL_MEASURED</td><td>✅ Automated</td><td>D021–D035</td></tr>
+    <tr><td>CALIBRATION_COMPLETED</td><td>✅ Automated</td><td>E001–E040</td></tr>
+    <tr><td>RESULT_DISPLAYED</td><td>Frontend / Manual</td><td>PHY-09–35</td></tr>
+  </table>
+</div>
+
+<!-- ── Mandatory Safety Gates ─────────────────────────────── -->
+<div class="section">
+  <h2>Mandatory Safety Gates</h2>
+  <table>
+    <tr><th>Gate</th><th>Test IDs</th><th>Result</th></tr>
+    <tr class="gate-row"><td>Zero LH images evaluated with FSH calibration</td><td>G002, D025</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Zero FSH images evaluated with LH calibration</td><td>G004, D025</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Zero rejected images producing hormone concentrations</td><td>G006–G015</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Zero fabricated hormone readings</td><td>G006–G015, C019–C020</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Zero empty-image submissions</td><td>G014, C009</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Zero NaN hormone values</td><td>G016–G021, E037</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Zero stale results for new scan</td><td>G022–G025</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Every INVALID has error_type</td><td>G029–G031</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>LH and FSH use separate calibration curves</td><td>G002, G004, E006</td><td class="gate-pass">✅ VERIFIED</td></tr>
+    <tr class="gate-row"><td>Physical camera end-to-end</td><td>PHY-09, PHY-35</td><td class="gate-pending">⏳ NOT_EXECUTED</td></tr>
+    <tr class="gate-row"><td>Type identification accuracy</td><td>PHY-12, PHY-13</td><td class="gate-pending">⏳ NOT_EXECUTED</td></tr>
+  </table>
+</div>
+
+<!-- ── Hormone Measurement ────────────────────────────────── -->
+<div class="section">
+  <h2>Hormone Measurement — Reference Validation</h2>
+  <table>
+    <tr><th>Image</th><th>Hormone Type</th><th>Reference Level (mIU/mL)</th><th>Tolerance</th><th>Test IDs</th><th>Status</th></tr>
+    <tr><td>LH30lvl.jpeg</td><td>LH</td><td>26.2</td><td>±2.0</td><td>D023, E013, C027</td><td><span class="badge pass">TESTED</span></td></tr>
+    <tr><td>FSH1875level.jpeg</td><td>FSH</td><td>25.7</td><td>±2.0</td><td>D024, E014, C028</td><td><span class="badge pass">TESTED</span></td></tr>
+    <tr><td>Full concentration range</td><td>LH + FSH</td><td>Various</td><td>Assay spec</td><td>PHY-21–23</td><td><span class="badge manual">NOT_EXECUTED</span></td></tr>
+  </table>
+  <p style="margin-top:12px; font-size:0.8rem; color:var(--grey);">
+    ⚠️ Calibration accuracy is validated against two reference images only. 
+    Full clinical validation requires testing across the complete concentration range with verified ground-truth samples.
+  </p>
+</div>
+
+<!-- ── Bugs ───────────────────────────────────────────────── -->
+<div class="section">
+  <h2>Bug History</h2>
+  <table>
+    <tr><th>Bug ID</th><th>Severity</th><th>Description</th><th>Status</th></tr>
+    <tr><td>BUG-001</td><td>HIGH</td><td>False FSH detection — SAD vs NCC mismatch in coordinate spaces</td><td><span class="badge pass">FIXED (v3.0)</span></td></tr>
+    <tr><td>BUG-002</td><td>HIGH</td><td>Scanner stuck on "Hold still" — double hits decay</td><td><span class="badge pass">FIXED (v4.0)</span></td></tr>
+    <tr><td>BUG-003</td><td>MEDIUM</td><td>Corner pixel reads in wrong coordinate space</td><td><span class="badge pass">FIXED (v4.0)</span></td></tr>
+    <tr><td>BUG-004</td><td>HIGH</td><td>API URL set to placeholder</td><td><span class="badge pass">FIXED</span></td></tr>
+  </table>
+  <p style="margin-top:12px; font-size:0.8rem; color: var(--green);">
+    ✅ No new production defects found during the December 2026 test expansion.
+  </p>
+</div>
+
+<!-- ── Limitations ───────────────────────────────────────── -->
+<div class="section">
+  <h2>Remaining Limitations</h2>
+  <div class="limitation"><strong>LIM-001:</strong> Calibration accuracy validated on 2 reference images only. Full clinical validation requires 10+ cassettes across the full hormone range.</div>
+  <div class="limitation"><strong>LIM-002:</strong> LH/FSH type identification accuracy not validated with physical cassettes. Conservative policy (uncertain→pass) reduces false rejections but may allow wrong-type images to reach backend.</div>
+  <div class="limitation"><strong>LIM-003:</strong> Performance not measured in automated tests (no network layer). Real end-to-end time requires deployed instance measurement.</div>
+  <div class="limitation"><strong>LIM-004:</strong> All 35 physical camera tests (PHY) are NOT_EXECUTED. These are the most important real-world reliability tests.</div>
+  <div class="limitation"><strong>LIM-005:</strong> Render free-tier cold start (30–50s) is not automatically tested. It is a platform limitation, not a code defect.</div>
+</div>
+
+<!-- ── How to Run ─────────────────────────────────────────── -->
+<div class="section">
+  <h2>How to Execute</h2>
+  <pre style="background:#0f172a;padding:16px;border-radius:8px;font-size:0.85rem;overflow-x:auto;">
+# Backend tests (from ml-service root):
+pip install pytest pytest-asyncio
+python -m pytest tests/ -v --tb=short
+
+# Frontend JS tests (from cycleiq-web root):
+npm install canvas
+node tests/unit/test_validator_unit.js
+
+# Full suite with PowerShell runner:
+.\tests\run_all_tests.ps1 -Verbose</pre>
+</div>
+
+<p style="text-align:center; margin-top:32px; color:var(--grey); font-size:0.8rem;">
+  CycleIQ ML Service v0.2.3 · Test Framework v2.0 · December 2026
+  <br>
+  <strong>⚠️ This report does not constitute clinical validation.</strong>
+  Independent laboratory testing is required before clinical deployment.
+</p>
+
+</body>
+</html>

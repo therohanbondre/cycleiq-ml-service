@@ -1,0 +1,15 @@
+Failure Stage,Rejection Code,Trigger Condition,User Message,Hormone Calc Executed,Capture Permitted,Test IDs
+BACKEND_RECEIVED,PAYLOAD_INVALID,undecodable or non-RGB payload,Image could not be decoded. Please retake the photo.,NO,NO,SG-27 SG-33 SG-34
+CASSETTE_DETECTED,CASSETTE_INCOMPLETE,extractor aspect outside 2.9–4.2,Place the complete test strip inside the rectangular guide.,NO,NO,SG-05 SG-06
+ORIENTATION_VALIDATED,WRONG_ORIENTATION,extractor flipped OR tilt > 30 deg,Incorrect strip orientation. Rotate the strip into the correct position.,NO,NO,SG-11 SG-13
+IMAGE_QUALITY_VALIDATED,IMAGE_BLURRY,Laplacian var below whole/label/window floors,Image is blurry. Hold the camera steady and focus on the strip.,NO,NO,SG-18 SG-19 SG-20
+IMAGE_QUALITY_VALIDATED,TOO_BRIGHT,mean luminance > 235 OR saturated > 10%,Too much brightness. Reduce the light or disable the flash.,NO,NO,SG-21
+IMAGE_QUALITY_VALIDATED,TOO_DARK,mean luminance < 30,Insufficient lighting. Move to a brighter area.,NO,NO,SG-22
+IMAGE_QUALITY_VALIDATED,GLARE_SHADOW,window glare > 18% OR shadow > 25% OR window lum outside 45–245,Remove glare or shadow from the test strip.,NO,NO,SG-14 SG-15 SG-23 SG-24
+TEST_TYPE_VALIDATED,LABELS_INVALID,C/R/T ink missing on left / wrong order / mirrored right,Keep C, R and T on the left side and LH Test on the right.,NO,NO,SG-01 SG-02 SG-03 SG-04 SG-12
+TEST_TYPE_VALIDATED,WRONG_TEST_TYPE (frontend),confident NCC mismatch vs scanner mode,FSH test strip detected. You are using the LH scanner. Please switch to the FSH scanner.,NO,NO,SG-25 SG-26 (frontend gate)
+TEST_TYPE_VALIDATED,UNKNOWN_TEST_TYPE (frontend),UNKNOWN or low-confidence classification or missing templates,Unknown test strip. Please use a CycleIQ LH or FSH cassette.,NO,NO,SG-27 SG-28 (frontend gate)
+SIGNAL_MEASURED,NO_CONTROL_LINE,paper/thin control-line checks fail (existing gate),We couldn't read the lines on this strip clearly. Please retake the photo.,NO,NO,SG-16
+CALIBRATION_COMPLETED,CALIBRATION_UNAVAILABLE,calibration method/config missing,Calibration configuration is unavailable. Result withheld.,NO,NO,SG-40 structure
+READY_TO_CAPTURE,STALE_PERMISSION,validation older than 600 ms TTL,Cassette moved — validation no longer valid. Hold still and try again.,NO,NO,SG-29 SG-30 SG-38
+CAPTURING,FRAME_MISMATCH,captured frame luminance differs > 40 from validated frame,Cassette moved — validation no longer valid. Hold still and try again.,NO,NO,SG-32

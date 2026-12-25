@@ -78,18 +78,24 @@ async def _read_image_upload(file: UploadFile) -> bytes:
 
 
 def _build_analysis_response(result: dict) -> AnalysisResponse:
-    return AnalysisResponse(
-        test_result=result["test_result"],
-        hormone_level=result.get("hormone_level"),
-        hormone_range=result.get("hormone_range"),
-        model_confidence=result.get("model_confidence", 0.0),
-        image_quality_flag=result.get("image_quality_flag", "INVALID"),
-        analysis_status=result.get("analysis_status", "COMPLETED"),
-        analysis_error=result.get("analysis_error"),
-        error_type=result.get("error_type"),
-        error=result.get("error"),
-        debug=result.get("debug"),
-    )
+    payload = {
+        "test_result": result["test_result"],
+        "hormone_level": result.get("hormone_level"),
+        "hormone_range": result.get("hormone_range"),
+        "model_confidence": result.get("model_confidence", 0.0),
+        "image_quality_flag": result.get("image_quality_flag", "INVALID"),
+        "analysis_status": result.get("analysis_status", "COMPLETED"),
+        "analysis_error": result.get("analysis_error"),
+        "error_type": result.get("error_type"),
+        "error": result.get("error"),
+        "debug": result.get("debug"),
+    }
+    # Structured strict-gate failure fields (schema allows extra keys).
+    for key in ("valid", "status", "failure_stage", "rejection_reason",
+                "user_message", "all_failures"):
+        if key in result:
+            payload[key] = result[key]
+    return AnalysisResponse(**payload)
 
 
 @app.on_event("startup")

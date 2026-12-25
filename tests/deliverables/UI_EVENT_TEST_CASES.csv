@@ -1,0 +1,75 @@
+TestID,Category,Scenario,Expected Outcome,Verification Point
+EV-001,Definitions,CAMERA_INITIALIZING event defined,Exact title/message/policies present,events.js EVENT_DEFS
+EV-002,Definitions,CAMERA_PERMISSION_DENIED defined,Exact copy + help action,events.js
+EV-003,Definitions,CAMERA_UNAVAILABLE defined,Exact copy + retryCamera action,events.js
+EV-004,Definitions,NO_CASSETTE defined,Exact copy grey severity,events.js
+EV-005,Definitions,INCOMPLETE_CASSETTE defined,Exact copy orange,events.js
+EV-006,Definitions,OUTSIDE_GUIDE defined,Exact copy orange,events.js
+EV-007,Definitions,CASSETTE_TOO_CLOSE defined,Exact copy orange,events.js
+EV-008,Definitions,CASSETTE_TOO_FAR defined,Exact copy orange,events.js
+EV-009,Definitions,INVALID_ORIENTATION defined,Exact copy red blocks calc,events.js
+EV-010,Definitions,EXCESSIVE_TILT defined,Exact copy orange,events.js
+EV-011,Definitions,MULTIPLE_CASSETTES defined,Exact copy orange,events.js
+EV-012,Definitions,CASSETTE_OBSTRUCTED defined,Exact copy orange,events.js
+EV-013,Definitions,IMAGE_BLURRY defined,Exact copy orange blocks calc,events.js
+EV-014,Definitions,MOTION_BLUR defined,Exact copy orange,events.js
+EV-015,Definitions,IMAGE_TOO_BRIGHT defined,Exact copy orange toggleFlash action,events.js
+EV-016,Definitions,IMAGE_TOO_DARK defined,Exact copy orange toggleFlash action,events.js
+EV-017,Definitions,GLARE_DETECTED defined,Exact copy orange,events.js
+EV-018,Definitions,SHADOW_DETECTED defined,Exact copy orange,events.js
+EV-019,Definitions,LOW_CONTRAST defined,Exact copy orange,events.js
+EV-020,Definitions,EXCESSIVE_BACKGROUND defined,Exact copy orange,events.js
+EV-021,Definitions,CRT_NOT_VISIBLE defined,Exact copy red blocks calc,events.js
+EV-022,Definitions,CRT_WRONG_SIDE defined,Exact copy red blocks calc,events.js
+EV-023,Definitions,CRT_WRONG_ORDER defined,Exact copy orange,events.js
+EV-024,Definitions,READING_WINDOW_NOT_VISIBLE defined,Exact copy red,events.js
+EV-025,Definitions,READING_WINDOW_BLURRY defined,Exact copy orange,events.js
+EV-026,Definitions,ASSAY_SIGNALS_UNREADABLE defined,Exact copy red,events.js
+EV-027,Definitions,REQUIRED_CONTROL_FAILED defined,Exact copy red retake action,events.js
+EV-028,Definitions,TEST_LABEL_UNREADABLE defined,Exact copy orange,events.js
+EV-029,Definitions,WRONG_TEST_TYPE_FSH defined,Exact copy red switchTest action,events.js
+EV-030,Definitions,WRONG_TEST_TYPE_LH defined,Exact copy red switchTest action,events.js
+EV-031,Definitions,UNKNOWN_TEST_TYPE defined,Exact copy red,events.js
+EV-032,Definitions,CLASSIFICATION_CONFLICT defined,Exact copy orange,events.js
+EV-033,Definitions,STABILIZING defined,Orange guide capture disabled,events.js
+EV-034,Definitions,READY_TO_CAPTURE defined,Green guide capture enabled only here,events.js
+EV-035,Definitions,CAPTURING defined,Purple processing capture disabled,events.js
+EV-036,Definitions,IMAGE_CAPTURED defined,Purple processing,events.js
+EV-037,Definitions,CAPTURE_VALIDATING defined,Purple processing,events.js
+EV-038,Definitions,IMAGE_PREPROCESSING defined,Purple processing,events.js
+EV-039,Definitions,UPLOADING defined,Purple processing,events.js
+EV-040,Definitions,BACKEND_PROCESSING defined,Purple honest general stage,events.js
+EV-041,Definitions,RESULT_READY defined,Green success auto-display,events.js
+EV-042,Definitions,NETWORK_OFFLINE defined,Exact copy red retry action,events.js
+EV-043,Definitions,API_TIMEOUT defined,Exact copy red retry action,events.js
+EV-044,Definitions,BACKEND_UNAVAILABLE defined,Exact copy red retry action,events.js
+EV-045,Definitions,CAPTURE_FAILED defined,Exact copy red retake action,events.js
+EV-046,Definitions,CAPTURE_VALIDATION_FAILED defined,Red with actual validation detail,events.js
+EV-047,Definitions,SIGNAL_MEASUREMENT_FAILED defined,Exact copy red retake,events.js
+EV-048,Definitions,CALIBRATION_UNAVAILABLE defined,Exact copy red help action,events.js
+EV-049,Definitions,INVALID_API_RESPONSE defined,Exact copy red retry,events.js
+EV-050,Definitions,ANALYSIS_CANCELLED defined,Grey retake action,events.js
+EV-051,Definitions,ANALYSIS_WAIT_5S defined,Exact slow-analysis copy,events.js
+EV-052,Definitions,ANALYSIS_WAIT_15S defined,Exact slow-analysis copy + cancel,events.js
+EV-053,Definitions,ANALYSIS_WAIT_30S defined,Exact slow-analysis copy + cancel,events.js
+EV-STRUCT-01,Structure,All events carry mandated fields,title/message/severity/icon/color/captureAllowed/calculationAllowed/suggestedAction/processingState,events.js
+EV-CAP-01,Capture policy,Only READY_TO_CAPTURE enables capture,No other event sets captureAllowed true,events.js enumeration
+EV-CALC-01..11,Calculation policy,Rejection events block calculation,calculationAllowed false on orientation/blur/brightness/CRT/wrong-type/control/network/timeout/capture failures,events.js
+EV-COL-ALL,Colours,Colour matches severity per event,grey/orange/red/green/purple hex mapping consistent,events.js enumeration
+EV-COL-KEY-01..12,Colours,Key state colours,Wrong type and orientation red; darkness and stabilizing orange; ready and result green; capturing/uploading/analysing purple; camera init and cancelled grey,events.js
+EV-ICON-01,Accessibility,Icon accompanies every colour,No colour-only signalling,events.js
+EV-PRIO-01..09,Priority,Simultaneous failure resolution,Wrong type outranks blur; no-cassette outranks darkness; guide outranks orientation; CRT outranks blur; camera permission outranks wrong type; empty resolves null,resolvePrimaryEvent
+EV-DEBOUNCE-01..07,Debounce,Live-frame flicker suppressed,First frame waits; identical repeats suppressed; persisted event commits; red/grey/purple commit immediately; 400ms window; toast dedupe defined,events.js manager
+EV-WIRE-S01..S20,Wiring,scanner-state emits event codes,All live failure/success codes present with real check paths,scanner-state.js
+EV-WIRE-A01..A21,Wiring,app.js emits event codes,All processing/failure/camera codes present on real pipeline paths,app.js
+EV-WIRE-LOAD-01,Wiring,events.js loads before state/app scripts,Script order verified,index.html
+EV-WIRE-PROC-01..02,Wiring,Capture pipeline starts/stops progress tracking,startAnalysisProgress called at capture; stopAnalysisProgress on every terminal path,app.js
+EV-SLOW-01..12,Slow analysis,5s/15s/30s thresholds cancel retry stale guard,Thresholds defined; cancel aborts controller; retry uses stored validated blob; duplicate requests prevented; stale scan-ID response ignored; retake resets session; 60s deadline,app.js
+EV-BE-01..07,Backend mapping,error_type maps to honest UI events,NO_CONTROL_LINE→REQUIRED_CONTROL_FAILED; line failures→SIGNAL_MEASUREMENT_FAILED; quality→CAPTURE_VALIDATION_FAILED; ANALYSIS_FAILED→INVALID_API_RESPONSE; invalid result never renders hormone,events.js + app.js
+EV-BTN-01..05,Capture button,State management,Event manager mirrors capture policy; interaction-level disable; handler-level freshness guard; visual disabled style,events.js scanner-state.js app.js style.css
+EV-HELP-01..05,Help screen,Ten-step guide present,Steps 1/8/10 exact; assay reading-time not invented,index.html
+EV-A11Y-01..03,Accessibility,Live region and labels,aria-live polite; role=status; icon aria-labels,index.html
+EV-BANNER-01..02,Layout,Top banner preserved,LH instruction text and dynamic subtitle element intact,index.html
+EV-SWITCH-01..03,Scanner switching,LH/FSH switch updates guidance,Banner text switches; switchTest resets scanner state,app.js
+EV-INV-01..04,Invariant,No success caption while failing,Old caption removed; Perfect Alignment only on all-pass; any failure revokes permission; processing events never enable capture,scanner-state.js events.js
+K01..K08,Backend contract,Backend mapping and payload,Frontend mapping contains backend taxonomy; failure payload carries status/valid/hormone null/failure_stage/rejection_reason/user_message/all_failures; stages are pipeline stages; messages actionable; schema enums preserved; success emits no failure fields; script load order,ml-service/tests/test_K_event_mapping.py

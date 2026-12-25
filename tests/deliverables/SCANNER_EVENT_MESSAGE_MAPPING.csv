@@ -1,0 +1,54 @@
+eventCode,title,message,severity,icon,borderColor,captureAllowed,calculationAllowed,suggestedAction,processingState,sourcePath
+CAMERA_INITIALIZING,Starting camera...,Please wait while we prepare your camera.,grey,⏳,#8a8a8a,false,false,null,CAMERA_INITIALIZING,app.js::startCamera
+CAMERA_PERMISSION_DENIED,Camera access required,Allow camera access in your browser settings to scan your test strip.,red,🚫,#e0533d,false,false,help,CAMERA_INITIALIZING,app.js::startCamera catch
+CAMERA_UNAVAILABLE,Camera unavailable,Make sure your camera is connected and not being used by another application.,red,📷,#e0533d,false,false,retryCamera,CAMERA_INITIALIZING,app.js::startCamera catch/play error
+NO_CASSETTE,Position your test strip,Place the complete test strip inside the rectangular guide.,grey,🔲,#8a8a8a,false,false,null,CASSETTE_DETECTED,scanner-state::_checkCassettePresence
+INCOMPLETE_CASSETTE,Strip not fully visible,Move the camera back until the entire strip fits inside the guide.,orange,🔲,#ffc446,false,false,null,ALIGNMENT_VALIDATED,scanner-state::_checkCorners
+OUTSIDE_GUIDE,Incorrect alignment,Place all four corners of the strip inside the rectangular guide.,orange,📐,#ffc446,false,false,null,ALIGNMENT_VALIDATED,scanner-state::_checkEdges
+CASSETTE_TOO_CLOSE,Move camera back,Keep the entire test strip visible inside the rectangle.,orange,↩️,#ffc446,false,false,null,ALIGNMENT_VALIDATED,reserved (coverage heuristic)
+CASSETTE_TOO_FAR,Move camera closer,Bring the camera closer until the strip markings are clearly visible.,orange,↪️,#ffc446,false,false,null,ALIGNMENT_VALIDATED,reserved (coverage heuristic)
+INVALID_ORIENTATION,Incorrect strip orientation,Rotate the strip so C, R and T are on the left and the test label is on the right.,red,🔄,#e0533d,false,false,null,ORIENTATION_VALIDATED,scanner-state::_checkOrientation; backend flipped/tilt
+EXCESSIVE_TILT,Straighten your test strip,Keep the strip straight and aligned with the rectangular guide.,orange,📏,#ffc446,false,false,null,ORIENTATION_VALIDATED,backend strict gate tilt
+MULTIPLE_CASSETTES,Multiple test strips detected,Scan only one test strip at a time.,orange,⧉,#ffc446,false,false,null,CASSETTE_DETECTED,reserved (extractor largest-region policy)
+CASSETTE_OBSTRUCTED,Test strip partially covered,Remove your fingers or any objects covering the strip.,orange,✋,#ffc446,false,false,null,ALIGNMENT_VALIDATED,reserved (coverage heuristic)
+IMAGE_BLURRY,Image is blurry,Hold your phone steady and allow the camera to focus on the test strip.,orange,🌫️,#ffc446,false,false,null,IMAGE_QUALITY_VALIDATED,scanner-state::_checkBrightness; backend blur floors
+MOTION_BLUR,Camera movement detected,Keep your phone and test strip still.,orange,🎬,#ffc446,false,false,null,IMAGE_QUALITY_VALIDATED,scanner-state::_checkMovement
+IMAGE_TOO_BRIGHT,Too much brightness,Reduce the lighting or turn off the flash.,orange,☀️,#ffc446,false,false,toggleFlash,IMAGE_QUALITY_VALIDATED,scanner-state::_checkBrightness; backend mean/saturation
+IMAGE_TOO_DARK,Insufficient lighting,Move to a well-lit area and scan again.,orange,🌙,#ffc446,false,false,toggleFlash,IMAGE_QUALITY_VALIDATED,scanner-state::_checkBrightness; backend mean
+GLARE_DETECTED,Reflection detected,Adjust the camera angle to remove glare from the reading window.,orange,✨,#ffc446,false,false,null,IMAGE_QUALITY_VALIDATED,window-light glare fraction
+SHADOW_DETECTED,Shadow detected,Move your phone or light source to remove the shadow.,orange,🌥️,#ffc446,false,false,null,IMAGE_QUALITY_VALIDATED,window-light shadow fraction
+LOW_CONTRAST,Strip not clearly visible,Place the strip on a plain non-reflective background.,orange,◐,#ffc446,false,false,null,IMAGE_QUALITY_VALIDATED,reserved (backend contrast floor exists)
+EXCESSIVE_BACKGROUND,Adjust strip position,Move closer while keeping the entire strip inside the guide.,orange,🔍,#ffc446,false,false,null,ALIGNMENT_VALIDATED,scanner-state presence-with-background branch
+CRT_NOT_VISIBLE,C/R/T markings not visible,Make sure the printed C, R and T markings are clearly visible on the left side.,red,🔤,#e0533d,false,false,null,TEST_TYPE_VALIDATED,scanner-state::_checkCRTMarkings; backend label ink
+CRT_WRONG_SIDE,Incorrect strip direction,Rotate the strip so C, R and T appear on the left.,red,🔁,#e0533d,false,false,null,TEST_TYPE_VALIDATED,backend mirrored-labels check
+CRT_WRONG_ORDER,Incorrect strip orientation,Position the strip according to the C/R/T markings shown on the screen.,orange,↕️,#ffc446,false,false,null,TEST_TYPE_VALIDATED,backend label order check
+READING_WINDOW_NOT_VISIBLE,Reading window not visible,Ensure the entire reading window is visible and unobstructed.,red,🪟,#e0533d,false,false,null,READING_WINDOW_EXTRACTED,window-light washout; backend window lum max
+READING_WINDOW_BLURRY,Unable to read test lines,Refocus the camera on the reading window.,orange,🎯,#ffc446,false,false,null,READING_WINDOW_EXTRACTED,backend window blur floor
+ASSAY_SIGNALS_UNREADABLE,Test lines not clearly visible,Improve lighting remove glare and hold the camera steady.,red,🧪,#e0533d,false,false,null,SIGNAL_MEASURED,reserved (C gate covers hard failure)
+REQUIRED_CONTROL_FAILED,Invalid test,The required control signal could not be verified. Follow the test kit instructions before testing again.,red,⛔,#e0533d,false,false,retake,SIGNAL_MEASURED,backend NO_CONTROL_LINE
+TEST_LABEL_UNREADABLE,Unable to identify test strip,Make sure the printed LH Test or FSH Test label is clearly visible.,orange,🏷️,#ffc446,false,false,null,TEST_TYPE_VALIDATED,scanner-state missing templates/validator
+WRONG_TEST_TYPE_FSH,FSH test strip detected,You are using the LH scanner. Please switch to the FSH scanner.,red,🔀,#e0533d,false,false,switchTest,TEST_TYPE_VALIDATED,scanner-state::_checkTestType
+WRONG_TEST_TYPE_LH,LH test strip detected,You are using the FSH scanner. Please switch to the LH scanner.,red,🔀,#e0533d,false,false,switchTest,TEST_TYPE_VALIDATED,scanner-state::_checkTestType
+UNKNOWN_TEST_TYPE,Unrecognized test strip,Use a supported CycleIQ test strip and keep its printed label visible.,red,❓,#e0533d,false,false,null,TEST_TYPE_VALIDATED,scanner-state UNKNOWN/low-confidence
+CLASSIFICATION_CONFLICT,Unable to verify test type,Reposition the strip and scan again.,orange,⚖️,#ffc446,false,false,null,TEST_TYPE_VALIDATED,scanner-state tied votes
+STABILIZING,Almost ready!,Hold your phone steadily while we verify the test strip.,orange,🕒,#ffc446,false,true,null,STABILIZING,scanner-state stability accumulation
+READY_TO_CAPTURE,Perfect Alignment!,Your test strip is ready. Tap the capture button.,green,✓,#3ecf6e,true,true,null,READY_TO_CAPTURE,scanner-state all-pass + stability
+CAPTURING,Capturing your test strip...,Please hold your phone steadily.,purple,📸,#7c5cff,false,true,null,CAPTURING,app.js executeCaptureAndAnalyse entry
+IMAGE_CAPTURED,Image captured successfully!,Please wait while we prepare your image for analysis.,purple,🖼️,#7c5cff,false,true,null,IMAGE_CAPTURED,app.js STEP 1 completion
+CAPTURE_VALIDATING,Verifying captured image...,We are checking image quality and test type.,purple,🔎,#7c5cff,false,true,null,CAPTURE_VALIDATED,app.js STEP 3 entry
+IMAGE_PREPROCESSING,Preparing your image...,We are preparing the test strip image for analysis.,purple,🧾,#7c5cff,false,true,null,IMAGE_PREPROCESSED,app.js STEP 4 entry
+UPLOADING,Uploading your test image...,Please keep this screen open.,purple,⬆️,#7c5cff,false,true,null,SUBMITTING,app.js STEP 5 dispatch
+BACKEND_PROCESSING,Analysing your test strip...,Please wait while we process your LH or FSH test.,purple,🧬,#7c5fff,false,true,null,BACKEND_RECEIVED,app.js single-response honest general stage
+ANALYSIS_WAIT_5S,Please wait,Your test is being analysed.,purple,⏱️,#7c5cff,false,true,null,BACKEND_RECEIVED,app.js elapsed 5s threshold
+ANALYSIS_WAIT_15S,Still analysing,This is taking longer than usual. Please keep this screen open.,purple,⏱️,#7c5cff,false,true,cancel,BACKEND_RECEIVED,app.js elapsed 15s threshold
+ANALYSIS_WAIT_30S,Still processing your test,You may cancel if needed.,purple,⏳,#7c5cff,false,true,cancel,BACKEND_RECEIVED,app.js elapsed 30s threshold
+RESULT_READY,Your test result is ready!,Analysis completed successfully.,green,✓,#3ecf6e,false,true,null,RESULT_READY,app.js::showResult VALID path
+NETWORK_OFFLINE,No internet connection,Connect to the internet and retry your analysis.,red,📡,#e0533d,false,false,retry,SUBMITTING,app.js::handleApiError NETWORK_ERROR
+API_TIMEOUT,Analysis timed out,Check your internet connection and try again.,red,⌛,#e0533d,false,false,retry,SUBMITTING,app.js::handleApiError TIMEOUT
+BACKEND_UNAVAILABLE,Service temporarily unavailable,Please try again shortly.,red,🛠️,#e0533d,false,false,retry,BACKEND_RECEIVED,handleApiError HTTP_503/5xx
+CAPTURE_FAILED,Unable to capture image,Reposition the strip and try capturing again.,red,🚫,#e0533d,false,false,retake,CAPTURING,handleApiError toBlob/empty/413; black frame
+CAPTURE_VALIDATION_FAILED,Captured image is not suitable,Backend/frontend validation failure detail is shown with the instruction.,red,⚠️,#e0533d,false,false,retake,CAPTURE_VALIDATED,validateCapturedImage reject; backend IMAGE_QUALITY_FAILED
+SIGNAL_MEASUREMENT_FAILED,Unable to read test signals,Make sure the reading window is clear and retake the image.,red,📉,#e0533d,false,false,retake,SIGNAL_MEASURED,backend THREE_LINE/LINES_UNREADABLE
+CALIBRATION_UNAVAILABLE,Unable to calculate result,A reliable hormone measurement could not be generated.,red,🧮,#e0533d,false,false,help,CALIBRATION_COMPLETED,backend CALIBRATION_UNAVAILABLE
+INVALID_API_RESPONSE,Unable to retrieve result,Retry the analysis. No result has been generated.,red,❗,#e0533d,false,false,retry,BACKEND_VALIDATED,handleApiError generic/4xx; backend ANALYSIS_FAILED
+ANALYSIS_CANCELLED,Analysis cancelled,Capture a new image when you are ready.,grey,✖️,#8a8a8a,false,false,retake,IDLE,app.js::cancelAnalysis

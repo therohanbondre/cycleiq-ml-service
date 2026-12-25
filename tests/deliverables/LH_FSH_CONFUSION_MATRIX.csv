@@ -1,0 +1,27 @@
+Predicted\Actual,LH_Actual,FSH_Actual,UNKNOWN_Actual
+LH_Predicted,TP_LH (correct LH detection),FP_LH (FSH misidentified as LH),FP_LH_unknown
+FSH_Predicted,FP_FSH (LH misidentified as FSH),TP_FSH (correct FSH detection),FP_FSH_unknown
+UNKNOWN_Predicted,FN_LH (LH missed),FN_FSH (FSH missed),TN_unknown
+
+NOTES:
+"The confusion matrix above is a template. Actual counts require physical cassette testing."
+"Frontend type identification is conservative: confident=false → UNKNOWN (not rejected)"
+"Backend accepts hormone_type parameter directly — it does not independently identify type"
+"Cassette extractor validates strip shape but does not read LH/FSH label"
+
+AVAILABLE AUTOMATED EVIDENCE:
+"Test G002: LH image run as LH → known level; run as FSH → different level"
+"Test G004: FSH image run as FSH → known level; run as LH → different level"
+"This confirms separate calibration curves are applied"
+
+REQUIRED FOR FULL MATRIX:
+"Minimum 10 physical LH cassettes photographed in LH scanner mode"
+"Minimum 10 physical FSH cassettes photographed in FSH scanner mode"
+"5 LH cassettes photographed in FSH scanner mode"
+"5 FSH cassettes photographed in LH scanner mode"
+"Test NCC confidence scores for each"
+
+CURRENT STATUS:
+"Type identification: NOT_VALIDATED (requires physical cassettes)"
+"Calibration accuracy: PARTIALLY_VALIDATED (2 reference images only)"
+"Cross-calibration prevention: VALIDATED (G001–G005)"

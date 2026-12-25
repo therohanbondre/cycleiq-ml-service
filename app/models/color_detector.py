@@ -13,6 +13,7 @@ from scipy import ndimage
 from typing import Dict, Tuple, Optional
 from app.models.cassette_validator import CassetteValidator
 from app.models.cassette_extractor import extract_cassette
+from app.models.strict_gate import StrictGate, gate_failure_response
 
 logger = logging.getLogger(__name__)
 MAX_IMAGE_PIXELS = 25_000_000
@@ -42,6 +43,7 @@ class ColorDetector:
         self.model_version = "2.0.2"  # Skip preprocessing for line detection
         self.input_size = (224, 224)
         self.validator = CassetteValidator()
+        self.strict_gate = StrictGate()
         logger.info("ColorDetector v2.0.2 initialized (original resolution line detection)")
 
     def analyze_image(self, image_bytes: bytes, hormone_type: str = "LH", req_id: str = "?") -> Dict:
@@ -72,6 +74,7 @@ class ColorDetector:
 
             # STEP 0: Cassette extraction
             step0_status = None
+            extraction = None
             if image_array.ndim == 3 and image_array.shape[2] == 3:
                 extraction = extract_cassette(np.array(image))
                 step0_status = extraction.status
@@ -177,6 +180,22 @@ class ColorDetector:
                     "error": "We couldn't find a test strip in this photo. Please retake it with the strip inside the yellow box.",
                     "debug": {"control_line_check": c_check},
                 }
+
+            # STEP 5b-STRICT: backend validation gate (logical AND, no scoring).
+            # Runs BEFORE hormone calculation. Any failure returns a structured
+            # INVALID payload with hormone_level=None, so
+            # _calculate_hormone_level_from_darkness() is never invoked.
+            gate_src = extraction.image_rgb if (
+                extraction is not None
+                and getattr(extraction, "status", None) == "extracted"
+            ) else np.array(image)
+            gate_result = self.strict_gate.validate(gate_src, extraction)
+            logger.debug(
+                f"[{req_id}] STEP5b-strict ok={gate_result.ok} "
+                f"failures={[f['code'] for f in gate_result.failures]}"
+            )
+            if not gate_result.ok:
+                return gate_failure_response(gate_result)
 
             # STEP 5c: Retake when lines can't be read
             raw_peaks = lines_info.get("raw_peaks", {})
