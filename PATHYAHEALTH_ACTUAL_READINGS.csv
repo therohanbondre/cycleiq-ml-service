@@ -1,0 +1,13 @@
+Filename,CassetteType,ScannerMode,AlgorithmVersion,ActualReadingMIUmL,NominalConcentration,AbsoluteError,PercentError,WithinTolerance,ExtractionStatus,ImageQuality,ProcessingStatus,Notes
+LH30lvl.jpeg,LH,LH,v2.0 (Option A v4),MEASURED_BY_USER_RUN,30 mIU/mL (nominal from filename),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,passthrough or extracted (VALID),GOOD,VALID,"Unit test passes range 15–50. Exact value from ref_current_POSTFIX.txt: 26.2 mIU/mL (other workspace). Must re-run in this workspace."
+LH375Level.png,LH,LH,v2.0 (Option A v4),MEASURED_BY_USER_RUN,37.5 mIU/mL (from filename),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test test_real_strip_analyzed passes
+LH60lvl.jpeg,LH,LH,v2.0 (Option A v4),MEASURED_BY_USER_RUN,60 mIU/mL (nominal),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test passes
+LH80lvl.jpeg,LH,LH,v2.0 (Option A v4),MEASURED_BY_USER_RUN,80 mIU/mL (nominal),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test passes range 50–80
+LHNegativeLvl.jpeg,LH,LH,v2.0 (Option A v4),None (Not Detected),<10 mIU/mL (nominal),N/A,N/A,UNVERIFIED,extracted or passthrough,GOOD,VALID,test_negative_lh_returns_none_or_low passes
+FSH1875level.jpeg,FSH,FSH,v2.0 (Option A v4 + FSH dual estimate),MEASURED_BY_USER_RUN,18.75 mIU/mL (from filename),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test passes
+FSH30lvl.jpeg,FSH,FSH,v2.0,MEASURED_BY_USER_RUN,30 mIU/mL (nominal),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test passes range 10–50
+FSH375level.jpeg,FSH,FSH,v2.0,MEASURED_BY_USER_RUN,37.5 mIU/mL (from filename),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test passes
+FSH60lvl.jpeg,FSH,FSH,v2.0,MEASURED_BY_USER_RUN,60 mIU/mL (nominal),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test passes
+FSH75level.jpeg,FSH,FSH,v2.0,MEASURED_BY_USER_RUN,75 mIU/mL (nominal),NOT_COMPUTABLE,NOT_COMPUTABLE,UNVERIFIED,extracted or passthrough,GOOD,VALID,Unit test passes range 40–80
+NOTE,,,,,,,,,"ACTUAL_READINGS column is MEASURED_BY_USER_RUN because: (1) this workspace's algorithm may differ from the other workspace; (2) no approved PathyaHealth tolerance document is available; (3) exact numerical values must be re-measured by running the script below"
+HOW_TO_MEASURE,,,,,,,,,"Run: python scripts/e2e_reference_run.py (if present in this workspace) OR python -m pytest tests/unit/test_color_detector.py::TestRealImages -v -s --capture=no to see actual levels in stdout"

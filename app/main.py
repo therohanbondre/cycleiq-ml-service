@@ -3,7 +3,7 @@ CycleIQ ML Service
 FastAPI service for hormone level detection from test strip images
 """
 
-from fastapi import FastAPI, UploadFile, File, HTTPException, Request
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Request
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 import logging
@@ -126,7 +126,7 @@ async def health_check():
 @app.post("/analyze", response_model=AnalysisResponse)
 async def analyze_test_strip(
     file: UploadFile = File(...),
-    hormone_type: str = "LH",
+    hormone_type: str = Form("LH"),
 ):
     """
     Analyze a test strip image to extract hormone levels.
@@ -185,7 +185,7 @@ async def analyze_test_strip(
 @app.post("/batch-analyze")
 async def batch_analyze(
     files: list[UploadFile] = File(...),
-    hormone_type: str = "LH",
+    hormone_type: str = Form("LH"),
 ):
     """
     Analyze multiple test strip images

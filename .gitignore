@@ -1,0 +1,86 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ── Virtual environments ──────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.env
+.env.local
+.env.*.local
+
+# ── Secrets / credentials ────────────────────────────────
+*.secret
+*.key
+*.pem
+credentials.json
+secrets.json
+*.token
+
+# ── Patient data / private reference images ──────────────
+patient_data/
+private_images/
+# Reference strips are kept for reproducibility; actual patient scans are not
+# Test Strips/  <-- kept intentionally; contains only lab reference strips
+
+# ── Test artefacts ────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+*.xml
+!PYTHON_FINAL_RESULTS.xml
+!PYTHON_TEST_RESULTS.xml
+!PYTHON_TEST_RESULTS_AFTER_FIX.xml
+
+# ── Temporary / generated runtime files ──────────────────
+*.tmp
+*.temp
+fc_*.txt
+run_tests*.py
+run_tests*.txt
+diag_*.py
+diag_*.txt
+final_check*.py
+final_check*.txt
+fc_git*.py
+fc_git*.txt
+
+# ── Python caches ─────────────────────────────────────────
+*.pyc
+*.pyo
+app/__pycache__/
+app/models/__pycache__/
+app/schemas/__pycache__/
+tests/__pycache__/
+
+# ── OS artefacts ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / editor ─────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*~
+
+# ── Logs ─────────────────────────────────────────────────
+*.log
+logs/
