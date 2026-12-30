@@ -1,0 +1,61 @@
+CycleIQ Frontend — Node.js Unit Test Results
+============================================================
+
+STATUS: NOT_EXECUTED in this session
+Shell execution is blocked in the Kiro workspace (untrusted folder).
+
+The JavaScript unit test files are located in:
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\cycleiq-web\tests\unit\
+
+Files:
+  tests/unit/test_validator_unit.js       — 44 unit tests (regionLum, brightFraction, laplacianVar, NCC, inkDensity, inkRowExtent, threshold logic)
+  tests/unit/test_strict_gate_unit.js     — 43 tests (AND gate, capture disabled by default, TTL, stability constants, rejection messages)
+  tests/unit/test_event_system_unit.js    — ~100 tests (event definitions, priority, debounce, wiring, aria)
+
+Historical results (from tests/test_reports/ in that workspace):
+  frontend_validator_POSTFIX.txt    — 44/44 tests PASS
+  frontend_strictgate_POSTFIX.txt   — 43/43 tests PASS
+  frontend_event_POSTFIX.txt        — varies by run
+
+To execute these tests:
+
+  # From: C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\cycleiq-web
+
+  node tests/unit/test_validator_unit.js
+  node tests/unit/test_strict_gate_unit.js
+  node tests/unit/test_event_system_unit.js
+
+Prerequisites:
+  npm install canvas   # required by test_validator_unit.js
+  node --version       # must be >= 16
+
+Expected output format (per test file):
+  ✅ [A001] regionLum uniform grey 128
+  ✅ [A002] regionLum pure white
+  ...
+  ════════════════════════════
+  UNIT TEST SUMMARY
+  Total:   N
+  Passed:  N
+  Failed:  0
+  Pass %:  100.0%
+
+NOTE: The JavaScript tests read the actual cycleiq-web source files from disk.
+Any changes to app.js, scanner-state.js, validator.js, or events.js since the
+last JavaScript test run need to be re-tested. The changes made in the previous
+session (BUG-005 color fix, BUG-011 UNKNOWN cassette rejection, BUG-015 gallery
+image await) affect validator.js and events.js and must be verified by re-running
+the JavaScript suite.
+
+Changes that affect JavaScript tests:
+  1. events.js: BACKEND_PROCESSING color changed from #7c5fff to #7c5cff
+     → test_event_system_unit.js EV-COL check for BACKEND_PROCESSING will now PASS
+     (previously had a special-case exception that is now removed)
+  2. validator.js: UNKNOWN cassette now rejects at capture time
+     → test_strict_gate_unit.js SGF-37 check: "pass, let backend decide" string
+       must NOT appear in STATE (scanner-state.js) — this passes
+     → validator.js now rejects UNKNOWN — no existing test directly checks this
+       in the JavaScript suite but it aligns with the strict gate contract
+  3. app.js: gallery image awaited before canvas draw
+     → no existing JavaScript test covers the gallery image load timing
+============================================================
