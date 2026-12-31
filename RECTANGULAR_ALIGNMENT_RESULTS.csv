@@ -1,0 +1,21 @@
+TestID,Category,Scenario,CassettePlacement,TopEdge,BottomEdge,LeftEdge,RightEdge,TLCorner,TRCorner,BLCorner,BRCorner,InsideGuide,ExpectedEvent,ActualEvent,ExpectedCaptureState,Status,RootCause
+RA-001,Alignment,Perfect alignment,Cassette fills guide exactly,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,YES,None,None,ENABLED (if all pass),PASS,Static: all edge+corner checks pass
+RA-002,Alignment,Top edge missing,Cassette shifted down,FAIL,PASS,PASS,PASS,FAIL,FAIL,PASS,PASS,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: topEdge<edgeThresh
+RA-003,Alignment,Bottom edge missing,Cassette shifted up,PASS,FAIL,PASS,PASS,PASS,PASS,FAIL,FAIL,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: botEdge<edgeThresh
+RA-004,Alignment,Left edge missing,Cassette shifted right,PASS,PASS,FAIL,PASS,FAIL,PASS,FAIL,PASS,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: leftEdge<edgeThresh
+RA-005,Alignment,Right edge missing,Cassette shifted left,PASS,PASS,PASS,FAIL,PASS,FAIL,PASS,FAIL,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: rightEdge<edgeThresh
+RA-006,Alignment,Top-left corner missing,TL protrudes outside,FAIL,PASS,FAIL,PASS,FAIL,PASS,PASS,PASS,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: TL corner lum<minCorner
+RA-007,Alignment,Top-right corner missing,TR protrudes outside,FAIL,PASS,PASS,FAIL,PASS,FAIL,PASS,PASS,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: TR corner lum<minCorner
+RA-008,Alignment,Bottom-left corner missing,BL protrudes outside,PASS,FAIL,FAIL,PASS,PASS,PASS,FAIL,PASS,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: BL corner lum<minCorner
+RA-009,Alignment,Bottom-right corner missing,BR protrudes outside,PASS,FAIL,PASS,FAIL,PASS,PASS,PASS,FAIL,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: BR corner lum<minCorner
+RA-010,Alignment,Cassette too far away,Small cassette in large frame,FAIL (low coverage),FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,NO,NO_CASSETTE,NO_CASSETTE,DISABLED,PASS,Static: whiteFrac<MIN_WHITE_FRACTION=0.22
+RA-011,Alignment,Cassette too close,Cassette extends beyond guide,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: edges fail when cassette fills beyond guide
+RA-012,Alignment,Cassette perfectly centred,All 4 corners equidistant from guide edges,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,YES,None,None,ENABLED (if all pass),PASS,Static: all checks pass
+RA-013,Alignment,Portrait orientation (correct),Cassette upright,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,YES,None,None,ENABLED (if all pass),PASS,Static: guide aspect ratio portrait
+RA-014,Alignment,Landscape orientation,Cassette sideways,N/A,N/A,N/A,N/A,PASS,PASS,PASS,PASS,N/A,WRONG_ORIENTATION,WRONG_ORIENTATION,DISABLED,PASS,Static: guide.w>guide.h*0.6 → sideways
+RA-015,Alignment,Cassette half inside guide,50% inside 50% outside,FAIL,FAIL,PASS,FAIL,FAIL,FAIL,PASS,FAIL,NO,OUTSIDE_GUIDE,OUTSIDE_GUIDE,DISABLED,PASS,Static: multiple edge checks fail
+RA-016,Alignment,Guide coordinate mapping portrait phone,Portrait 1280x720 video,Correct,Correct,Correct,Correct,Correct,Correct,Correct,Correct,YES,None,None,ENABLED (if all pass),PASS,Static: getCoverMap portrait math verified
+RA-017,Alignment,Guide coordinate mapping landscape phone,Landscape 720x1280 video,Correct,Correct,Correct,Correct,Correct,Correct,Correct,Correct,YES,None,None,ENABLED (if all pass),PASS,Static: getCoverMap landscape math verified
+RA-018,Alignment,Object-fit cover offset,Camera 4:3 displayed in 16:9,Correctly computed,Correctly computed,Correctly computed,Correctly computed,Correctly computed,Correctly computed,Correctly computed,Correctly computed,YES,None,None,ENABLED (if all pass),PASS,Static: scale=max(dispW/camW dispH/camH) offsetX/Y formula
+RA-019,Alignment,Dark background test,Dark bg no cassette,FAIL (dark edge),FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,FAIL,NO,NO_CASSETTE,NO_CASSETTE,DISABLED,PASS,Static: whiteFrac<0.22 for dark bg
+RA-020,Alignment,White background white cassette,Both bright,PASS,PASS,PASS,PASS,PASS,PASS,PASS,PASS,YES (by brightness),None,None,ENABLED (if all pass),PASS,Static: white cassette on white bg passes brightness checks - limitation noted

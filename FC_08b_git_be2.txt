@@ -1,0 +1,7 @@
+{
+  "status": "M app/main.py\n?? BACKEND_STARTUP_TEST_RESULTS.csv\n?? CAMERA_WORKFLOW_TEST_RESULTS.csv\n?? CAPTURE_ICON_TEST_RESULTS.csv\n?? FINAL_RUNTIME_TEST_REPORT.md\n?? LH_ACCURACY_REPORT.md\n?? NODE_TEST_RESULTS.txt\n?? PATHYAHEALTH_ACTUAL_READINGS.csv\n?? PYTHON_FINAL_RESULTS.txt\n?? PYTHON_FINAL_RESULTS.xml\n?? PYTHON_TEST_RESULTS.txt\n?? PYTHON_TEST_RESULTS.xml\n?? PYTHON_TEST_RESULTS_AFTER_FIX.txt\n?? PYTHON_TEST_RESULTS_AFTER_FIX.xml\n?? REMAINING_BUGS.md\n?? STRICT_REJECTION_TEST_RESULTS.csv\n?? app/__pycache__/\n?? app/models/__pycache__/\n?? app/schemas/__pycache__/\n?? tests/",
+  "log": "3c4640e Perf: set LOG_LEVEL=WARNING, add per-stage timing, remove verbose checkpoints\n835308a Add Dockerfile back\nd8bd163 Remove Dockerfile to use Python runtime\n08509d9 Initial ml-service",
+  "remote": "origin\thttps://github.com/therohanbondre/cycleiq-ml-service.git (fetch)\norigin\thttps://github.com/therohanbondre/cycleiq-ml-service.git (push)",
+  "branch": "main",
+  "hash": "3c4640ee8510688aabe46a1a1843a80651188629"
+}

@@ -1,0 +1,184 @@
+.......................................F.......FF.F..............F...... [ 18%]
+.......ssss......F....F........ssssssss........s.FF..FF...ssssssssssssss [ 36%]
+ssssssssssss..........sssssssssssssssssssssssss...ssss..sssssss......... [ 54%]
+ssssss.sssss.s........s...ssssssssssssssssssssssssssssssssssssssssssssss [ 73%]
+sssssssss........................F....................F.FF..F.F.FFFFFFFF [ 91%]
+F...FF.ss..........sss...F.....s.                                        [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert 'fallback' in ('passthrough', 'extracted')
+     +  where 'fallback' = ExtractionResult(image_rgb=array([[[220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220],\n        ...,\n   ...gion found', box_points=None, angle=0.0, flipped=False, aspect=None, rectangularity=None, area_fraction=None, debug={}).status
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_B_cassette_extraction.py:118: AssertionError: assert 'fallback' in ('passthrough', 'extracted')
+E   assert False
+------------------------------ Captured log call ------------------------------
+WARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected\nWARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_B_cassette_extraction.py:184: assert False
+E   assert False
+------------------------------ Captured log call ------------------------------
+WARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_B_cassette_extraction.py:195: assert False
+E   assert False
+------------------------------ Captured log call ------------------------------
+WARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_B_cassette_extraction.py:215: assert False
+E   Failed: DID NOT RAISE HTTPException
+---------------------------- Captured stderr call -----------------------------
+2026-12-26 11:42:07,680 [PERF] [B5F45A64] READ  10240KB in 1ms  type=LH
+2026-12-26 11:42:07,680 [PERF] [B5F45A64] DONE  total=1ms  analyze=0ms  result=INVALID  level=None
+------------------------------ Captured log call ------------------------------
+INFO     cycleiq.perf:main.py:152 [B5F45A64] READ  10240KB in 1ms  type=LH
+ERROR    app.models.color_detector:color_detector.py:302 Analysis failed: UnidentifiedImageError
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\color_detector.py", line 67, in analyze_image
+    with Image.open(io.BytesIO(image_bytes)) as opened_image:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\PIL\Image.py", line 3305, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x00000118E4422D90>
+INFO     cycleiq.perf:main.py:158 [B5F45A64] DONE  total=1ms  analyze=0ms  result=INVALID  level=None
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_C_api_endpoint.py:125: Failed: DID NOT RAISE HTTPException
+E   assert 0.0 > 0
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_D_line_detection.py:79: assert 0.0 > 0
+E   ValueError: attempt to get argmin of an empty sequence
+
+During handling of the above exception, another exception occurred:
+E   Failed: _control_line_present raised on small input: attempt to get argmin of an empty sequence
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_D_line_detection.py:121: Failed: _control_line_present raised on small input: attempt to get argmin of an empty sequence
+E   TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_E_hormone_calibration.py:51: TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+E   TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_E_hormone_calibration.py:56: TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+E   AssertionError: assert False
+     +  where False = isinstance(None, (<class 'int'>, <class 'float'>))
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_E_hormone_calibration.py:75: AssertionError: assert False
+E   TypeError: must be real number, not NoneType
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_E_hormone_calibration.py:81: TypeError: must be real number, not NoneType
+E   AssertionError: assert 503 == 413
+     +  where 503 = HTTPException(status_code=503, detail='Model not loaded').status_code
+     +    where HTTPException(status_code=503, detail='Model not loaded') = <ExceptionInfo HTTPException(status_code=503, detail='Model not loaded') tblen=5>.value
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_I_boundary_values.py:229: AssertionError: assert 503 == 413
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_J_strict_gate.py:119: ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+E   AssertionError: IMAGE_QUALITY_FAILED missing from mapping
+    assert '"IMAGE_QUALITY_FAILED"' in '/**\n * CYCLE IQ ù Centralized Scanner Event & Message Manager  v1.0\n *\n * Single source of truth for every user-vi...e, details) {\n  mgr.pendingSince = Date.now() - MESSAGE_DEBOUNCE_MS - 1;\n  updateScannerStatus(code, details);\n};\n'
+C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_K_event_mapping.py:37: AssertionError: IMAGE_QUALITY_FAILED missing from mapping
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_confidence" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+app\main.py:101
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\main.py:101: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\color_detector.py:1184: RuntimeWarning: Mean of empty slice
+    baseline = (band_1.mean() + band_2.mean()) / 2
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:219: RuntimeWarning: Degrees of freedom <= 0 for slice
+    ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:178: RuntimeWarning: invalid value encountered in divide
+    arrmean = um.true_divide(arrmean, div, out=arrmean,
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:211: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\color_detector.py:1187: RuntimeWarning: Mean of empty slice
+    row_means = rw[:, x_start:x_end].mean(axis=1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B010_cassette_already_fills_passthrough_fraction
+FAILED tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B018_red_pixel_count_scales_with_resolution
+FAILED tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B019_elongated_contour_counted_as_line
+FAILED tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B021_multiple_red_lines_all_counted
+FAILED tests/test_C_api_endpoint.py::TestRejections::test_C011_exactly_at_size_limit_accepted
+FAILED tests/test_D_line_detection.py::TestControlLinePresence::test_D005_thin_contrast_positive_for_real_strip
+FAILED tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E002_lh_hormone_level_non_negative
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E003_fsh_hormone_level_non_negative
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E006_lh_and_fsh_produce_different_values
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E007_zero_relative_darkness_gives_finite_value
+FAILED tests/test_I_boundary_values.py::TestFileSizeBoundary::test_I025_one_byte_over_10mb_raises_413
+FAILED tests/test_J_strict_gate.py::TestPrintedLabels::test_SG01_labels_missing_rejected
+FAILED tests/test_J_strict_gate.py::TestPrintedLabels::test_SG03_labels_incorrect_order_rejected
+FAILED tests/test_J_strict_gate.py::TestPrintedLabels::test_SG04_overlay_only_cannot_satisfy_label_check
+FAILED tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG05_aspect_outside_cassette_geometry_rejected
+FAILED tests/test_J_strict_gate.py::TestOrientation::test_SG11_upside_down_rejected
+FAILED tests/test_J_strict_gate.py::TestOrientation::test_SG13_sideways_tilt_rejected
+FAILED tests/test_J_strict_gate.py::TestOrientation::test_SG13_upright_cassette_passes_orientation
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG14_window_washed_out_rejected
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG15_window_obstructed_shadow_rejected
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG16_missing_control_signal_rejected_no_calc
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG17_weak_test_signal_is_not_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG18_whole_cassette_blur_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG19_label_region_blur_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG20_window_blur_reported
+FAILED tests/test_J_strict_gate.py::TestBrightness::test_SG23_glare_on_window_rejected
+FAILED tests/test_J_strict_gate.py::TestBrightness::test_SG24_shadow_on_window_rejected
+FAILED tests/test_K_event_mapping.py::TestEventMapping::test_K01_frontend_mapping_constant_matches_backend_taxonomy
+29 failed, 215 passed, 149 skipped, 11 warnings in 5.83s

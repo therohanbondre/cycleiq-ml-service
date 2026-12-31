@@ -1,0 +1,17 @@
+test_case_id,scenario,verification_target,evidence,status,failure_reason,root_cause
+ALN-01,CSS guide geometry vs JS constants,guide occupies x 29-71% y 10-90% of scan-area,style.css .guide-outline (42%/80% centred) equals 0.29/0.10/0.42/0.80 in app.js scanner-state.js validator.js,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-02,object-fit cover crop mapping,css->camera pixel transform with centred crop offsets,getCoverMap/_getCoverMap/getGuideInCanvas implement max-scale centred-offset inverse mapping,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-03,Constants single-source,guide numbers defined in three modules,identical values found in all three; drift hazard only,VERIFIED_WITH_HAZARD,Future edit in one file breaks mapping silently,Duplicated constants (D11)
+ALN-04,Cassette containment method,true polygon containment not implemented,bright-pixel coverage 0.22 plus edge/corner luminance-ratio patches proxy containment,PARTIAL_COVERAGE,Between-patch protrusions undetected,Proxy-based containment (L1)
+ALN-05,Corner detection,four corner patches with CORNER_MIN_RATIO 0.28/0.30 and inset,scanner-state._checkCorners; validator priority 4,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-06,Edge detection,four edge strips with EDGE_MIN_RATIO 0.30/0.32,scanner-state._checkEdges; validator priority 3,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-07,Boundary just inside guide,capture must enable,near-threshold behaviour depends on illumination; no runtime images available,NOT_EXECUTED,Requires executed camera/reference frames,Terminal blocked
+ALN-08,Boundary just outside guide,capture must disable,same threshold-sensitivity argument as ALN-07,NOT_EXECUTED,Same as ALN-07,Terminal blocked
+ALN-09,Portrait orientation mapping,guide recomputed from offsetWidth/Height each frame,getCoverMap reads live layout every checkAlignment call,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-10,Landscape orientation mapping,same recomputation path,same evidence as ALN-09,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-11,Responsive resize,resize listener logs new mapping; validation uses fresh geometry,app.js resize handler plus per-frame getCoverMap,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-12,Mirrored preview,rear camera not mirrored; no transform applied anywhere in CSS/JS,no mirror handling required for environment camera,VERIFIED_NOT_APPLICABLE,,none
+ALN-13,Device pixel ratio,sampling occurs in camera-pixel canvas space; CSS px used only for geometry,DPR-independent by construction,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-14,Captured image vs guide coordinates,capture canvas is native video frame; validator recomputes guide in that frame's pixel space,capture pipeline draws video at videoWidth x videoHeight; validator getGuideInCanvas,VERIFIED_BY_CODE_INSPEPTION,,none
+ALN-15,Backend geometric containment,extractor supplies box_points/aspect; gate enforces aspect 2.9-4.2 and tilt/flip only,strict_gate._check_geometry uses aspect only,PARTIAL_COVERAGE,Full polygon containment unchecked server-side,Gate limited to aspect evidence
+ALN-16,Frames processed before valid dimensions,tick loop requires readyState>=2 and videoWidth/Height before drawing/checks,app.js checkAlignment early return; scanner-state patched gate same guard,VERIFIED_BY_CODE_INSPEPTION,,none

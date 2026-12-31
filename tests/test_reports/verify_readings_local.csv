@@ -1,0 +1,18 @@
+case,hormone_type,expected,test_result,hormone_level,verified_reference,error_type,type_verified,calc_calls,verdict
+genuine LH30 (LH),LH,VALID,VALID,26.2,26.2,,True,1,PASS
+genuine LH60 (LH),LH,VALID,VALID,46.6,46.6,,True,1,PASS
+genuine FSH30 (FSH),FSH,VALID,VALID,20.9,20.9,,True,1,PASS
+genuine FSH60 (FSH),FSH,VALID,VALID,33.4,33.4,,True,1,PASS
+genuine FSH in LH mode,LH,INVALID,INVALID,,,WRONG_TEST_TYPE,True,0,PASS
+genuine FSH30 in LH mode,LH,INVALID,INVALID,,,WRONG_TEST_TYPE,True,0,PASS
+genuine LH30 in FSH mode,FSH,INVALID,INVALID,,,WRONG_TEST_TYPE,True,0,PASS
+unclassifiable genuine LH80,LH,INVALID,INVALID,,,UNKNOWN_TEST_TYPE,False,0,PASS
+label-unreadable genuine FSH1875,FSH,INVALID,INVALID,,,LABELS_INVALID,True,0,PASS
+unsupported brand chart (LH Calibration Levels.jpeg),LH,INVALID,INVALID,,,UNSUPPORTED_BRAND,False,0,PASS
+unsupported brand chart (FSH30and60.jpeg),LH,INVALID,INVALID,,,UNSUPPORTED_BRAND,False,0,PASS
+unsupported brand chart (FSH test simulation.jpeg),LH,INVALID,INVALID,,,UNSUPPORTED_BRAND,False,0,PASS
+genuine LH30 blurred,LH,INVALID,INVALID,,,IMAGE_QUALITY_FAILED,,0,PASS
+genuine LH30 overexposed,LH,INVALID,INVALID,,,IMAGE_QUALITY_FAILED,,0,PASS
+genuine LH30 upside_down,LH,INVALID,INVALID,,,NO_CONTROL_LINE,,0,PASS
+genuine LH30 partial_crop,LH,INVALID,INVALID,,,UNSUPPORTED_BRAND,False,0,PASS
+template LH labels erased,LH,INVALID,INVALID,,,LABELS_INVALID,True,0,PASS

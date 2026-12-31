@@ -1,0 +1,44 @@
+CMD: git rm -r --cached node_modules
+OUT: rm 'node_modules/.bin/prebuild-install'
+rm 'node_modules/.bin/prebuild-install.cmd'
+rm 'node_modules/.bin/prebuild-install.ps1'
+rm 'node_modules/.bin/rc'
+rm 'node_modules/.bin/rc.cmd'
+rm 'node_modules/.bin/rc.ps1'
+rm 'node_modules/.bin/semver'
+rm 'node_modules/.bin/semver.cmd'
+rm 'node_modules/.bin/
+CMD: git rm --cached NODE_EVENT_RUNTIME.txt
+OUT: rm 'NODE_EVENT_RUNTIME.txt'
+CMD: git rm --cached NODE_EVENT_RUNTIME_ERR.txt
+OUT: rm 'NODE_EVENT_RUNTIME_ERR.txt'
+CMD: git rm --cached NODE_SG_RUNTIME.txt
+OUT: rm 'NODE_SG_RUNTIME.txt'
+CMD: git rm --cached NODE_SG_RUNTIME_ERR.txt
+OUT: rm 'NODE_SG_RUNTIME_ERR.txt'
+CMD: git rm --cached NODE_VALIDATOR_RUNTIME.txt
+OUT: rm 'NODE_VALIDATOR_RUNTIME.txt'
+CMD: git rm --cached NODE_VALIDATOR_RUNTIME_ERR.txt
+OUT: rm 'NODE_VALIDATOR_RUNTIME_ERR.txt'
+CMD: git commit -m Remove node_modules and runtime diagnostics from tracking
+
+.gitignore now excludes node_modules/ and runtime .txt files.
+These were accidentally staged before the .gitignore took effect.
+No source code changes in this commit.
+OUT: [main 5d5f138] Remove node_modules and runtime diagnostics from tracking
+ 449 files changed, 53110 deletions(-)
+ delete mode 100644 NODE_EVENT_RUNTIME.txt
+ delete mode 100644 NODE_EVENT_RUNTIME_ERR.txt
+ delete mode 100644 NODE_SG_RUNTIME.txt
+ delete mode 100644 NODE_SG_RUNTIME_ERR.txt
+ delete mode 1
+CMD: git push origin main
+ERR: To https://github.com/therohanbondre/cycleiq-web.git
+   d5945a6..5d5f138  main -> main
+PUSH OK
+CMD: git log --oneline -4
+OUT: 5d5f138 Remove node_modules and runtime diagnostics from tracking
+d5945a6 Add .gitignore; commit final test reports; node_modules excluded
+e5e8b77 Frontend: centralized event/message manager, strict capture protection, UI event tests
+15b189e Perf: resize image before upload, add scan ID timing, pre-
+CMD: git status --short

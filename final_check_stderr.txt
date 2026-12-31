@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\final_check.py", line 28, in <module>
+    save("FC_01_import_check.txt", out)
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\final_check.py", line 20, in save
+    print(f"  \u2192 {name}")
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2192' in position 2: character maps to <undefined>

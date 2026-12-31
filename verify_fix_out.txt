@@ -1,0 +1,14 @@
+node --check config.js: OK
+node --check validator.js: OK
+node --check events.js: OK
+node --check scanner-state.js: OK
+node --check app.js: OK
+
+Duplicate check after fix:
+  NO DUPLICATES FOUND
+
+CONFIRMED: CAPTURE_PERMISSION_TTL_MS NOT declared in app.js
+CONFIRMED: capturePermissionFresh() present in app.js
+CONFIRMED: CAPTURE_PERMISSION_TTL_MS defined in scanner-state.js
+
+All checks done.

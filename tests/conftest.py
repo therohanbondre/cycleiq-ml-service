@@ -31,8 +31,20 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-# Test Strips folder – two levels up from ml-service
-STRIPS_DIR = ROOT.parents[1] / "Test Strips"
+# Test Strips folder – resolved from any of the known project layouts so the
+# genuine measured PathyaHealth cassettes are always found when present.
+# NOTE: for this conftest file, parents[0]=tests, [1]=ml-service,
+# [2]="Sample code by Claude", [3]="PathyaHealth 2".
+_BASE = Path(__file__).resolve().parents[3]
+_ROOT = Path(__file__).resolve().parents[1]
+_STRIP_CANDIDATES = [
+    _BASE / "Project Test Strip Analyser"
+    / "Project Test Strip Analyser" / "Test Strips",                    # measured set
+    _BASE / "Test Strips",                                             # project-root layout
+    _ROOT.parents[1] / "Test Strips",                                  # repo sibling
+]
+STRIPS_DIR = next((p for p in _STRIP_CANDIDATES if p.exists()),
+                  _STRIP_CANDIDATES[0])
 
 
 # ---------------------------------------------------------------------------
@@ -202,6 +214,31 @@ def strips_dir():
     return STRIPS_DIR
 
 
+# ---------------------------------------------------------------------------
+# Global model initialization
+# Ensures main.color_detector is loaded for the entire test session so that
+# handler-level tests (which call main.analyze_test_strip directly without an
+# HTTP client) never see HTTP 503 "Model not loaded".  This mirrors what
+# TestClient(app) would do through the startup lifecycle event.
+# ---------------------------------------------------------------------------
+
+@pytest.fixture(scope="session", autouse=True)
+def _ensure_model_loaded():
+    """Load the ColorDetector once at session start and restore on teardown."""
+    from app import main
+    from app.models.color_detector import ColorDetector
+
+    # Only initialize if not already loaded (avoids double-init if startup_event ran)
+    _original = main.color_detector
+    if _original is None:
+        main.color_detector = ColorDetector()
+
+    yield
+
+    # Restore original state (None or whatever was there) on session teardown
+    main.color_detector = _original
+
+
 @pytest.fixture(scope="session")
 def lh_strip_bytes(strips_dir):
     p = strips_dir / "LH30lvl.jpeg"
@@ -212,7 +249,10 @@ def lh_strip_bytes(strips_dir):
 
 @pytest.fixture(scope="session")
 def fsh_strip_bytes(strips_dir):
-    p = strips_dir / "FSH1875level.jpeg"
+    # FSH30lvl.jpeg carries independently resolvable printed C/R/T markings;
+    # FSH1875level.jpeg does not (row-score <0.10 in the letter band) and is
+    # therefore a strict-gate rejection fixture, not a reading reference.
+    p = strips_dir / "FSH30lvl.jpeg"
     if p.exists():
         return p.read_bytes()
-    pytest.skip("FSH1875level.jpeg not found in Test Strips/")
+    pytest.skip("FSH30lvl.jpeg not found in Test Strips/")

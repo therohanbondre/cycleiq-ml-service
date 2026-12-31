@@ -1,0 +1,12 @@
+{
+  "https://cycleiq-ml-service-1.onrender.com/health": {
+    "http": 200,
+    "ms": 409,
+    "body": "{\"status\":\"healthy\",\"service\":\"cycleiq-ml-prod\",\"version\":\"0.1.0\",\"model_loaded\":true}"
+  },
+  "https://cycleiq-ml-service-1.onrender.com/": {
+    "http": 200,
+    "ms": 275,
+    "body": "{\"service\":\"CycleIQ ML Service\",\"version\":\"0.1.0\",\"endpoints\":{\"health\":\"/health\",\"analyze\":\"/analyze (POST)\",\"batch_analyze\":\"/batch-analyze (POST)\",\"info\":\"/info\"}}"
+  }
+}

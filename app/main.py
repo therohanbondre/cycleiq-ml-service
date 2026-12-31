@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 import logging
 import os
+import threading
 import time
 import uuid
 from dotenv import load_dotenv
@@ -35,7 +36,7 @@ if not perf_logger.handlers:
 app = FastAPI(
     title="CycleIQ ML Service",
     description="Hormone level detection from LH/FSH test strips",
-    version="0.2.3",
+    version="0.2.4",
 )
 
 # Add CORS middleware - allow all origins (must be first middleware)
@@ -64,6 +65,29 @@ async def global_exception_handler(request: Request, exc: Exception):
 color_detector = None
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 
+_detector_lock = threading.Lock()
+
+
+def _get_detector():
+    """Lazy, thread-safe model init.
+
+    Startup-event initialization can fail (or never run in test contexts and
+    cold workers), which previously surfaced as HTTP 503 for every request.
+    The first request now initializes the detector on demand.
+
+    BUG-001 FIX: The original code called _get_detector() recursively inside
+    the lock, causing infinite recursion on every cold request.  The check
+    must test the module-level ``color_detector`` variable directly.
+    """
+    global color_detector
+    with _detector_lock:
+        if color_detector is None:          # ← was: if _get_detector() is None
+            try:
+                color_detector = ColorDetector()
+            except Exception as e:
+                logger.error("Lazy model init failed: %s", e)
+    return color_detector
+
 
 async def _read_image_upload(file: UploadFile) -> bytes:
     if file.content_type and not file.content_type.startswith("image/"):
@@ -74,12 +98,25 @@ async def _read_image_upload(file: UploadFile) -> bytes:
         raise HTTPException(status_code=400, detail="Image file is empty")
     if len(contents) > MAX_UPLOAD_BYTES:
         raise HTTPException(status_code=413, detail="Image file exceeds the 10 MB limit")
+
+    # Reject undecodable payloads as a client error before any CV stage runs.
+    try:
+        import io as _io
+        from PIL import Image as _PILImage
+        with _PILImage.open(_io.BytesIO(contents)) as _im:
+            _im.verify()
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(status_code=400, detail="Invalid or unreadable image file")
     return contents
 
 
 def _build_analysis_response(result: dict) -> AnalysisResponse:
     payload = {
         "test_result": result["test_result"],
+        # Every response states whether cassette type was actually verified.
+        "type_verified": bool(result.get("type_verified", False)),
         "hormone_level": result.get("hormone_level"),
         "hormone_range": result.get("hormone_range"),
         "model_confidence": result.get("model_confidence", 0.0),
@@ -113,12 +150,12 @@ async def startup_event():
 @app.get("/health")
 async def health_check():
     """Health check endpoint"""
-    if color_detector is None:
+    if _get_detector() is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
     return {
         "status": "healthy",
         "service": "cycleiq-ml-prod",
-        "version": "0.1.0",
+        "version": "0.2.4",
         "model_loaded": True,
     }
 
@@ -126,29 +163,45 @@ async def health_check():
 @app.post("/analyze", response_model=AnalysisResponse)
 async def analyze_test_strip(
     file: UploadFile = File(...),
+<<<<<<< HEAD
     hormone_type: str = Form("LH"),
+=======
+    hormone_type: str | None = Form(default=None),
+>>>>>>> e97a936 (Backend: hard printed-type gate — glare-safe boundary, perspective normalization, independent C/R/T, multi-reference typing)
 ):
     """
     Analyze a test strip image to extract hormone levels.
     Each request gets a unique request_id for log correlation.
+
+    FIX (2026-11-08): a blank or missing hormone_type is an explicit client
+    error (400). Multipart parsers drop empty form parts, which previously
+    collapsed "" onto the Form default and silently analysed as LH.
     """
-    if color_detector is None:
+    # ── STEP 0: Validate inputs — client errors (4xx) before model check ──
+    # File-size, content-type and image-decode checks are independent of
+    # whether the model is loaded. Returning 503 for a 10 MB+ upload is
+    # misleading; 413 is correct. Read the upload first.
+    contents = await _read_image_upload(file)
+
+    # Validate hormone_type (400 regardless of model state)
+    requested_type = (hormone_type or "").strip().upper()
+    if requested_type not in ("LH", "FSH"):
+        raise HTTPException(
+            status_code=400, detail="hormone_type must be 'LH' or 'FSH'")
+    hormone_type = requested_type
+
+    # ── STEP 1: Model readiness (503 only after input is validated) ────────
+    if _get_detector() is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
 
     # Unique request ID — echoed back in response debug field for log correlation
     req_id = uuid.uuid4().hex[:8].upper()
     t0 = time.perf_counter()
 
-    # Validate hormone_type
-    hormone_type = hormone_type.strip().upper()
-    if hormone_type not in ["LH", "FSH"]:
-        raise HTTPException(status_code=400, detail="hormone_type must be 'LH' or 'FSH'")
-
     try:
-        # Stage 1: Read upload
+        # Stage 1: Timing reference (upload already read above)
         t1 = time.perf_counter()
-        contents = await _read_image_upload(file)
-        t2 = time.perf_counter()
+        t2 = t1  # zero read time (already done)
         perf_logger.info(f"[{req_id}] READ  {len(contents)//1024}KB in {(t2-t1)*1000:.0f}ms  type={hormone_type}")
 
         # Stage 2: Analyze
@@ -185,7 +238,11 @@ async def analyze_test_strip(
 @app.post("/batch-analyze")
 async def batch_analyze(
     files: list[UploadFile] = File(...),
+<<<<<<< HEAD
     hormone_type: str = Form("LH"),
+=======
+    hormone_type: str | None = Form(default=None),
+>>>>>>> e97a936 (Backend: hard printed-type gate — glare-safe boundary, perspective normalization, independent C/R/T, multi-reference typing)
 ):
     """
     Analyze multiple test strip images
@@ -196,11 +253,15 @@ async def batch_analyze(
     Returns:
         List of analysis results
     """
-    if color_detector is None:
+    if _get_detector() is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
-    hormone_type = hormone_type.strip().upper()
-    if hormone_type not in ["LH", "FSH"]:
-        raise HTTPException(status_code=400, detail="hormone_type must be 'LH' or 'FSH'")
+    # Same blank-type rule as /analyze: empty/missing must be a 400, never a
+    # silent LH default.
+    requested_type = (hormone_type or "").strip().upper()
+    if requested_type not in ("LH", "FSH"):
+        raise HTTPException(
+            status_code=400, detail="hormone_type must be 'LH' or 'FSH'")
+    hormone_type = requested_type
 
     results = []
     for file in files:
@@ -235,7 +296,7 @@ async def batch_analyze(
 @app.get("/info")
 async def model_info():
     """Get information about the loaded model"""
-    if color_detector is None:
+    if _get_detector() is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
 
     return color_detector.get_model_info()

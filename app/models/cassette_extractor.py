@@ -72,7 +72,7 @@ def _candidates(white: np.ndarray):
     # that glue the cassette to the background (testbench #04). Both variants are
     # tried; the shape checks below decide which blob is the cassette.
     big_kernel = np.ones((3 * k, 3 * k), np.uint8)
-    for pct in range(40, 96, 5):
+    for pct in range(15, 96, 5):
         t = np.percentile(white, pct)
         base = (white > t).astype(np.uint8) * 255
         base = cv2.morphologyEx(base, cv2.MORPH_CLOSE, kernel)

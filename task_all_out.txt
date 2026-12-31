@@ -1,0 +1,17 @@
+All done.
+pytest_exit=1
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG18_whole_cassette_blur_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG19_label_region_blur_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG20_window_blur_reported
+FAILED tests/test_J_strict_gate.py::TestBrightness::test_SG23_glare_on_window_rejected
+FAILED tests/test_J_strict_gate.py::TestBrightness::test_SG24_shadow_on_window_rejected
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG30_permission_defaults_denied
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG31_programmatic_path_guarded
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG32_captured_frame_delta_guard_present
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG37_duplicate_capture_guard_present
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG38_stale_validation_ttl_defined
+FAILED tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG35_valid_lh_completes_full_pipeline
+FAILED tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG36_valid_fsh_completes_full_pipeline
+FAILED tests/test_K_event_mapping.py::TestEventMapping::test_K01_frontend_mapping_constant_matches_backend_taxonomy
+FAILED tests/test_K_event_mapping.py::TestEventMapping::test_K08_events_js_loaded_before_state_scripts
+================ 55 failed, 521 passed, 15 warnings in 37.72s =================

@@ -1,0 +1,16 @@
+== FSH1875 band 244-446 thr=0.300 above_thr=13 max=1.000
+  above-thr runs (band-relative): [(189, 202)]
+  row 434 frac=0.603 score=1.000
+  row 436 frac=0.606 score=1.000
+  row 438 frac=0.608 score=1.000
+  row 440 frac=0.611 score=1.000
+  row 442 frac=0.614 score=1.000
+  row 444 frac=0.617 score=1.000
+== FSH375 band 244-446 thr=0.300 above_thr=13 max=1.000
+  above-thr runs (band-relative): [(189, 202)]
+  row 434 frac=0.603 score=1.000
+  row 436 frac=0.606 score=1.000
+  row 438 frac=0.608 score=1.000
+  row 440 frac=0.611 score=1.000
+  row 442 frac=0.614 score=1.000
+  row 444 frac=0.617 score=1.000

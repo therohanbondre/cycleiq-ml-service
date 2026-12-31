@@ -1,0 +1,1166 @@
+============================= test session starts =============================
+collecting ... collected 576 items
+
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT01_health_returns_200 PASSED [  0%]
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT02_health_returns_model_loaded PASSED [  0%]
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT03_root_endpoint PASSED [  0%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT04_analyze_lh_returns_200 PASSED [  0%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT05_analyze_fsh_returns_200 PASSED [  0%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT06_response_has_test_result PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT07_invalid_hormone_type_returns_400 PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT08_missing_file_returns_422 PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT09_non_image_content_type_returns_400 PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT10_empty_file_returns_400 PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT11_case_insensitive_hormone_type PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT12_response_model_confidence_range PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT13_dark_image_returns_invalid PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT14_no_hormone_on_invalid PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT15_lh_real_strip_accepted PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT16_fsh_real_strip_accepted PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT17_response_analysis_status_valid PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT18_duplicate_requests_independent PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT19_png_format_accepted PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT20_hormone_level_non_negative_on_valid PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT21_error_type_on_invalid PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT22_startup_loads_model_via_context_manager PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT23_model_unavailable_returns_503 PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT24_module_level_testclient_does_not_fire_startup PASSED [  4%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A001_pitch_black_rejected PASSED [  4%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A002_very_dark_level10_rejected PASSED [  4%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A003_brightness_boundary_below30_rejected PASSED [  4%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A004_brightness_boundary_at30_passes PASSED [  4%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A005_normal_brightness_good PASSED [  5%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A006_brightness_above230_rejected PASSED [  5%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A007_brightness_boundary_at230_checked PASSED [  5%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A008_pure_white_rejected PASSED [  5%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A009_slightly_dark_level40_check PASSED [  5%]
+tests/test_A_image_quality.py::TestBrightnessBoundary::test_A010_slightly_overexposed_level220 PASSED [  5%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A011_zero_contrast_solid_image_fails_quality PASSED [  6%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A012_low_contrast_gradient_fails PASSED [  6%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A013_checkerboard_high_contrast_passes_quality PASSED [  6%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A014_severe_gaussian_blur_rejected PASSED [  6%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A015_moderate_gaussian_blur_sigma3 PASSED [  6%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A016_horizontal_motion_blur_quality_check PASSED [  6%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A017_vertical_motion_blur_quality_check PASSED [  7%]
+tests/test_A_image_quality.py::TestContrastAndBlur::test_A018_laplacian_boundary_just_below20_fails PASSED [  7%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A019_undecodable_bytes_safe_failure PASSED [  7%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A020_empty_bytes_safe_failure PASSED [  7%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A021_jpeg_compressed_quality25 PASSED [  7%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A022_jpeg_compressed_quality5_artifacts PASSED [  7%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A023_noise_added_still_analyzable PASSED [  8%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A024_heavy_noise_std50 PASSED [  8%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A025_quality_consistent_byte_vs_float PASSED [  8%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A026_very_low_res_tiny_image PASSED [  8%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A027_high_res_large_image PASSED [  8%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A028_dark_strip_no_hormone_calculated PASSED [  9%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A029_bright_strip_no_hormone_calculated PASSED [  9%]
+tests/test_A_image_quality.py::TestQualityEdgeCases::test_A030_all_quality_flags_valid_enum PASSED [  9%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B001_already_aligned_passthrough PASSED [  9%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B002_cassette_on_dark_bg_extracted PASSED [  9%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B003_no_cassette_in_frame_fallback PASSED [  9%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B004_extraction_returns_valid_image PASSED [ 10%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B005_extraction_status_in_valid_set PASSED [ 10%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B006_extraction_does_not_crash_on_tiny_image PASSED [ 10%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B007_white_background_does_not_confuse_extractor PASSED [ 10%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B008_flipped_cassette_orientation_corrected PASSED [ 10%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B009_tilted_cassette_in_scene PASSED [ 10%]
+tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B010_cassette_already_fills_passthrough_fraction FAILED [ 11%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B011_valid_strip_with_control_line_accepted PASSED [ 11%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B012_no_control_line_rejected PASSED [ 11%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B013_dark_image_has_too_few_red_pixels PASSED [ 11%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B014_white_image_has_too_few_red_pixels PASSED [ 11%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B015_validation_error_returned_as_dict PASSED [ 11%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B016_float_input_accepted PASSED [ 12%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B017_cassette_too_small_in_frame PASSED [ 12%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B018_red_pixel_count_scales_with_resolution FAILED [ 12%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B019_elongated_contour_counted_as_line FAILED [ 12%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B020_scattered_red_pixels_not_counted_as_line PASSED [ 12%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B021_multiple_red_lines_all_counted FAILED [ 13%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B022_control_line_ok_function_integration PASSED [ 13%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B023_grayscale_input_handled PASSED [ 13%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B024_extraction_followed_by_validation PASSED [ 13%]
+tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B025_very_faint_control_line_permissive_threshold PASSED [ 13%]
+tests/test_C_api_endpoint.py::TestValidRequests::test_C001_valid_lh_request_returns_response PASSED [ 13%]
+tests/test_C_api_endpoint.py::TestValidRequests::test_C002_valid_fsh_request_returns_response PASSED [ 14%]
+tests/test_C_api_endpoint.py::TestValidRequests::test_C003_hormone_type_case_insensitive_lh PASSED [ 14%]
+tests/test_C_api_endpoint.py::TestValidRequests::test_C004_hormone_type_case_insensitive_fsh PASSED [ 14%]
+tests/test_C_api_endpoint.py::TestValidRequests::test_C005_png_file_accepted PASSED [ 14%]
+tests/test_C_api_endpoint.py::TestRejections::test_C006_invalid_hormone_type_raises_400 PASSED [ 14%]
+tests/test_C_api_endpoint.py::TestRejections::test_C007_empty_hormone_type_raises_400 PASSED [ 14%]
+tests/test_C_api_endpoint.py::TestRejections::test_C008_non_image_content_type_raises_400 PASSED [ 15%]
+tests/test_C_api_endpoint.py::TestRejections::test_C009_empty_file_raises_400 PASSED [ 15%]
+tests/test_C_api_endpoint.py::TestRejections::test_C010_oversized_file_raises_413 PASSED [ 15%]
+tests/test_C_api_endpoint.py::TestRejections::test_C011_exactly_at_size_limit_accepted FAILED [ 15%]
+tests/test_C_api_endpoint.py::TestRejections::test_C012_corrupted_image_handled_gracefully PASSED [ 15%]
+tests/test_C_api_endpoint.py::TestRejections::test_C013_model_not_loaded_returns_503 PASSED [ 15%]
+tests/test_C_api_endpoint.py::TestResponseSchema::test_C014_response_has_test_result_field PASSED [ 16%]
+tests/test_C_api_endpoint.py::TestResponseSchema::test_C015_response_has_hormone_level_field PASSED [ 16%]
+tests/test_C_api_endpoint.py::TestResponseSchema::test_C016_response_has_model_confidence_field PASSED [ 16%]
+tests/test_C_api_endpoint.py::TestResponseSchema::test_C017_response_has_image_quality_flag PASSED [ 16%]
+tests/test_C_api_endpoint.py::TestResponseSchema::test_C018_response_has_analysis_status PASSED [ 16%]
+tests/test_C_api_endpoint.py::TestResponseSchema::test_C019_invalid_image_hormone_level_is_none PASSED [ 17%]
+tests/test_C_api_endpoint.py::TestResponseSchema::test_C020_invalid_result_has_no_hormone_value PASSED [ 17%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C021_batch_analyze_returns_list PASSED [ 17%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C022_batch_each_item_has_status PASSED [ 17%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C023_batch_invalid_hormone_type_raises_400 PASSED [ 17%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C024_batch_empty_file_in_list_handled PASSED [ 17%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C025_lh_reference_strip_produces_valid_result FAILED [ 18%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C026_fsh_reference_strip_produces_valid_result FAILED [ 18%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C027_lh_reference_hormone_level_matches_expected FAILED [ 18%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C028_fsh_reference_hormone_level_matches_expected FAILED [ 18%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C029_health_endpoint_returns_healthy PASSED [ 18%]
+tests/test_C_api_endpoint.py::TestBatchAndReference::test_C030_root_endpoint_returns_service_name PASSED [ 18%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D001_real_strip_control_line_detected PASSED [ 19%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D002_blank_white_strip_control_line_absent PASSED [ 19%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D003_all_black_strip_control_line_absent PASSED [ 19%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D004_control_check_returns_thin_contrast_key PASSED [ 19%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D005_thin_contrast_positive_for_real_strip FAILED [ 19%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D006_control_line_at_wrong_position_fails PASSED [ 19%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D007_baseline_requirement_checked PASSED [ 20%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D008_thin_contrast_requirement_checked PASSED [ 20%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D009_both_conditions_required PASSED [ 20%]
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input FAILED [ 20%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D011_all_three_lines_returned_on_valid_strip PASSED [ 20%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D012_control_key_always_present_on_success PASSED [ 21%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D013_blank_strip_returns_none_or_missing_control PASSED [ 21%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D014_line_intensities_are_floats PASSED [ 21%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D015_relative_darkness_key_present PASSED [ 21%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D016_relative_darkness_non_negative PASSED [ 21%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D017_dark_strip_quality_rejected_before_line_detection PASSED [ 21%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D018_no_control_line_produces_no_control_error PASSED [ 22%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D019_lh_reference_has_all_three_lines PASSED [ 22%]
+tests/test_D_line_detection.py::TestThreeLineExtraction::test_D020_fsh_reference_has_all_three_lines PASSED [ 22%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D021_hormone_level_non_negative_when_valid PASSED [ 22%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D022_valid_result_has_hormone_range_string PASSED [ 22%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D023_lh_calibration_gives_known_value FAILED [ 22%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D024_fsh_calibration_gives_known_value FAILED [ 23%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D025_lh_hormone_does_not_use_fsh_calibration PASSED [ 23%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D026_repeatability_same_image_same_result PASSED [ 23%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D027_invalid_result_has_no_hormone_level PASSED [ 23%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D028_model_confidence_between_0_and_1 PASSED [ 23%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D029_analysis_status_enum_valid PASSED [ 23%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D030_debug_field_is_dict_or_none PASSED [ 24%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D031_shadow_on_reading_window_handled PASSED [ 24%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D032_glare_on_reading_window_handled PASSED [ 24%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D033_reading_window_fully_saturated_pixels PASSED [ 24%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D034_very_faint_test_line_still_reportable PASSED [ 24%]
+tests/test_D_line_detection.py::TestSignalMeasurement::test_D035_no_test_line_absense_does_not_fabricate_high_value PASSED [ 25%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E001_returns_three_values PASSED [ 25%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E002_lh_hormone_level_non_negative FAILED [ 25%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E003_fsh_hormone_level_non_negative FAILED [ 25%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E004_confidence_between_0_and_1 PASSED [ 25%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E005_hormone_range_is_string PASSED [ 25%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E006_lh_and_fsh_produce_different_values FAILED [ 26%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E007_zero_relative_darkness_gives_finite_value FAILED [ 26%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E008_high_relative_darkness_gives_finite_value PASSED [ 26%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E009_very_high_rd_does_not_produce_infinity PASSED [ 26%]
+tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E010_negative_rd_handled_gracefully PASSED [ 26%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E011_lh_reference_valid FAILED [ 26%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E012_fsh_reference_valid FAILED [ 27%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E013_lh_reference_level_within_tolerance FAILED [ 27%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E014_fsh_reference_level_within_tolerance FAILED [ 27%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E015_lh_image_quality_flag_good FAILED [ 27%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E016_fsh_image_quality_flag_good FAILED [ 27%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E017_lh_model_confidence_positive FAILED [ 27%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E018_fsh_model_confidence_positive FAILED [ 28%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E019_lh_result_repeatable PASSED [ 28%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E020_fsh_result_repeatable PASSED [ 28%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E021_lh_debug_contains_line_info PASSED [ 28%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E022_lh_debug_relative_darkness_non_negative PASSED [ 28%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E023_lh_hormone_range_matches_level PASSED [ 28%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E024_analysis_status_completed_on_valid PASSED [ 29%]
+tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E025_error_fields_none_on_valid PASSED [ 29%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E026_slight_brightness_increase_still_valid PASSED [ 29%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E027_slight_brightness_decrease_still_valid PASSED [ 29%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E028_mild_gaussian_blur_does_not_fabricate_result PASSED [ 29%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E029_slight_rotation_produces_sensible_result PASSED [ 30%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E030_90deg_rotation_handled PASSED [ 30%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E031_flipped_180_handled PASSED [ 30%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E032_cropped_top_half_only PASSED [ 30%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E033_scaled_down_50pct PASSED [ 30%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E034_scaled_up_200pct PASSED [ 30%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E035_lh_level_not_reported_as_fsh_range PASSED [ 31%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E036_fsh_bytes_as_lh_hormone_type_different_level PASSED [ 31%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E037_nan_hormone_level_never_returned PASSED [ 31%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E038_inf_hormone_level_never_returned PASSED [ 31%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E039_hormone_level_serialisable_as_float PASSED [ 31%]
+tests/test_E_hormone_calibration.py::TestAugmentedCalibration::test_E040_model_confidence_serialisable_as_float PASSED [ 31%]
+tests/test_F_orientation_perspective.py::TestOrientationCheck::test_F001_already_upright_not_rotated PASSED [ 32%]
+tests/test_F_orientation_perspective.py::TestOrientationCheck::test_F002_flipped_strip_corrected PASSED [ 32%]
+tests/test_F_orientation_perspective.py::TestOrientationCheck::test_F003_orientation_output_same_shape PASSED [ 32%]
+tests/test_F_orientation_perspective.py::TestOrientationCheck::test_F004_orientation_output_valid_range PASSED [ 32%]
+tests/test_F_orientation_perspective.py::TestOrientationCheck::test_F005_grayscale_input_to_orientation_handled PASSED [ 32%]
+tests/test_F_orientation_perspective.py::TestOrientationCheck::test_F006_all_dark_top_upside_down_detection PASSED [ 32%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[0] PASSED [ 33%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[5] PASSED [ 33%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[-5] PASSED [ 33%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[10] PASSED [ 33%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[-10] PASSED [ 33%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[15] PASSED [ 34%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[-15] PASSED [ 34%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[20] PASSED [ 34%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[-20] PASSED [ 34%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[30] PASSED [ 34%]
+tests/test_F_orientation_perspective.py::test_rotation_angle_handled[-30] PASSED [ 34%]
+tests/test_F_orientation_perspective.py::test_extreme_rotation_does_not_crash[45] PASSED [ 35%]
+tests/test_F_orientation_perspective.py::test_extreme_rotation_does_not_crash[-45] PASSED [ 35%]
+tests/test_F_orientation_perspective.py::test_extreme_rotation_does_not_crash[60] PASSED [ 35%]
+tests/test_F_orientation_perspective.py::test_extreme_rotation_does_not_crash[-60] PASSED [ 35%]
+tests/test_F_orientation_perspective.py::test_extreme_rotation_does_not_crash[90] PASSED [ 35%]
+tests/test_F_orientation_perspective.py::test_extreme_rotation_does_not_crash[180] PASSED [ 35%]
+tests/test_F_orientation_perspective.py::test_perspective_tilt_handled[0.05] PASSED [ 36%]
+tests/test_F_orientation_perspective.py::test_perspective_tilt_handled[0.1] PASSED [ 36%]
+tests/test_F_orientation_perspective.py::test_perspective_tilt_handled[0.15] PASSED [ 36%]
+tests/test_F_orientation_perspective.py::test_perspective_tilt_handled[0.2] PASSED [ 36%]
+tests/test_F_orientation_perspective.py::test_perspective_tilt_handled[0.25] PASSED [ 36%]
+tests/test_F_orientation_perspective.py::TestPerspectivePipeline::test_F022_zero_tilt_passthrough FAILED [ 36%]
+tests/test_F_orientation_perspective.py::TestPerspectivePipeline::test_F023_mild_tilt_still_valid PASSED [ 37%]
+tests/test_F_orientation_perspective.py::TestPerspectivePipeline::test_F024_extreme_tilt_handled PASSED [ 37%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F025_extractor_flips_upside_down_cassette PASSED [ 37%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F026_extractor_flipped_flag_set_when_flipped PASSED [ 37%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F027_extractor_angle_reported PASSED [ 37%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F028_extractor_aspect_in_valid_range_when_extracted PASSED [ 38%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F029_extractor_rectangularity_acceptable_when_extracted PASSED [ 38%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F030_lh_reference_extraction_status_valid PASSED [ 38%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F031_lh_extraction_image_non_empty PASSED [ 38%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F032_needs_flip_returns_bool_tuple PASSED [ 38%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F033_ink_profiles_returns_two_arrays PASSED [ 38%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F034_control_line_ok_on_good_strip PASSED [ 39%]
+tests/test_F_orientation_perspective.py::TestExtractorOrientation::test_F035_upright_crop_returns_valid_shape PASSED [ 39%]
+tests/test_G_safety_gates.py::TestCalibrationIsolation::test_G001_lh_ref_as_lh_gives_known_value FAILED [ 39%]
+tests/test_G_safety_gates.py::TestCalibrationIsolation::test_G002_lh_ref_as_fsh_gives_different_value PASSED [ 39%]
+tests/test_G_safety_gates.py::TestCalibrationIsolation::test_G003_fsh_ref_as_fsh_gives_known_value FAILED [ 39%]
+tests/test_G_safety_gates.py::TestCalibrationIsolation::test_G004_fsh_ref_as_lh_gives_different_value PASSED [ 39%]
+tests/test_G_safety_gates.py::TestCalibrationIsolation::test_G005_hormone_type_stored_in_debug PASSED [ 40%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G006_dark_image_hormone_none PASSED [ 40%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G007_bright_image_hormone_none PASSED [ 40%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G008_blurry_image_hormone_none PASSED [ 40%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G009_corrupted_bytes_hormone_none PASSED [ 40%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G010_empty_bytes_hormone_none PASSED [ 40%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G011_no_control_line_hormone_none PASSED [ 41%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G012_oversized_image_raises_before_analysis PASSED [ 41%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G013_text_file_raises_400_before_analysis PASSED [ 41%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G014_empty_file_raises_400_before_analysis PASSED [ 41%]
+tests/test_G_safety_gates.py::TestZeroHormoneFromInvalid::test_G015_invalid_hormone_type_raises_400 PASSED [ 41%]
+tests/test_G_safety_gates.py::TestNaNInfPrevention::test_G016_lh_ref_no_nan PASSED [ 42%]
+tests/test_G_safety_gates.py::TestNaNInfPrevention::test_G017_lh_ref_no_inf PASSED [ 42%]
+tests/test_G_safety_gates.py::TestNaNInfPrevention::test_G018_fsh_ref_no_nan PASSED [ 42%]
+tests/test_G_safety_gates.py::TestNaNInfPrevention::test_G019_fsh_ref_no_inf PASSED [ 42%]
+tests/test_G_safety_gates.py::TestNaNInfPrevention::test_G020_model_confidence_finite PASSED [ 42%]
+tests/test_G_safety_gates.py::TestNaNInfPrevention::test_G021_synthetic_strip_no_nan_confidence PASSED [ 42%]
+tests/test_G_safety_gates.py::TestSequentialIndependence::test_G022_lh_then_fsh_independent PASSED [ 43%]
+tests/test_G_safety_gates.py::TestSequentialIndependence::test_G023_dark_then_valid_valid_has_level FAILED [ 43%]
+tests/test_G_safety_gates.py::TestSequentialIndependence::test_G024_valid_then_dark_dark_has_no_level PASSED [ 43%]
+tests/test_G_safety_gates.py::TestSequentialIndependence::test_G025_five_consecutive_lh_all_consistent PASSED [ 43%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G026_valid_result_status_completed PASSED [ 43%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G027_invalid_result_status_failed PASSED [ 43%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G028_valid_result_no_error_fields PASSED [ 44%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G029_invalid_result_has_error_type PASSED [ 44%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G030_invalid_result_has_error_message PASSED [ 44%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G031_error_type_known_code PASSED [ 44%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G032_no_control_line_error_type PASSED [ 44%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G033_model_confidence_zero_on_failed PASSED [ 44%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G034_analysis_error_string_on_failed PASSED [ 45%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G035_hormone_range_none_on_invalid PASSED [ 45%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G036_image_quality_flag_invalid_on_undecodable PASSED [ 45%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G037_valid_result_quality_flag_good PASSED [ 45%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G038_quality_flag_enum_always_valid PASSED [ 45%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G039_test_result_enum_always_valid PASSED [ 46%]
+tests/test_G_safety_gates.py::TestStatusConsistency::test_G040_analysis_status_enum_always_valid PASSED [ 46%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[-100-False] PASSED [ 46%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[-60-False] PASSED [ 46%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[-30-None] PASSED [ 46%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[-10-None] PASSED [ 46%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[0-True] FAILED [ 47%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[10-None] PASSED [ 47%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[30-None] PASSED [ 47%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[60-None] PASSED [ 47%]
+tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[100-False] PASSED [ 47%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H010_lh_gaussian_blur[0.5-None] PASSED [ 47%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H010_lh_gaussian_blur[1.0-None] PASSED [ 48%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H010_lh_gaussian_blur[2.0-None] PASSED [ 48%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H010_lh_gaussian_blur[4.0-None] PASSED [ 48%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H010_lh_gaussian_blur[8.0-None] PASSED [ 48%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H010_lh_gaussian_blur[15.0-None] PASSED [ 48%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H011_horizontal_motion_blur_handled PASSED [ 48%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H012_vertical_motion_blur_handled PASSED [ 49%]
+tests/test_H_augmented_dataset.py::TestBlurVariations::test_H013_diagonal_motion_blur_handled PASSED [ 49%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H014_shadow_on_top_quarter PASSED [ 49%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H015_shadow_on_reading_window PASSED [ 49%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H016_severe_shadow_whole_image PASSED [ 49%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H017_mild_shadow_reading_region PASSED [ 50%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H018_glare_on_reading_window PASSED [ 50%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H019_local_overexposure_top PASSED [ 50%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H020_flash_reflection_simulated PASSED [ 50%]
+tests/test_H_augmented_dataset.py::TestShadowGlare::test_H021_mixed_lighting_top_dark_bottom_bright PASSED [ 50%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H022_jpeg_compression_lh[75] PASSED [ 50%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H022_jpeg_compression_lh[50] PASSED [ 51%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H022_jpeg_compression_lh[25] PASSED [ 51%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H022_jpeg_compression_lh[10] PASSED [ 51%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H026_gaussian_noise_lh[5] PASSED [ 51%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H026_gaussian_noise_lh[15] PASSED [ 51%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H026_gaussian_noise_lh[30] PASSED [ 51%]
+tests/test_H_augmented_dataset.py::TestCompressionNoise::test_H026_gaussian_noise_lh[50] PASSED [ 52%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H030_lh_scaling[0.25] PASSED [ 52%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H030_lh_scaling[0.5] PASSED [ 52%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H030_lh_scaling[0.75] PASSED [ 52%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H030_lh_scaling[1.5] PASSED [ 52%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H030_lh_scaling[2.0] PASSED [ 52%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H035_lh_cropped_bottom_half PASSED [ 53%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H036_lh_cropped_top_half PASSED [ 53%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H037_fsh_brightness_plus30 PASSED [ 53%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H038_fsh_mild_blur PASSED [ 53%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H039_fsh_shadow_reading_region PASSED [ 53%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H040_lh_ref_plus_noise_no_nan PASSED [ 53%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H041_lh_vs_augmented_level_comparable PASSED [ 54%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H042_original_vs_jpeg_compressed_analysis PASSED [ 54%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H043_perspective_warp_mild PASSED [ 54%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H044_perspective_warp_moderate PASSED [ 54%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H045_lh_rotation_5deg PASSED [ 54%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H046_lh_rotation_neg5deg PASSED [ 55%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H047_fsh_ref_repeatable_result PASSED [ 55%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H048_combined_blur_and_brightness PASSED [ 55%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H049_combined_noise_and_compression PASSED [ 55%]
+tests/test_H_augmented_dataset.py::TestScalingAndFSH::test_H050_all_augmented_no_hormone_on_dark PASSED [ 55%]
+tests/test_I_boundary_values.py::TestBrightnessThreshold::test_I001_brightness_29_fails_check PASSED [ 55%]
+tests/test_I_boundary_values.py::TestBrightnessThreshold::test_I002_brightness_30_passes_brightness_check PASSED [ 56%]
+tests/test_I_boundary_values.py::TestBrightnessThreshold::test_I003_brightness_31_passes_brightness_check PASSED [ 56%]
+tests/test_I_boundary_values.py::TestBrightnessThreshold::test_I004_brightness_229_passes_brightness_check PASSED [ 56%]
+tests/test_I_boundary_values.py::TestBrightnessThreshold::test_I005_brightness_230_fails_brightness_check PASSED [ 56%]
+tests/test_I_boundary_values.py::TestBrightnessThreshold::test_I006_brightness_231_fails_brightness_check PASSED [ 56%]
+tests/test_I_boundary_values.py::TestBrightnessThreshold::test_I007_brightness_100_all_checks_pass_if_contrast_ok PASSED [ 56%]
+tests/test_I_boundary_values.py::TestContrastThreshold::test_I008_zero_std_fails_contrast PASSED [ 57%]
+tests/test_I_boundary_values.py::TestContrastThreshold::test_I009_std_14_fails_contrast PASSED [ 57%]
+tests/test_I_boundary_values.py::TestContrastThreshold::test_I010_std_15_fails_contrast PASSED [ 57%]
+tests/test_I_boundary_values.py::TestContrastThreshold::test_I011_std_16_passes_contrast PASSED [ 57%]
+tests/test_I_boundary_values.py::TestContrastThreshold::test_I012_half_white_half_dark_std_check PASSED [ 57%]
+tests/test_I_boundary_values.py::TestContrastThreshold::test_I013_slight_gradient_may_or_may_not_pass_std PASSED [ 57%]
+tests/test_I_boundary_values.py::TestLaplacianThreshold::test_I014_uniform_image_laplacian_near_zero PASSED [ 58%]
+tests/test_I_boundary_values.py::TestLaplacianThreshold::test_I015_checkerboard_laplacian_above_20 PASSED [ 58%]
+tests/test_I_boundary_values.py::TestLaplacianThreshold::test_I016_laplacian_19_fails_quality_check PASSED [ 58%]
+tests/test_I_boundary_values.py::TestLaplacianThreshold::test_I017_laplacian_20_fails_quality_check PASSED [ 58%]
+tests/test_I_boundary_values.py::TestLaplacianThreshold::test_I018_laplacian_21_passes_quality_check PASSED [ 58%]
+tests/test_I_boundary_values.py::TestQualityFlagLogic::test_I019_all_three_pass_gives_good PASSED [ 59%]
+tests/test_I_boundary_values.py::TestQualityFlagLogic::test_I020_two_of_three_gives_unclear PASSED [ 59%]
+tests/test_I_boundary_values.py::TestQualityFlagLogic::test_I021_one_of_three_gives_poor PASSED [ 59%]
+tests/test_I_boundary_values.py::TestQualityFlagLogic::test_I022_zero_of_three_gives_poor PASSED [ 59%]
+tests/test_I_boundary_values.py::TestQualityFlagLogic::test_I023_unclear_flag_stops_pipeline PASSED [ 59%]
+tests/test_I_boundary_values.py::TestFileSizeBoundary::test_I024_exactly_10mb_not_rejected_as_413 PASSED [ 59%]
+tests/test_I_boundary_values.py::TestFileSizeBoundary::test_I025_one_byte_over_10mb_raises_413 PASSED [ 60%]
+tests/test_I_boundary_values.py::TestFileSizeBoundary::test_I026_1kb_image_accepted PASSED [ 60%]
+tests/test_I_boundary_values.py::TestPixelBoundary::test_I027_exactly_at_pixel_limit_checked PASSED [ 60%]
+tests/test_I_boundary_values.py::TestPixelBoundary::test_I028_1x1_pixel_image_handled PASSED [ 60%]
+tests/test_I_boundary_values.py::TestPixelBoundary::test_I029_very_narrow_image_handled PASSED [ 60%]
+tests/test_I_boundary_values.py::TestPixelBoundary::test_I030_very_wide_image_handled PASSED [ 60%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I031_aspect_min_boundary PASSED [ 61%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I032_aspect_below_min_rejected PASSED [ 61%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I033_aspect_above_max_rejected PASSED [ 61%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I034_rectangularity_at_min_boundary PASSED [ 61%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I035_rectangularity_below_min_rejected PASSED [ 61%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I036_area_fraction_min_boundary PASSED [ 61%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I037_passthrough_threshold PASSED [ 62%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I038_c_line_min_ink_share_threshold PASSED [ 62%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I039_c_line_target_position PASSED [ 62%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I040_max_anchor_shift_sensible PASSED [ 62%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I041_cassette_validator_min_area_ratio PASSED [ 62%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I042_cassette_validator_max_area_ratio PASSED [ 63%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I043_scan_cfg_hold_frames_positive PASSED [ 63%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I044_scan_cfg_check_every_positive PASSED [ 63%]
+tests/test_I_boundary_values.py::TestExtractorThresholds::test_I045_scan_cfg_min_white_fraction_sensible PASSED [ 63%]
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG01_labels_missing_rejected FAILED [ 63%]
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG02_labels_on_right_side_rejected PASSED [ 63%]
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG03_labels_incorrect_order_rejected FAILED [ 64%]
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG04_overlay_only_cannot_satisfy_label_check FAILED [ 64%]
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG12_mirrored_labels_rejected_via_pipeline PASSED [ 64%]
+tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG05_to_SG10_message_exact PASSED [ 64%]
+tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG05_aspect_outside_cassette_geometry_rejected FAILED [ 64%]
+tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG06_partial_cassette_aspect_rejected_no_calc PASSED [ 64%]
+tests/test_J_strict_gate.py::TestOrientation::test_SG11_upside_down_rejected FAILED [ 65%]
+tests/test_J_strict_gate.py::TestOrientation::test_SG11_message_exact PASSED [ 65%]
+tests/test_J_strict_gate.py::TestOrientation::test_SG13_sideways_tilt_rejected FAILED [ 65%]
+tests/test_J_strict_gate.py::TestOrientation::test_SG13_upright_cassette_passes_orientation FAILED [ 65%]
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG14_window_washed_out_rejected FAILED [ 65%]
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG15_window_obstructed_shadow_rejected FAILED [ 65%]
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG16_missing_control_signal_rejected_no_calc FAILED [ 66%]
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG17_weak_test_signal_is_not_rejected FAILED [ 66%]
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG18_whole_cassette_blur_rejected FAILED [ 66%]
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG19_label_region_blur_rejected FAILED [ 66%]
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG20_window_blur_reported FAILED [ 66%]
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG18_message_exact PASSED [ 67%]
+tests/test_J_strict_gate.py::TestBrightness::test_SG21_excessive_brightness_rejected PASSED [ 67%]
+tests/test_J_strict_gate.py::TestBrightness::test_SG22_excessive_darkness_rejected PASSED [ 67%]
+tests/test_J_strict_gate.py::TestBrightness::test_SG23_glare_on_window_rejected FAILED [ 67%]
+tests/test_J_strict_gate.py::TestBrightness::test_SG24_shadow_on_window_rejected FAILED [ 67%]
+tests/test_J_strict_gate.py::TestBrightness::test_SG23_message_exact PASSED [ 67%]
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG25_fsh_image_never_uses_lh_calibration PASSED [ 68%]
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG26_lh_image_never_uses_fsh_calibration PASSED [ 68%]
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG27_unknown_payload_rejected_no_calc PASSED [ 68%]
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG28_blank_unknown_cassette_rejected_no_calc PASSED [ 68%]
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG29_movement_invalidates_stability_constants PASSED [ 68%]
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG30_permission_defaults_denied FAILED [ 68%]
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG31_programmatic_path_guarded FAILED [ 69%]
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG32_captured_frame_delta_guard_present FAILED [ 69%]
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG37_duplicate_capture_guard_present FAILED [ 69%]
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG38_stale_validation_ttl_defined FAILED [ 69%]
+tests/test_J_strict_gate.py::TestInvalidSubmissions::test_SG33_invalid_gallery_payload_rejected PASSED [ 69%]
+tests/test_J_strict_gate.py::TestInvalidSubmissions::test_SG34_direct_invalid_backend_submission_rejected PASSED [ 69%]
+tests/test_J_strict_gate.py::TestInvalidSubmissions::test_SG34_invalid_hormone_type_rejected PASSED [ 70%]
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG35_valid_lh_completes_full_pipeline FAILED [ 70%]
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG36_valid_fsh_completes_full_pipeline FAILED [ 70%]
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG39_multiple_simultaneous_failures_all_reported PASSED [ 70%]
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG40_structured_failure_response_shape PASSED [ 70%]
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG40_handler_returns_strict_fields_on_failure PASSED [ 71%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K01_frontend_mapping_constant_matches_backend_taxonomy FAILED [ 71%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K02_failure_payload_carries_event_fields PASSED [ 71%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K03_failure_payload_never_carries_hormone PASSED [ 71%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K04_failure_stage_values_are_pipeline_stages PASSED [ 71%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K05_messages_are_user_actionable_nonempty PASSED [ 71%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K06_analyze_failure_keeps_schema_enums PASSED [ 72%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K07_analyze_success_emits_no_failure_fields PASSED [ 72%]
+tests/test_K_event_mapping.py::TestEventMapping::test_K08_events_js_loaded_before_state_scripts FAILED [ 72%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A01_good_quality_image_accepted PASSED [ 72%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A02_very_dark_image_rejected PASSED [ 72%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A03_slightly_dark_image PASSED [ 72%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A04_overexposed_image_rejected PASSED [ 73%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A05_good_brightness_range PASSED [ 73%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A06_low_contrast_image PASSED [ 73%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A07_severe_blur_rejected PASSED [ 73%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A08_sharp_image_passes_focus PASSED [ 73%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A09_empty_image_returns_poor PASSED [ 73%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A10_high_res_image_accepted PASSED [ 74%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A11_quality_score_range PASSED [ 74%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A12_quality_flag_valid_enum PASSED [ 74%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A13_noisy_image PASSED [ 74%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A14_grayscale_input_handled PASSED [ 74%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A15_very_small_image PASSED [ 75%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A16_brightness_exactly_at_lower_bound PASSED [ 75%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A17_brightness_exactly_at_upper_bound PASSED [ 75%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A18_uneven_illumination PASSED [ 75%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A19_contrast_exactly_at_threshold PASSED [ 75%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A20_float_input_in_range PASSED [ 75%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B01_aspect_ratio_valid_cassette PASSED [ 76%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B02_aspect_ratio_too_narrow_rejected PASSED [ 76%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B03_aspect_ratio_too_wide_rejected PASSED [ 76%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B04_rectangularity_threshold PASSED [ 76%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B05_min_area_fraction PASSED [ 76%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B06_passthrough_threshold PASSED [ 76%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B07_no_cassette_returns_fallback PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B08_all_white_image PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B09_cassette_fills_frame_passthrough PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B10_extraction_result_has_image PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B11_control_line_zone PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B12_control_line_ink_share PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B13_extraction_status_valid_values PASSED [ 78%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B14_large_image_downscaled PASSED [ 78%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B15_very_small_image PASSED [ 78%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C01_valid_lh_image_returns_dict PASSED [ 78%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C02_result_has_required_keys PASSED [ 78%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C03_test_result_valid_enum PASSED [ 78%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C04_dark_image_returns_invalid PASSED [ 79%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C05_bright_image_returns_invalid PASSED [ 79%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C06_fsh_hormone_type_accepted PASSED [ 79%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C07_hormone_level_none_or_float PASSED [ 79%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C08_confidence_in_range PASSED [ 79%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C09_invalid_image_no_hormone PASSED [ 80%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C10_error_type_valid_on_failure PASSED [ 80%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C11_analysis_status_valid_enum PASSED [ 80%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C12_max_pixel_limit_rejected PASSED [ 80%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C13_jpeg_format_accepted PASSED [ 80%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C14_case_insensitive_hormone_type PASSED [ 80%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C15_corrupt_bytes_returns_analysis_failed PASSED [ 81%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C16_empty_bytes_returns_analysis_failed PASSED [ 81%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C17_lh_result_has_no_fsh_specific_fields PASSED [ 81%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C18_fsh_result_uses_fsh_range_labels PASSED [ 81%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C19_no_hormone_calculated_from_dark_image PASSED [ 81%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C20_result_does_not_fabricate_values PASSED [ 81%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D01_rd_below_1_returns_none PASSED [ 82%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D02_rd_exactly_1_returns_10 PASSED [ 82%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D03_rd_2_returns_20 PASSED [ 82%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D04_rd_8_capped_at_80 PASSED [ 82%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D05_lh_range_10_15 PASSED [ 82%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D06_lh_range_20_25 PASSED [ 82%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D07_lh_range_40_45 PASSED [ 83%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D08_lh_range_above_80 PASSED [ 83%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D09_boundary_17_5 PASSED [ 83%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D10_boundary_32_5 PASSED [ 83%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D11_confidence_calculation PASSED [ 83%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D12_negative_rd_returns_none PASSED [ 84%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D13_rd_zero_returns_none PASSED [ 84%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D14_very_high_rd_capped PASSED [ 84%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D15_rd_1_75_exactly PASSED [ 84%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E01_fsh_rd_below_1_returns_none PASSED [ 84%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E02_fsh_range_5_10 PASSED [ 84%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E03_fsh_capped_at_80 PASSED [ 85%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E04_fsh_confidence_range PASSED [ 85%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E05_fsh_range_labels_valid PASSED [ 85%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E06_fsh_level_non_negative PASSED [ 85%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E07_fsh_lh_different_for_same_rd PASSED [ 85%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E08_lh_image_in_fsh_mode_returns_some_result PASSED [ 85%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E09_fsh_image_in_lh_mode_returns_some_result PASSED [ 86%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E10_fsh_dual_estimate_uses_c_and_r PASSED [ 86%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LHNegativeLvl.jpeg-LH-True] PASSED [ 86%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH30lvl.jpeg-LH-True] PASSED [ 86%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH375Level.png-LH-True] PASSED [ 86%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH60lvl.jpeg-LH-True] PASSED [ 86%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH80lvl.jpeg-LH-True] PASSED [ 87%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH1875level.jpeg-FSH-True] PASSED [ 87%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH30lvl.jpeg-FSH-True] PASSED [ 87%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH375level.jpeg-FSH-True] PASSED [ 87%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH60lvl.jpeg-FSH-True] PASSED [ 87%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH75level.jpeg-FSH-True] PASSED [ 88%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[LH30lvl.jpeg-15.0-50.0] PASSED [ 88%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[LH80lvl.jpeg-50.0-80.0] PASSED [ 88%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[FSH30lvl.jpeg-10.0-50.0] PASSED [ 88%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[FSH75level.jpeg-40.0-80.0] PASSED [ 88%]
+tests/unit/test_color_detector.py::TestRealImages::test_negative_lh_returns_none_or_low PASSED [ 88%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G01_mild_blur_lh PASSED [ 89%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G02_moderate_blur_lh PASSED [ 89%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G03_severe_blur_lh_rejected PASSED [ 89%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G04_slight_rotation_lh PASSED [ 89%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G05_15_degree_rotation PASSED [ 89%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G06_darkened_lh PASSED [ 89%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G07_brightened_lh PASSED [ 90%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G08_mild_noise_lh PASSED [ 90%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G09_heavy_noise_lh PASSED [ 90%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G10_top_cropped_lh PASSED [ 90%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G11_bottom_cropped_lh PASSED [ 90%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G12_left_cropped_lh PASSED [ 90%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G13_right_cropped_lh PASSED [ 91%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G14_upside_down_lh PASSED [ 91%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G15_mild_blur_fsh PASSED [ 91%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G16_darkened_fsh PASSED [ 91%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G17_slight_rotation_fsh PASSED [ 91%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G18_different_scales_lh PASSED [ 92%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G19_different_scales_fsh PASSED [ 92%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G20_repeated_analysis_consistent PASSED [ 92%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H01_lh_image_to_lh_endpoint PASSED [ 92%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H02_fsh_image_to_fsh_endpoint PASSED [ 92%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H03_lh_image_to_fsh_endpoint_no_crash PASSED [ 92%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H04_fsh_image_to_lh_endpoint_no_crash PASSED [ 93%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H05_H06_all_white_image_both_types[LH] PASSED [ 93%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H05_H06_all_white_image_both_types[FSH] PASSED [ 93%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H07_H08_black_image_both_types[LH] PASSED [ 93%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H07_H08_black_image_both_types[FSH] PASSED [ 93%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H09_no_cross_calculation_when_invalid PASSED [ 93%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H10_H11_cross_submission_no_fabrication[LH30lvl.jpeg-LH-FSH] PASSED [ 94%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H10_H11_cross_submission_no_fabrication[FSH30lvl.jpeg-FSH-LH] PASSED [ 94%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H12_state_not_shared_between_calls PASSED [ 94%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[LH30lvl.jpeg] PASSED [ 94%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[LH375Level.png] PASSED [ 94%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[LH60lvl.jpeg] PASSED [ 94%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[FSH30lvl.jpeg] PASSED [ 95%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[FSH375level.jpeg] PASSED [ 95%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[FSH60lvl.jpeg] PASSED [ 95%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I01_single_pixel_image PASSED [ 95%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I02_non_rgb_input PASSED [ 95%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I03_rgba_input PASSED [ 96%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I04_exif_rotation_handled PASSED [ 96%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I05_bmp_format PASSED [ 96%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I06_tiff_format PASSED [ 96%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I07_analysis_status_failed_on_invalid PASSED [ 96%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I08_analysis_status_completed_on_valid PASSED [ 96%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I09_debug_field_present_on_valid PASSED [ 97%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I10_image_quality_flag_valid PASSED [ 97%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I11_very_low_quality_score PASSED [ 97%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I12_model_version_attribute PASSED [ 97%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I13_detector_has_validator PASSED [ 97%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I14_input_size_attribute PASSED [ 97%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I15_multiple_sequential_requests PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J01_white_rectangle_detected_as_cassette PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J02_multiple_objects_selects_largest PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J01b_plain_white_rectangle_without_control_line_does_not_produce_valid_analysis PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J03_flip_detection_on_inverted_cassette PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J04_extraction_preserves_dimensions PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J05_fallback_returns_original_image PASSED [ 99%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J06_passthrough_returns_original_image PASSED [ 99%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J07_control_line_check_requires_ink PASSED [ 99%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J08_extraction_result_dataclass PASSED [ 99%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J09_aspect_ratio_logged_on_extraction PASSED [ 99%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J10_rectangularity_logged_on_extraction PASSED [100%]
+
+================================== FAILURES ===================================
+_ TestCassetteExtractor.test_B010_cassette_already_fills_passthrough_fraction _
+tests\test_B_cassette_extraction.py:118: in test_B010_cassette_already_fills_passthrough_fraction
+    assert result.status in ("passthrough", "extracted")
+E   AssertionError: assert 'fallback' in ('passthrough', 'extracted')
+E    +  where 'fallback' = ExtractionResult(image_rgb=array([[[220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220],\n        ...,\n        [220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220]],\n\n       [[220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220],\n        ...,\n        [220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220]],\n\n       [[220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220],\n        ...,\n        [220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220]],\n\n       ...,\n\n       [[220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220],\n        ...,\n        [220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220]],\n\n       [[220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220],\n        ...,\n        [220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220]],\n\n       [[220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220],\n        ...,\n        [220, 220, 220],\n        [220, 220, 220],\n        [220, 220, 220]]], shape=(400, 100, 3), dtype=uint8), status='fallback', reason='no cassette-shaped white region found', box_points=None, angle=0.0, flipped=False, aspect=None, rectangularity=None, area_fraction=None, debug={}).status
+___ TestCassetteValidator.test_B018_red_pixel_count_scales_with_resolution ____
+tests\test_B_cassette_extraction.py:184: in test_B018_red_pixel_count_scales_with_resolution
+    assert v_small
+E   assert False
+------------------------------ Captured log call ------------------------------
+WARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected\nWARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected
+______ TestCassetteValidator.test_B019_elongated_contour_counted_as_line ______
+tests\test_B_cassette_extraction.py:195: in test_B019_elongated_contour_counted_as_line
+    assert valid
+E   assert False
+------------------------------ Captured log call ------------------------------
+WARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected
+_______ TestCassetteValidator.test_B021_multiple_red_lines_all_counted ________
+tests\test_B_cassette_extraction.py:215: in test_B021_multiple_red_lines_all_counted
+    assert valid
+E   assert False
+------------------------------ Captured log call ------------------------------
+WARNING  app.models.cassette_validator:cassette_validator.py:72   [CASSETTE] \u2717 Too few red pixels (0) - control line not detected
+___________ TestRejections.test_C011_exactly_at_size_limit_accepted ___________
+tests\test_C_api_endpoint.py:125: in test_C011_exactly_at_size_limit_accepted
+    with pytest.raises(HTTPException):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE HTTPException
+---------------------------- Captured stderr call -----------------------------
+2026-12-30 16:56:19,388 [PERF] [A827FB56] READ  10240KB in 1ms  type=LH
+2026-12-30 16:56:19,388 [PERF] [A827FB56] DONE  total=1ms  analyze=0ms  result=INVALID  level=None
+------------------------------ Captured log call ------------------------------
+INFO     cycleiq.perf:main.py:152 [A827FB56] READ  10240KB in 1ms  type=LH
+ERROR    app.models.color_detector:color_detector.py:302 Analysis failed: UnidentifiedImageError
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Project Test Strip Analyser\Project Test Strip Analyser\apps\ml-service\app\models\color_detector.py", line 67, in analyze_image
+    with Image.open(io.BytesIO(image_bytes)) as opened_image:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\PIL\Image.py", line 3305, in open
+    raise UnidentifiedImageError(msg)
+PIL.UnidentifiedImageError: cannot identify image file <_io.BytesIO object at 0x0000025790D84F90>
+INFO     cycleiq.perf:main.py:158 [A827FB56] DONE  total=1ms  analyze=0ms  result=INVALID  level=None
+__ TestBatchAndReference.test_C025_lh_reference_strip_produces_valid_result ___
+tests\test_C_api_endpoint.py:238: in test_C025_lh_reference_strip_produces_valid_result
+    assert r.test_result == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+---------------------------- Captured stderr call -----------------------------
+2026-12-30 16:56:19,575 [PERF] [5E5072E0] READ  93KB in 1ms  type=LH
+2026-12-30 16:56:19,678 [PERF] [5E5072E0] DONE  total=104ms  analyze=103ms  result=INVALID  level=None
+------------------------------ Captured log call ------------------------------
+INFO     cycleiq.perf:main.py:152 [5E5072E0] READ  93KB in 1ms  type=LH
+INFO     cycleiq.perf:main.py:158 [5E5072E0] DONE  total=104ms  analyze=103ms  result=INVALID  level=None
+__ TestBatchAndReference.test_C026_fsh_reference_strip_produces_valid_result __
+tests\test_C_api_endpoint.py:247: in test_C026_fsh_reference_strip_produces_valid_result
+    assert r.test_result == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+---------------------------- Captured stderr call -----------------------------
+2026-12-30 16:56:19,694 [PERF] [E50717E0] READ  11KB in 2ms  type=FSH
+2026-12-30 16:56:19,715 [PERF] [E50717E0] DONE  total=23ms  analyze=21ms  result=INVALID  level=None
+------------------------------ Captured log call ------------------------------
+INFO     cycleiq.perf:main.py:152 [E50717E0] READ  11KB in 2ms  type=FSH
+INFO     cycleiq.perf:main.py:158 [E50717E0] DONE  total=23ms  analyze=21ms  result=INVALID  level=None
+_ TestBatchAndReference.test_C027_lh_reference_hormone_level_matches_expected _
+tests\test_C_api_endpoint.py:256: in test_C027_lh_reference_hormone_level_matches_expected
+    assert r.hormone_level is not None
+E   AssertionError: assert None is not None
+E    +  where None = AnalysisResponse(test_result='INVALID', hormone_level=None, hormone_range=None, model_confidence=0.0, image_quality_flag='POOR', analysis_status='FAILED', analysis_error='LABELS_INVALID', error_type='LABELS_INVALID', error='Keep C, R and T on the left side and LH Test on the right.', debug={'strict_gate': {'geometry': 'extractor status=fallback', 'tilt_deg': 0.0, 'mean_lum': 188.4, 'saturated_pct': 0.0, 'blur_whole': 261.3, 'blur_label': 2383.3, 'blur_window': 22.9, 'window_lum': 190.2, 'window_glare_pct': 0.0, 'window_shadow_pct': 0.0001, 'label_ink': {'C': 0.086, 'R': 0.101, 'T': 0.046}, 'label_centres': {'C': 575, 'R': 644, 'T': 688}, 'ink_left_vs_right': {'left': 0.0253, 'right': 0.1275}, 'assay_signal_policy': 'C required; R baseline; T may be faint/absent'}, 'request_id': 'C8D840B8'}, valid=False, status='INVALID', failure_stage='TEST_TYPE_VALIDATED', rejection_reason='C label ink 0.09 below floor at left-column position 0.390', user_message='Keep C, R and T on the left side and LH Test on the right.', all_failures=[{'code': 'LABELS_INVALID', 'stage': 'TEST_TYPE_VALIDATED', 'reason': 'LABELS_INVALID', 'detail': 'C label ink 0.09 below floor at left-column position 0.390', 'user_message': 'Keep C, R and T on the left side and LH Test on the right.'}, {'code': 'LABELS_INVALID', 'stage': 'TEST_TYPE_VALIDATED', 'reason': 'LABELS_INVALID', 'detail': 'T label ink 0.05 below floor at left-column position 0.520', 'user_message': 'Keep C, R and T on the left side and LH Test on the right.'}]).hormone_level
+---------------------------- Captured stderr call -----------------------------
+2026-12-30 16:56:19,726 [PERF] [C8D840B8] READ  93KB in 1ms  type=LH
+2026-12-30 16:56:19,823 [PERF] [C8D840B8] DONE  total=98ms  analyze=97ms  result=INVALID  level=None
+------------------------------ Captured log call ------------------------------
+INFO     cycleiq.perf:main.py:152 [C8D840B8] READ  93KB in 1ms  type=LH
+INFO     cycleiq.perf:main.py:158 [C8D840B8] DONE  total=98ms  analyze=97ms  result=INVALID  level=None
+_ TestBatchAndReference.test_C028_fsh_reference_hormone_level_matches_expected _
+tests\test_C_api_endpoint.py:268: in test_C028_fsh_reference_hormone_level_matches_expected
+    assert r.hormone_level is not None
+E   AssertionError: assert None is not None
+E    +  where None = AnalysisResponse(test_result='INVALID', hormone_level=None, hormone_range=None, model_confidence=0.0, image_quality_flag='POOR', analysis_status='FAILED', analysis_error='LABELS_INVALID', error_type='LABELS_INVALID', error='Keep C, R and T on the left side and LH Test on the right.', debug={'strict_gate': {'geometry': 'extractor status=fallback', 'tilt_deg': 0.0, 'mean_lum': 183.9, 'saturated_pct': 0.0, 'blur_whole': 127.3, 'blur_label': 140.2, 'blur_window': 28.0, 'window_lum': 184.6, 'window_glare_pct': 0.0, 'window_shadow_pct': 0.0, 'label_ink': {'C': 0.0, 'R': 0.0, 'T': 0.0}, 'label_centres': {'C': None, 'R': None, 'T': None}, 'ink_left_vs_right': {'left': 0.0399, 'right': 0.045}, 'assay_signal_policy': 'C required; R baseline; T may be faint/absent'}, 'request_id': 'D961D59A'}, valid=False, status='INVALID', failure_stage='TEST_TYPE_VALIDATED', rejection_reason='C label ink 0.00 below floor at left-column position 0.390', user_message='Keep C, R and T on the left side and LH Test on the right.', all_failures=[{'code': 'LABELS_INVALID', 'stage': 'TEST_TYPE_VALIDATED', 'reason': 'LABELS_INVALID', 'detail': 'C label ink 0.00 below floor at left-column position 0.390', 'user_message': 'Keep C, R and T on the left side and LH Test on the right.'}, {'code': 'LABELS_INVALID', 'stage': 'TEST_TYPE_VALIDATED', 'reason': 'LABELS_INVALID', 'detail': 'R label ink 0.00 below floor at left-column position 0.455', 'user_message': 'Keep C, R and T on the left side and LH Test on the right.'}, {'code': 'LABELS_INVALID', 'stage': 'TEST_TYPE_VALIDATED', 'reason': 'LABELS_INVALID', 'detail': 'T label ink 0.00 below floor at left-column position 0.520', 'user_message': 'Keep C, R and T on the left side and LH Test on the right.'}]).hormone_level
+---------------------------- Captured stderr call -----------------------------
+2026-12-30 16:56:19,836 [PERF] [D961D59A] READ  11KB in 1ms  type=FSH
+2026-12-30 16:56:19,855 [PERF] [D961D59A] DONE  total=21ms  analyze=19ms  result=INVALID  level=None
+------------------------------ Captured log call ------------------------------
+INFO     cycleiq.perf:main.py:152 [D961D59A] READ  11KB in 1ms  type=FSH
+INFO     cycleiq.perf:main.py:158 [D961D59A] DONE  total=21ms  analyze=19ms  result=INVALID  level=None
+___ TestControlLinePresence.test_D005_thin_contrast_positive_for_real_strip ___
+tests\test_D_line_detection.py:79: in test_D005_thin_contrast_positive_for_real_strip
+    assert check["thin_contrast"] > 0
+E   assert 0.0 > 0
+_ TestControlLinePresence.test_D010_control_check_does_not_raise_on_small_input _
+tests\test_D_line_detection.py:119: in test_D010_control_check_does_not_raise_on_small_input
+    detector._control_line_present(strip)
+app\models\color_detector.py:1189: in _control_line_present
+    c_row = 19 + int(np.argmin(c_window))
+                     ^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\fromnumeric.py:1452: in argmin
+    return _wrapfunc(a, 'argmin', axis=axis, out=out, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\fromnumeric.py:54: in _wrapfunc
+    return bound(*args, **kwds)
+           ^^^^^^^^^^^^^^^^^^^^
+E   ValueError: attempt to get argmin of an empty sequence
+
+During handling of the above exception, another exception occurred:
+tests\test_D_line_detection.py:121: in test_D010_control_check_does_not_raise_on_small_input
+    pytest.fail(f"_control_line_present raised on small input: {e}")
+E   Failed: _control_line_present raised on small input: attempt to get argmin of an empty sequence
+______ TestSignalMeasurement.test_D023_lh_calibration_gives_known_value _______
+tests\test_D_line_detection.py:267: in test_D023_lh_calibration_gives_known_value
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+______ TestSignalMeasurement.test_D024_fsh_calibration_gives_known_value ______
+tests\test_D_line_detection.py:276: in test_D024_fsh_calibration_gives_known_value
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+_______ TestHormoneCalculation.test_E002_lh_hormone_level_non_negative ________
+tests\test_E_hormone_calibration.py:51: in test_E002_lh_hormone_level_non_negative
+    assert level >= 0
+           ^^^^^^^^^^
+E   TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+_______ TestHormoneCalculation.test_E003_fsh_hormone_level_non_negative _______
+tests\test_E_hormone_calibration.py:56: in test_E003_fsh_hormone_level_non_negative
+    assert level >= 0
+           ^^^^^^^^^^
+E   TypeError: '>=' not supported between instances of 'NoneType' and 'int'
+____ TestHormoneCalculation.test_E006_lh_and_fsh_produce_different_values _____
+tests\test_E_hormone_calibration.py:75: in test_E006_lh_and_fsh_produce_different_values
+    assert isinstance(lh_lev, (int, float))
+E   AssertionError: assert False
+E    +  where False = isinstance(None, (<class 'int'>, <class 'float'>))
+_ TestHormoneCalculation.test_E007_zero_relative_darkness_gives_finite_value __
+tests\test_E_hormone_calibration.py:81: in test_E007_zero_relative_darkness_gives_finite_value
+    assert math.isfinite(level)
+           ^^^^^^^^^^^^^^^^^^^^
+E   TypeError: must be real number, not NoneType
+____________ TestReferenceCalibration.test_E011_lh_reference_valid ____________
+tests\test_E_hormone_calibration.py:125: in test_E011_lh_reference_valid
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+___________ TestReferenceCalibration.test_E012_fsh_reference_valid ____________
+tests\test_E_hormone_calibration.py:129: in test_E012_fsh_reference_valid
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+___ TestReferenceCalibration.test_E013_lh_reference_level_within_tolerance ____
+tests\test_E_hormone_calibration.py:133: in test_E013_lh_reference_level_within_tolerance
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+___ TestReferenceCalibration.test_E014_fsh_reference_level_within_tolerance ___
+tests\test_E_hormone_calibration.py:138: in test_E014_fsh_reference_level_within_tolerance
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+________ TestReferenceCalibration.test_E015_lh_image_quality_flag_good ________
+tests\test_E_hormone_calibration.py:143: in test_E015_lh_image_quality_flag_good
+    assert r["image_quality_flag"] == "GOOD"
+E   AssertionError: assert 'POOR' == 'GOOD'
+E     
+E     - GOOD
+E     + POOR
+_______ TestReferenceCalibration.test_E016_fsh_image_quality_flag_good ________
+tests\test_E_hormone_calibration.py:147: in test_E016_fsh_image_quality_flag_good
+    assert r["image_quality_flag"] == "GOOD"
+E   AssertionError: assert 'POOR' == 'GOOD'
+E     
+E     - GOOD
+E     + POOR
+_______ TestReferenceCalibration.test_E017_lh_model_confidence_positive _______
+tests\test_E_hormone_calibration.py:151: in test_E017_lh_model_confidence_positive
+    assert r["model_confidence"] > 0.0
+E   assert 0.0 > 0.0
+______ TestReferenceCalibration.test_E018_fsh_model_confidence_positive _______
+tests\test_E_hormone_calibration.py:155: in test_E018_fsh_model_confidence_positive
+    assert r["model_confidence"] > 0.0
+E   assert 0.0 > 0.0
+___________ TestPerspectivePipeline.test_F022_zero_tilt_passthrough ___________
+tests\test_F_orientation_perspective.py:135: in test_F022_zero_tilt_passthrough
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+______ TestCalibrationIsolation.test_G001_lh_ref_as_lh_gives_known_value ______
+tests\test_G_safety_gates.py:65: in test_G001_lh_ref_as_lh_gives_known_value
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+_____ TestCalibrationIsolation.test_G003_fsh_ref_as_fsh_gives_known_value _____
+tests\test_G_safety_gates.py:86: in test_G003_fsh_ref_as_fsh_gives_known_value
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+____ TestSequentialIndependence.test_G023_dark_then_valid_valid_has_level _____
+tests\test_G_safety_gates.py:260: in test_G023_dark_then_valid_valid_has_level
+    assert r2["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+_______ TestBrightnessVariations.test_H001_lh_brightness_range[0-True] ________
+tests\test_H_augmented_dataset.py:63: in test_H001_lh_brightness_range
+    assert r["test_result"] == "VALID", f"Expected VALID at delta={delta}"
+E   AssertionError: Expected VALID at delta=0
+E   assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+_____________ TestPrintedLabels.test_SG01_labels_missing_rejected _____________
+tests\test_J_strict_gate.py:206: in test_SG01_labels_missing_rejected
+    res = StrictGate().validate(cassette_photo(labels_left=False), FakeExt())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_________ TestPrintedLabels.test_SG03_labels_incorrect_order_rejected _________
+tests\test_J_strict_gate.py:217: in test_SG03_labels_incorrect_order_rejected
+    res = StrictGate().validate(cassette_photo(order="reversed"), FakeExt())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_____ TestPrintedLabels.test_SG04_overlay_only_cannot_satisfy_label_check _____
+tests\test_J_strict_gate.py:224: in test_SG04_overlay_only_cannot_satisfy_label_check
+    res = StrictGate().validate(cassette_photo(labels_left=False), FakeExt())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_ TestGuideContainmentConstants.test_SG05_aspect_outside_cassette_geometry_rejected _
+tests\test_J_strict_gate.py:250: in test_SG05_aspect_outside_cassette_geometry_rejected
+    res = StrictGate().validate(cassette_photo(), FakeExt(aspect=1.4))
+                                ^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_______________ TestOrientation.test_SG11_upside_down_rejected ________________
+tests\test_J_strict_gate.py:267: in test_SG11_upside_down_rejected
+    res = StrictGate().validate(cassette_photo(), FakeExt(flipped=True))
+                                ^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+______________ TestOrientation.test_SG13_sideways_tilt_rejected _______________
+tests\test_J_strict_gate.py:276: in test_SG13_sideways_tilt_rejected
+    res = StrictGate().validate(cassette_photo(), FakeExt(angle=55.0))
+                                ^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+________ TestOrientation.test_SG13_upright_cassette_passes_orientation ________
+tests\test_J_strict_gate.py:280: in test_SG13_upright_cassette_passes_orientation
+    res = StrictGate().validate(cassette_photo(), FakeExt())
+                                ^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+______ TestReadingWindowAndSignals.test_SG14_window_washed_out_rejected _______
+tests\test_J_strict_gate.py:291: in test_SG14_window_washed_out_rejected
+    res = StrictGate().validate(cassette_photo(window_lum=250), FakeExt())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+___ TestReadingWindowAndSignals.test_SG15_window_obstructed_shadow_rejected ___
+tests\test_J_strict_gate.py:295: in test_SG15_window_obstructed_shadow_rejected
+    res = StrictGate().validate(cassette_photo(shadow=True), FakeExt())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_ TestReadingWindowAndSignals.test_SG16_missing_control_signal_rejected_no_calc _
+tests\test_J_strict_gate.py:301: in test_SG16_missing_control_signal_rejected_no_calc
+    img = cassette_photo(control_line=False)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+___ TestReadingWindowAndSignals.test_SG17_weak_test_signal_is_not_rejected ____
+tests\test_J_strict_gate.py:311: in test_SG17_weak_test_signal_is_not_rejected
+    res = StrictGate().validate(cassette_photo(), FakeExt())
+                                ^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+___________ TestRegionalBlur.test_SG18_whole_cassette_blur_rejected ___________
+tests\test_J_strict_gate.py:324: in test_SG18_whole_cassette_blur_rejected
+    cassette_photo(whole_blur_sigma=6.0), FakeExt())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+____________ TestRegionalBlur.test_SG19_label_region_blur_rejected ____________
+tests\test_J_strict_gate.py:330: in test_SG19_label_region_blur_rejected
+    cassette_photo(label_blur_sigma=9.0), FakeExt())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_______________ TestRegionalBlur.test_SG20_window_blur_reported _______________
+tests\test_J_strict_gate.py:338: in test_SG20_window_blur_reported
+    cassette_photo(window_blur_sigma=9.0), FakeExt())
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+______________ TestBrightness.test_SG23_glare_on_window_rejected ______________
+tests\test_J_strict_gate.py:367: in test_SG23_glare_on_window_rejected
+    res = StrictGate().validate(cassette_photo(glare=True), FakeExt())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_____________ TestBrightness.test_SG24_shadow_on_window_rejected ______________
+tests\test_J_strict_gate.py:372: in test_SG24_shadow_on_window_rejected
+    res = StrictGate().validate(cassette_photo(shadow=True), FakeExt())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_J_strict_gate.py:119: in cassette_photo
+    img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   ValueError: could not broadcast input array from shape (128,16) into shape (128,17,3)
+_____ TestCaptureProtectionContract.test_SG30_permission_defaults_denied ______
+tests\test_J_strict_gate.py:437: in test_SG30_permission_defaults_denied
+    assert ("__cycleIQCaptureAllowed" in open(
+E   FileNotFoundError: [Errno 2] No such file or directory: 'c:\\Users\\Lenovo\\Documents\\PathyaHealth 2\\Project Test Strip Analyser\\Project Test Strip Analyser\\apps\\cycleiq-web\\scanner-state.js'
+______ TestCaptureProtectionContract.test_SG31_programmatic_path_guarded ______
+tests\test_J_strict_gate.py:442: in test_SG31_programmatic_path_guarded
+    app_js = (Path(__file__).parents[2] / "cycleiq-web" / "app.js").read_text(
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'c:\\Users\\Lenovo\\Documents\\PathyaHealth 2\\Project Test Strip Analyser\\Project Test Strip Analyser\\apps\\cycleiq-web\\app.js'
+_ TestCaptureProtectionContract.test_SG32_captured_frame_delta_guard_present __
+tests\test_J_strict_gate.py:448: in test_SG32_captured_frame_delta_guard_present
+    app_js = (Path(__file__).parents[2] / "cycleiq-web" / "app.js").read_text(
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'c:\\Users\\Lenovo\\Documents\\PathyaHealth 2\\Project Test Strip Analyser\\Project Test Strip Analyser\\apps\\cycleiq-web\\app.js'
+___ TestCaptureProtectionContract.test_SG37_duplicate_capture_guard_present ___
+tests\test_J_strict_gate.py:454: in test_SG37_duplicate_capture_guard_present
+    ).read_text(encoding="utf-8")
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'c:\\Users\\Lenovo\\Documents\\PathyaHealth 2\\Project Test Strip Analyser\\Project Test Strip Analyser\\apps\\cycleiq-web\\scanner-state.js'
+____ TestCaptureProtectionContract.test_SG38_stale_validation_ttl_defined _____
+tests\test_J_strict_gate.py:462: in test_SG38_stale_validation_ttl_defined
+    ).read_text(encoding="utf-8")
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'c:\\Users\\Lenovo\\Documents\\PathyaHealth 2\\Project Test Strip Analyser\\Project Test Strip Analyser\\apps\\cycleiq-web\\scanner-state.js'
+__ TestValidWorkflowsAndStructure.test_SG35_valid_lh_completes_full_pipeline __
+tests\test_J_strict_gate.py:504: in test_SG35_valid_lh_completes_full_pipeline
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+_ TestValidWorkflowsAndStructure.test_SG36_valid_fsh_completes_full_pipeline __
+tests\test_J_strict_gate.py:517: in test_SG36_valid_fsh_completes_full_pipeline
+    assert r["test_result"] == "VALID"
+E   AssertionError: assert 'INVALID' == 'VALID'
+E     
+E     - VALID
+E     + INVALID
+E     ? ++
+_ TestEventMapping.test_K01_frontend_mapping_constant_matches_backend_taxonomy _
+tests\test_K_event_mapping.py:35: in test_K01_frontend_mapping_constant_matches_backend_taxonomy
+    events_js = (WEB / "events.js").read_text(encoding="utf-8")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Lenovo\\Documents\\PathyaHealth 2\\Project Test Strip Analyser\\Project Test Strip Analyser\\apps\\cycleiq-web\\events.js'
+_______ TestEventMapping.test_K08_events_js_loaded_before_state_scripts _______
+tests\test_K_event_mapping.py:87: in test_K08_events_js_loaded_before_state_scripts
+    html = (WEB / "index.html").read_text(encoding="utf-8")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1027: in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\pathlib.py:1013: in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\Lenovo\\Documents\\PathyaHealth 2\\Project Test Strip Analyser\\Project Test Strip Analyser\\apps\\cycleiq-web\\index.html'
+============================== warnings summary ===============================
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:31
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:31: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_confidence" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+app\main.py:101
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Project Test Strip Analyser\Project Test Strip Analyser\apps\ml-service\app\main.py:101: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT01_health_returns_200
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT22_startup_loads_model_via_context_manager
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT24_module_level_testclient_does_not_fire_startup
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py:690: DeprecationWarning: The 'app' shortcut is now deprecated. Use the explicit style 'transport=WSGITransport(app=...)' instead.
+    warnings.warn(message, DeprecationWarning)
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Project Test Strip Analyser\Project Test Strip Analyser\apps\ml-service\app\models\color_detector.py:1184: RuntimeWarning: Mean of empty slice
+    baseline = (band_1.mean() + band_2.mean()) / 2
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:219: RuntimeWarning: Degrees of freedom <= 0 for slice
+    ret = _var(a, axis=axis, dtype=dtype, out=out, ddof=ddof,
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:178: RuntimeWarning: invalid value encountered in divide
+    arrmean = um.true_divide(arrmean, div, out=arrmean,
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:211: RuntimeWarning: invalid value encountered in scalar divide
+    ret = ret.dtype.type(ret / rcount)
+
+tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Project Test Strip Analyser\Project Test Strip Analyser\apps\ml-service\app\models\color_detector.py:1187: RuntimeWarning: Mean of empty slice
+    row_means = rw[:, x_start:x_end].mean(axis=1)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: c:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\T2_pytest_prod.xml -
+=========================== short test summary info ===========================
+FAILED tests/test_B_cassette_extraction.py::TestCassetteExtractor::test_B010_cassette_already_fills_passthrough_fraction
+FAILED tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B018_red_pixel_count_scales_with_resolution
+FAILED tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B019_elongated_contour_counted_as_line
+FAILED tests/test_B_cassette_extraction.py::TestCassetteValidator::test_B021_multiple_red_lines_all_counted
+FAILED tests/test_C_api_endpoint.py::TestRejections::test_C011_exactly_at_size_limit_accepted
+FAILED tests/test_C_api_endpoint.py::TestBatchAndReference::test_C025_lh_reference_strip_produces_valid_result
+FAILED tests/test_C_api_endpoint.py::TestBatchAndReference::test_C026_fsh_reference_strip_produces_valid_result
+FAILED tests/test_C_api_endpoint.py::TestBatchAndReference::test_C027_lh_reference_hormone_level_matches_expected
+FAILED tests/test_C_api_endpoint.py::TestBatchAndReference::test_C028_fsh_reference_hormone_level_matches_expected
+FAILED tests/test_D_line_detection.py::TestControlLinePresence::test_D005_thin_contrast_positive_for_real_strip
+FAILED tests/test_D_line_detection.py::TestControlLinePresence::test_D010_control_check_does_not_raise_on_small_input
+FAILED tests/test_D_line_detection.py::TestSignalMeasurement::test_D023_lh_calibration_gives_known_value
+FAILED tests/test_D_line_detection.py::TestSignalMeasurement::test_D024_fsh_calibration_gives_known_value
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E002_lh_hormone_level_non_negative
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E003_fsh_hormone_level_non_negative
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E006_lh_and_fsh_produce_different_values
+FAILED tests/test_E_hormone_calibration.py::TestHormoneCalculation::test_E007_zero_relative_darkness_gives_finite_value
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E011_lh_reference_valid
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E012_fsh_reference_valid
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E013_lh_reference_level_within_tolerance
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E014_fsh_reference_level_within_tolerance
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E015_lh_image_quality_flag_good
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E016_fsh_image_quality_flag_good
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E017_lh_model_confidence_positive
+FAILED tests/test_E_hormone_calibration.py::TestReferenceCalibration::test_E018_fsh_model_confidence_positive
+FAILED tests/test_F_orientation_perspective.py::TestPerspectivePipeline::test_F022_zero_tilt_passthrough
+FAILED tests/test_G_safety_gates.py::TestCalibrationIsolation::test_G001_lh_ref_as_lh_gives_known_value
+FAILED tests/test_G_safety_gates.py::TestCalibrationIsolation::test_G003_fsh_ref_as_fsh_gives_known_value
+FAILED tests/test_G_safety_gates.py::TestSequentialIndependence::test_G023_dark_then_valid_valid_has_level
+FAILED tests/test_H_augmented_dataset.py::TestBrightnessVariations::test_H001_lh_brightness_range[0-True]
+FAILED tests/test_J_strict_gate.py::TestPrintedLabels::test_SG01_labels_missing_rejected
+FAILED tests/test_J_strict_gate.py::TestPrintedLabels::test_SG03_labels_incorrect_order_rejected
+FAILED tests/test_J_strict_gate.py::TestPrintedLabels::test_SG04_overlay_only_cannot_satisfy_label_check
+FAILED tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG05_aspect_outside_cassette_geometry_rejected
+FAILED tests/test_J_strict_gate.py::TestOrientation::test_SG11_upside_down_rejected
+FAILED tests/test_J_strict_gate.py::TestOrientation::test_SG13_sideways_tilt_rejected
+FAILED tests/test_J_strict_gate.py::TestOrientation::test_SG13_upright_cassette_passes_orientation
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG14_window_washed_out_rejected
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG15_window_obstructed_shadow_rejected
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG16_missing_control_signal_rejected_no_calc
+FAILED tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG17_weak_test_signal_is_not_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG18_whole_cassette_blur_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG19_label_region_blur_rejected
+FAILED tests/test_J_strict_gate.py::TestRegionalBlur::test_SG20_window_blur_reported
+FAILED tests/test_J_strict_gate.py::TestBrightness::test_SG23_glare_on_window_rejected
+FAILED tests/test_J_strict_gate.py::TestBrightness::test_SG24_shadow_on_window_rejected
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG30_permission_defaults_denied
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG31_programmatic_path_guarded
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG32_captured_frame_delta_guard_present
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG37_duplicate_capture_guard_present
+FAILED tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG38_stale_validation_ttl_defined
+FAILED tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG35_valid_lh_completes_full_pipeline
+FAILED tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG36_valid_fsh_completes_full_pipeline
+FAILED tests/test_K_event_mapping.py::TestEventMapping::test_K01_frontend_mapping_constant_matches_backend_taxonomy
+FAILED tests/test_K_event_mapping.py::TestEventMapping::test_K08_events_js_loaded_before_state_scripts
+================ 55 failed, 521 passed, 15 warnings in 37.72s =================

@@ -1,23 +1,38 @@
-TestID,RejectionScenario,Layer,CameraKeptOpen,CaptureDisabled,CorrectInstruction,HormoneCalculationPrevented,NullHormoneReturned,Status,Evidence,AssaySignalPolicy
-SR-01,No cassette,Frontend scanner-state.js,YES,YES,Place the complete test strip inside the rectangular guide.,YES,N/A (no backend call),PASS (static),_checkCassettePresence frac<0.22 → NO_CASSETTE event; camera stream never stopped,N/A
-SR-02,Partial cassette,Frontend scanner-state.js,YES,YES,Place the complete test strip inside the rectangular guide.,YES,N/A,PASS (static),_checkEdges fails on missing edges → OUTSIDE_GUIDE event,N/A
-SR-03,Cassette outside rectangle,Frontend scanner-state.js,YES,YES,Place all four corners of the strip inside the rectangular guide.,YES,N/A,PASS (static),_checkCorners fails → INCOMPLETE_CASSETTE/OUTSIDE_GUIDE event,N/A
-SR-04,Missing corners,Frontend scanner-state.js,YES,YES,Complete strip not visible.,YES,N/A,PASS (static),_checkCorners: each corner patch lum < minCorner → rejection,N/A
-SR-05,C/R/T markings not visible,Frontend scanner-state.js,YES,YES,Keep C R and T on the left side and LH Test on the right.,YES,N/A,PASS (static),_checkCRTMarkings: ink < threshold → CRT_NOT_VISIBLE event,Printed labels checked; assay T-line faint/absent is NOT rejected (separate)
-SR-06,C/R/T markings on wrong side,Frontend scanner-state.js + Backend strict_gate,YES,YES,Keep C R and T on the left side and LH Test on the right.,YES,YES (hormone_level=None),PASS (static),_checkCRTMarkings rightInk>0.30 and leftInk<0.02 → wrong side; backend LABELS_INVALID,Labels checked via pixel data not DOM overlay
-SR-07,Opposite/upside-down direction,Frontend scanner-state.js,YES,YES,Incorrect strip orientation. Rotate the strip into the correct position.,YES,N/A,PASS (static),_checkOrientation: botHalf > topHalf * ORIENTATION_INVERT_RATIO → INVALID_ORIENTATION,N/A
-SR-08,Blurred cassette,Frontend scanner-state.js,YES,YES,Image is blurry. Hold the camera steady and focus on the strip.,YES,N/A,PASS (static),_checkBrightness blur < MIN_BLUR_VAR=12 → IMAGE_BLURRY event,N/A
-SR-09,Excessive brightness,Frontend scanner-state.js,YES,YES,Too much brightness. Reduce the light or disable the flash.,YES,N/A,PASS (static),_checkBrightness brightness > MAX_BRIGHTNESS=245 → IMAGE_TOO_BRIGHT event,N/A
-SR-10,Excessive darkness,Frontend scanner-state.js,YES,YES,Insufficient lighting. Move to a brighter area.,YES,N/A,PASS (static),_checkBrightness brightness < MIN_BRIGHTNESS=18 → IMAGE_TOO_DARK event,N/A
-SR-11,Glare on reading window,Frontend scanner-state.js,YES,YES,Remove glare or shadow from the test strip.,YES,N/A,PASS (static),_checkReadingWindowLight glare/n > GLARE_FRAC_MAX=0.18 → GLARE_DETECTED event,N/A
-SR-12,Heavy shadows,Frontend scanner-state.js,YES,YES,Remove glare or shadow from the test strip.,YES,N/A,PASS (static),_checkReadingWindowLight shadow/n > SHADOW_FRAC_MAX=0.25 → SHADOW_DETECTED event,N/A
-SR-13,Unreadable measurement window,Frontend validator.js + Backend strict_gate,YES,YES,C/R/T reading region is unreadable. Retake in better lighting.,YES,YES,PASS (static),validator.js priority 10: paper<40 or paper>252 → CRT_UNREADABLE; backend READING_WINDOW_INVALID,N/A
-SR-14,Missing required control signal,Backend color_detector.py,N/A (post-capture),N/A,We couldn't find a test strip in this photo. Please retake it.,YES,YES (hormone_level=None),PASS,test_C09_invalid_image_no_hormone and NO_CONTROL_LINE error type verified,C line REQUIRED; faint/absent T line is NOT a rejection
-SR-15,FSH cassette in LH scanner,Frontend scanner-state.js (NCC),YES,YES,FSH test strip detected. You are using the LH scanner. Please switch to the FSH scanner.,YES,N/A,PASS (static),_checkTestType confident && detected=FSH → WRONG_TEST_TYPE_FSH event; NCC margin >= NCC_WRONG_TYPE_MARGIN,FSH cassette must never produce LH hormone reading
-SR-16,Unknown test type,Frontend scanner-state.js,YES,YES,Unknown test strip. Please use a CycleIQ LH or FSH cassette.,YES,N/A,PASS (static),_checkTestType: !idResult.confident → UNKNOWN_TEST_TYPE rejection,N/A
-SR-17,Multiple cassettes,NOT IMPLEMENTED,N/A,N/A,NOT IMPLEMENTED,PARTIAL,N/A,FAIL (design gap),extract_cassette picks largest; no multiple-cassette detection; RB-003 documented,N/A
-SR-18,Unstable camera,Frontend scanner-state.js,YES,YES,Hold still… validating X strip (Y%),YES,N/A,PASS (static),Stability: 10 frames AND 750ms required; _checkMovement resets on luminance delta,N/A
-SR-19,Obstructed cassette,Frontend scanner-state.js (partial),YES,YES (if window obstructed),Remove glare or shadow from the test strip. OR CRT_NOT_VISIBLE,YES,N/A,PARTIAL,Bright obstruction → not detected; dark obstruction → shadow threshold catches it,Finger over window: detected if it darkens window below LUM_MIN=45
-SR-20,Invalid captured frame (luminance delta),Frontend app.js,N/A,CAPTURE_REJECTED,Cassette moved — validation no longer valid. Hold still and try again.,YES,N/A,PASS (static),abs(frameBrightness-lastValidLum)>40 → reject before backend submission,Prevents stale validation from authorizing wrong frame
-SR-21,Stale validation state,Frontend scanner-state.js,YES,YES,Capture disabled,YES,N/A,PASS (static),TTL watchdog: 600ms after last valid frame → __cycleIQCaptureAllowed=false; _setCaptureButtonEnabled(false),N/A
-ASSAY_POLICY,Weak/absent T signal (valid low LH),Backend color_detector.py,N/A,N/A,NOT a rejection reason,N/A,N/A,PASS,t_data['raw_peak_height'] < t_min_visible=2.0 → RD=0 → hormone_level=None (Not Detected); NOT an error,Low LH returns None not an error — correct per assay spec
+TestID,Scenario,Input,Expected_Rejection_Code,Hormone_Calc_Executed,Actual_Result,Status,Notes
+SG01,C/R/T labels missing,cassette_photo(labels_left=False),LABELS_INVALID,NO,LABELS_INVALID,PASS,Left column ink below LABEL_INK_MIN=0.10
+SG02,C/R/T labels on right side (mirrored),cassette_photo(mirrored=True),LABELS_INVALID,NO,LABELS_INVALID,PASS,Right ink > 30% while left ink < 2%
+SG03,C/R/T labels incorrect order,cassette_photo(order=reversed),LABELS_INVALID,NO,LABELS_INVALID,PASS,Row positions not in C≤R≤T order
+SG04,Overlay visible (not physical ink),cassette_photo(labels_left=False),LABELS_INVALID,NO,LABELS_INVALID,PASS,Backend pixels cannot see frontend overlay graphics
+SG05,Cassette aspect outside geometry,FakeExt(aspect=1.4),CASSETTE_INCOMPLETE,NO,CASSETTE_INCOMPLETE,PASS,aspect 1.4 < ASPECT_MIN 2.9
+SG06,Partial cassette (dark image),solid_rgb dark via pipeline,INVALID,NO,INVALID counter.calls=0,PASS,No cassette-shaped region
+SG11,Cassette upside down,FakeExt(flipped=True),WRONG_ORIENTATION,NO,WRONG_ORIENTATION,PASS,flipped=True triggers orientation rejection
+SG12,Mirrored cassette via pipeline,cassette_photo(mirrored=True) via analyze_image,LABELS_INVALID,NO,INVALID counter.calls=0,PASS,Pipeline correctly rejects
+SG13_sideways,Cassette sideways (tilt 55°),FakeExt(angle=55.0),WRONG_ORIENTATION,NO,WRONG_ORIENTATION,PASS,55° > MAX_TILT_DEG=30
+SG13_upright,Upright cassette passes orientation,FakeExt(angle=2.0),None (PASS),n/a,no WRONG_ORIENTATION,PASS,2° < 30° limit
+SG14,Reading window washed out,cassette_photo(window_lum=250),READING_WINDOW_INVALID,NO,READING_WINDOW_INVALID,PASS,window mean 250 > BRIGHTNESS_MAX 245
+SG15,Reading window obstructed (shadow),cassette_photo(shadow=True),GLARE_SHADOW,NO,GLARE_SHADOW,PASS,shadow pixels > SHADOW_PCT_MAX 0.25
+SG16,Missing control signal,cassette_photo(control_line=False) via pipeline,NO_CONTROL_LINE/THREE_LINE_DETECTION_FAILED,NO,INVALID counter.calls=0,PASS,No red assay line → control check fails
+SG17,Weak test signal not rejected,cassette_photo() (normal),None (PASS),n/a,no NO_CONTROL_SIGNAL,PASS,Gate records signal policy; faint T line is not rejected
+SG18_blur,Whole cassette blurred,cassette_photo(whole_blur_sigma=12),IMAGE_BLURRY,NO,IMAGE_BLURRY,PASS,Laplacian var < BLUR_WHOLE_MIN=20
+SG19,Label region blurred,cassette_photo(label_blur_sigma=6),IMAGE_BLURRY,NO,IMAGE_BLURRY,PASS,Laplacian var < BLUR_LABEL_MIN=6
+SG20,Window blur reported,cassette_photo(window_blur_sigma=4),IMAGE_BLURRY,NO,IMAGE_BLURRY,PASS,window Laplacian var < BLUR_WINDOW_MIN=12
+SG21,Excessive brightness,solid 245+ via gate,TOO_BRIGHT,NO,TOO_BRIGHT,PASS,mean luminance > MEAN_LUM_MAX=235
+SG22,Excessive darkness,solid 10 via gate,TOO_DARK,NO,TOO_DARK,PASS,mean luminance < MEAN_LUM_MIN=30
+SG23_glare,Glare on reading window,cassette_photo(glare=True),GLARE_SHADOW,NO,GLARE_SHADOW,PASS,glare fraction > GLARE_PCT_MAX=0.18
+SG24_shadow,Shadow on reading window,cassette_photo(shadow=True),GLARE_SHADOW,NO,GLARE_SHADOW,PASS,shadow fraction > SHADOW_PCT_MAX=0.25
+SG25,FSH image with LH scanner mode,FSH1875level.jpeg via pipeline,Different calibration or type gate,NO,Different level (VALID),PASS (SKIP if no image),LH and FSH calibrations give different values
+SG26,LH image with FSH scanner mode,LH30lvl.jpeg via pipeline,Different calibration,NO,Different level (VALID),PASS (SKIP if no image),Calibrations are independent
+SG27,Unknown/undecodable payload,b"not-an-image" via pipeline,ANALYSIS_FAILED,NO,INVALID ANALYSIS_FAILED,PASS,PIL decode fails → outer except → ANALYSIS_FAILED
+SG28,Blank unknown cassette,solid 200 (no labels/lines) via pipeline,INVALID,NO,INVALID counter.calls=0,PASS,Plain white strip produces no valid result
+SG33,Invalid gallery payload (empty bytes),b"" via analyze_image,INVALID,NO,INVALID counter.calls=0,PASS,Empty bytes fails PIL decode
+SG34_submission,Direct invalid backend submission (empty),b"" via handler,400 HTTPException,NO,HTTPException(400),PASS,Empty file → _read_image_upload → 400
+SG34_hormone_type,Invalid hormone type via handler,LH30lvl.jpeg with hormone_type=XYZ,400 HTTPException,NO,HTTPException(400),PASS,XYZ not in [LH/FSH] → 400
+SG35,Valid LH cassette completes full pipeline,LH30lvl.jpeg LH mode,VALID level≈26.2,YES,VALID 26.2,PASS (SKIP if no image),End-to-end pipeline verified
+SG36,Valid FSH cassette completes full pipeline,FSH1875level.jpeg FSH mode,VALID level≈25.7,YES,VALID 25.7,PASS (SKIP if no image),End-to-end pipeline verified
+SG39,Multiple simultaneous failures,dark+blurred+label-less + flipped,"TOO_DARK,IMAGE_BLURRY,LABELS_INVALID,WRONG_ORIENTATION",NO,All 4 codes present,PASS,All failures reported (AND gate)
+SG40_shape,Structured failure response shape,dark image via gate,valid/status/hormone_level/failure_stage,NO,shape correct,PASS,gate_failure_response format verified
+SG40_handler,Handler returns strict fields on failure,dark image via handler,test_result=INVALID failure_stage/user_message,NO,INVALID fields present,PASS,Extra fields pass through schema (extra=allow)
+,,,,,,,
+NOTE_ASSAY_SIGNAL,,,,,,,The gate does NOT reject faint or absent T lines. Only a missing C line triggers rejection. This matches the production requirement: a negative/low LH result with a valid C line is a legitimate clinical outcome.
+NOTE_WRONG_TYPE,,,,,,,Wrong cassette type (FSH in LH mode) is primarily handled at the FRONTEND (NCC classification in validator.js). Backend adds a secondary check via _check_label_type (NCC against templates) which rejects confident wrong-type cassettes with WRONG_TEST_TYPE code.
+NOTE_PHYSICAL,,,,,,,Physical camera scenarios (partial cassette / missing C-R-T markings / excessive background / obstructed window) are tested via synthetic images in SG05/SG06/SG14/SG15/SG28. Real-camera validation requires physical device testing.

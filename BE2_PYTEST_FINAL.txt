@@ -1,0 +1,235 @@
+============================= test session starts =============================
+collecting ... collected 183 items
+
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT01_health_returns_200 PASSED [  0%]
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT02_health_returns_model_loaded PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT03_root_endpoint PASSED [  1%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT04_analyze_lh_returns_200 PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT05_analyze_fsh_returns_200 PASSED [  2%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT06_response_has_test_result PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT07_invalid_hormone_type_returns_400 PASSED [  3%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT08_missing_file_returns_422 PASSED [  4%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT09_non_image_content_type_returns_400 PASSED [  4%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT10_empty_file_returns_400 PASSED [  5%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT11_case_insensitive_hormone_type PASSED [  6%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT12_response_model_confidence_range PASSED [  6%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT13_dark_image_returns_invalid PASSED [  7%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT14_no_hormone_on_invalid PASSED [  7%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT15_lh_real_strip_accepted PASSED [  8%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT16_fsh_real_strip_accepted PASSED [  8%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT17_response_analysis_status_valid PASSED [  9%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT18_duplicate_requests_independent PASSED [  9%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT19_png_format_accepted PASSED [ 10%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT20_hormone_level_non_negative_on_valid PASSED [ 10%]
+tests/integration/test_api_endpoint.py::TestAnalyzeEndpoint::test_INT21_error_type_on_invalid PASSED [ 11%]
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT22_startup_loads_model_via_context_manager PASSED [ 12%]
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT23_model_unavailable_returns_503 PASSED [ 12%]
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT24_module_level_testclient_does_not_fire_startup PASSED [ 13%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A01_good_quality_image_accepted PASSED [ 13%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A02_very_dark_image_rejected PASSED [ 14%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A03_slightly_dark_image PASSED [ 14%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A04_overexposed_image_rejected PASSED [ 15%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A05_good_brightness_range PASSED [ 15%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A06_low_contrast_image PASSED [ 16%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A07_severe_blur_rejected PASSED [ 16%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A08_sharp_image_passes_focus PASSED [ 17%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A09_empty_image_returns_poor PASSED [ 18%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A10_high_res_image_accepted PASSED [ 18%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A11_quality_score_range PASSED [ 19%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A12_quality_flag_valid_enum PASSED [ 19%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A13_noisy_image PASSED [ 20%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A14_grayscale_input_handled PASSED [ 20%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A15_very_small_image PASSED [ 21%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A16_brightness_exactly_at_lower_bound PASSED [ 21%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A17_brightness_exactly_at_upper_bound PASSED [ 22%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A18_uneven_illumination PASSED [ 22%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A19_contrast_exactly_at_threshold PASSED [ 23%]
+tests/unit/test_color_detector.py::TestImageQuality::test_A20_float_input_in_range PASSED [ 24%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B01_aspect_ratio_valid_cassette PASSED [ 24%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B02_aspect_ratio_too_narrow_rejected PASSED [ 25%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B03_aspect_ratio_too_wide_rejected PASSED [ 25%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B04_rectangularity_threshold PASSED [ 26%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B05_min_area_fraction PASSED [ 26%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B06_passthrough_threshold PASSED [ 27%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B07_no_cassette_returns_fallback PASSED [ 27%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B08_all_white_image PASSED [ 28%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B09_cassette_fills_frame_passthrough PASSED [ 28%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B10_extraction_result_has_image PASSED [ 29%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B11_control_line_zone PASSED [ 30%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B12_control_line_ink_share PASSED [ 30%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B13_extraction_status_valid_values PASSED [ 31%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B14_large_image_downscaled PASSED [ 31%]
+tests/unit/test_color_detector.py::TestCassetteExtraction::test_B15_very_small_image PASSED [ 32%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C01_valid_lh_image_returns_dict PASSED [ 32%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C02_result_has_required_keys PASSED [ 33%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C03_test_result_valid_enum PASSED [ 33%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C04_dark_image_returns_invalid PASSED [ 34%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C05_bright_image_returns_invalid PASSED [ 34%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C06_fsh_hormone_type_accepted PASSED [ 35%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C07_hormone_level_none_or_float PASSED [ 36%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C08_confidence_in_range PASSED [ 36%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C09_invalid_image_no_hormone PASSED [ 37%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C10_error_type_valid_on_failure PASSED [ 37%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C11_analysis_status_valid_enum PASSED [ 38%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C12_max_pixel_limit_rejected PASSED [ 38%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C13_jpeg_format_accepted PASSED [ 39%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C14_case_insensitive_hormone_type PASSED [ 39%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C15_corrupt_bytes_returns_analysis_failed PASSED [ 40%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C16_empty_bytes_returns_analysis_failed PASSED [ 40%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C17_lh_result_has_no_fsh_specific_fields PASSED [ 41%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C18_fsh_result_uses_fsh_range_labels PASSED [ 42%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C19_no_hormone_calculated_from_dark_image PASSED [ 42%]
+tests/unit/test_color_detector.py::TestAnalyzeImage::test_C20_result_does_not_fabricate_values PASSED [ 43%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D01_rd_below_1_returns_none PASSED [ 43%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D02_rd_exactly_1_returns_10 PASSED [ 44%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D03_rd_2_returns_20 PASSED [ 44%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D04_rd_8_capped_at_80 PASSED [ 45%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D05_lh_range_10_15 PASSED [ 45%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D06_lh_range_20_25 PASSED [ 46%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D07_lh_range_40_45 PASSED [ 46%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D08_lh_range_above_80 PASSED [ 47%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D09_boundary_17_5 PASSED [ 48%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D10_boundary_32_5 PASSED [ 48%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D11_confidence_calculation PASSED [ 49%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D12_negative_rd_returns_none PASSED [ 49%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D13_rd_zero_returns_none PASSED [ 50%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D14_very_high_rd_capped PASSED [ 50%]
+tests/unit/test_color_detector.py::TestLHCalculation::test_D15_rd_1_75_exactly PASSED [ 51%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E01_fsh_rd_below_1_returns_none PASSED [ 51%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E02_fsh_range_5_10 PASSED [ 52%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E03_fsh_capped_at_80 PASSED [ 53%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E04_fsh_confidence_range PASSED [ 53%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E05_fsh_range_labels_valid PASSED [ 54%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E06_fsh_level_non_negative PASSED [ 54%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E07_fsh_lh_different_for_same_rd PASSED [ 55%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E08_lh_image_in_fsh_mode_returns_some_result PASSED [ 55%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E09_fsh_image_in_lh_mode_returns_some_result PASSED [ 56%]
+tests/unit/test_color_detector.py::TestFSHCalculation::test_E10_fsh_dual_estimate_uses_c_and_r PASSED [ 56%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LHNegativeLvl.jpeg-LH-True] PASSED [ 57%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH30lvl.jpeg-LH-True] PASSED [ 57%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH375Level.png-LH-True] PASSED [ 58%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH60lvl.jpeg-LH-True] PASSED [ 59%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[LH80lvl.jpeg-LH-True] PASSED [ 59%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH1875level.jpeg-FSH-True] PASSED [ 60%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH30lvl.jpeg-FSH-True] PASSED [ 60%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH375level.jpeg-FSH-True] PASSED [ 61%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH60lvl.jpeg-FSH-True] PASSED [ 61%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_analyzed[FSH75level.jpeg-FSH-True] PASSED [ 62%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[LH30lvl.jpeg-15.0-50.0] PASSED [ 62%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[LH80lvl.jpeg-50.0-80.0] PASSED [ 63%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[FSH30lvl.jpeg-10.0-50.0] PASSED [ 63%]
+tests/unit/test_color_detector.py::TestRealImages::test_real_strip_level_in_expected_range[FSH75level.jpeg-40.0-80.0] PASSED [ 64%]
+tests/unit/test_color_detector.py::TestRealImages::test_negative_lh_returns_none_or_low PASSED [ 65%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G01_mild_blur_lh PASSED [ 65%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G02_moderate_blur_lh PASSED [ 66%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G03_severe_blur_lh_rejected PASSED [ 66%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G04_slight_rotation_lh PASSED [ 67%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G05_15_degree_rotation PASSED [ 67%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G06_darkened_lh PASSED [ 68%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G07_brightened_lh PASSED [ 68%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G08_mild_noise_lh PASSED [ 69%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G09_heavy_noise_lh PASSED [ 69%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G10_top_cropped_lh PASSED [ 70%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G11_bottom_cropped_lh PASSED [ 71%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G12_left_cropped_lh PASSED [ 71%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G13_right_cropped_lh PASSED [ 72%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G14_upside_down_lh PASSED [ 72%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G15_mild_blur_fsh PASSED [ 73%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G16_darkened_fsh PASSED [ 73%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G17_slight_rotation_fsh PASSED [ 74%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G18_different_scales_lh PASSED [ 74%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G19_different_scales_fsh PASSED [ 75%]
+tests/unit/test_color_detector.py::TestAugmentedImages::test_G20_repeated_analysis_consistent PASSED [ 75%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H01_lh_image_to_lh_endpoint PASSED [ 76%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H02_fsh_image_to_fsh_endpoint PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H03_lh_image_to_fsh_endpoint_no_crash PASSED [ 77%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H04_fsh_image_to_lh_endpoint_no_crash PASSED [ 78%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H05_H06_all_white_image_both_types[LH] PASSED [ 78%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H05_H06_all_white_image_both_types[FSH] PASSED [ 79%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H07_H08_black_image_both_types[LH] PASSED [ 79%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H07_H08_black_image_both_types[FSH] PASSED [ 80%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H09_no_cross_calculation_when_invalid PASSED [ 80%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H10_H11_cross_submission_no_fabrication[LH30lvl.jpeg-LH-FSH] PASSED [ 81%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H10_H11_cross_submission_no_fabrication[FSH30lvl.jpeg-FSH-LH] PASSED [ 81%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H12_state_not_shared_between_calls PASSED [ 82%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[LH30lvl.jpeg] PASSED [ 83%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[LH375Level.png] PASSED [ 83%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[LH60lvl.jpeg] PASSED [ 84%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[FSH30lvl.jpeg] PASSED [ 84%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[FSH375level.jpeg] PASSED [ 85%]
+tests/unit/test_color_detector.py::TestCrossIdentification::test_H13_all_valid_strips_dont_crash[FSH60lvl.jpeg] PASSED [ 85%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I01_single_pixel_image PASSED [ 86%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I02_non_rgb_input PASSED [ 86%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I03_rgba_input PASSED [ 87%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I04_exif_rotation_handled PASSED [ 87%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I05_bmp_format PASSED [ 88%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I06_tiff_format PASSED [ 89%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I07_analysis_status_failed_on_invalid PASSED [ 89%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I08_analysis_status_completed_on_valid PASSED [ 90%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I09_debug_field_present_on_valid PASSED [ 90%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I10_image_quality_flag_valid PASSED [ 91%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I11_very_low_quality_score PASSED [ 91%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I12_model_version_attribute PASSED [ 92%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I13_detector_has_validator PASSED [ 92%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I14_input_size_attribute PASSED [ 93%]
+tests/unit/test_color_detector.py::TestEdgeCases::test_I15_multiple_sequential_requests PASSED [ 93%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J01_white_rectangle_detected_as_cassette PASSED [ 94%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J02_multiple_objects_selects_largest PASSED [ 95%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J01b_plain_white_rectangle_without_control_line_does_not_produce_valid_analysis PASSED [ 95%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J03_flip_detection_on_inverted_cassette PASSED [ 96%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J04_extraction_preserves_dimensions PASSED [ 96%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J05_fallback_returns_original_image PASSED [ 97%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J06_passthrough_returns_original_image PASSED [ 97%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J07_control_line_check_requires_ink PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J08_extraction_result_dataclass PASSED [ 98%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J09_aspect_ratio_logged_on_extraction PASSED [ 99%]
+tests/unit/test_color_detector.py::TestCassetteDetectionPipeline::test_J10_rectangularity_logged_on_extraction PASSED [100%]
+
+============================== warnings summary ===============================
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:31
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\starlette\testclient.py:31: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_confidence" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+app\main.py:95
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Project Test Strip Analyser\Project Test Strip Analyser\apps\ml-service\app\main.py:95: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT01_health_returns_200
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT22_startup_loads_model_via_context_manager
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT24_module_level_testclient_does_not_fire_startup
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py:690: DeprecationWarning: The 'app' shortcut is now deprecated. Use the explicit style 'transport=WSGITransport(app=...)' instead.
+    warnings.warn(message, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: c:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\BE2_PYTEST_FINAL.xml -
+====================== 183 passed, 9 warnings in 15.70s =======================

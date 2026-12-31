@@ -1,0 +1,26 @@
+{
+  "https://cycleiq-web-theta.vercel.app/": {
+    "http": 200,
+    "ms": 866,
+    "body_len": 7830,
+    "snippet": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\" />\n  <title>CYCLE IQ Scanner</title>\n  <link rel=\"stylesheet\" href=\"style.css\" />\n</head>\n<body>\n\n  <!-- \u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550"
+  },
+  "https://cycleiq-web-theta.vercel.app/app.js": {
+    "http": 200,
+    "ms": 903,
+    "body_len": 7182,
+    "snippet": "/**\n * CYCLE IQ Web Scanner \u2014 v4.0\n *\n * COMPLETE REWRITE with:\n * - Correct coordinate mapping (scan-area origin, not video origin)\n * - Simplified corner detection (no corner checks for alignment - only brightness/blur/stability)\n * - Diagnostic panel for live debugging\n * - Robust capture pipelin"
+  },
+  "https://cycleiq-web-theta.vercel.app/scanner-state.js": {
+    "http": 200,
+    "ms": 1377,
+    "body_len": 7026,
+    "snippet": "/**\n * CYCLE IQ \u2014 Strict LH Camera Validation and State Machine  v1.0\n *\n * Implements the full canCapture gate:\n *   cassetteDetected AND fullyInsideROI AND validCoverage\n *   AND correctOrientation AND confirmedLH AND NOT detectedFSH\n *   AND cMarkingVisible AND rMarkingVisible AND tMarkingVisible"
+  },
+  "https://cycleiq-ml-service-1.onrender.com/": {
+    "http": 200,
+    "ms": 3425,
+    "body_len": 166,
+    "snippet": "{\"service\":\"CycleIQ ML Service\",\"version\":\"0.1.0\",\"endpoints\":{\"health\":\"/health\",\"analyze\":\"/analyze (POST)\",\"batch_analyze\":\"/batch-analyze (POST)\",\"info\":\"/info\"}}"
+  }
+}

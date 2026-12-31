@@ -1,0 +1,50 @@
+hormone_type         expected   actual PASS/FAIL
+--------------------------------------------------
+'LH'                      200      200 PASS
+'FSH'                     200      200 PASS
+'lh'                      200      200 PASS
+'fsh'                     200      200 PASS
+'  LH  '                  200      200 PASS
+'  FSH  '                 200      200 PASS
+'UNKNOWN'                 400      400 PASS
+''                        400      400 PASS
+'   '                     400      400 PASS
+'XYZ'                     400      400 PASS
+'LHFSH'                   400      400 PASS
+'PROGESTERONE'            400      400 PASS
+'0'                       400      400 PASS
+'LH\nFSH'                 400      400 PASS
+
+Overall: ALL PASS
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_confidence" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+2026-12-30 14:54:39,650 [PERF] [93149F10] READ  1KB in 0ms  type=LH
+INFO:cycleiq.perf:[93149F10] READ  1KB in 0ms  type=LH
+2026-12-30 14:54:39,691 [PERF] [93149F10] DONE  total=40ms  analyze=40ms  result=INVALID  level=None
+INFO:cycleiq.perf:[93149F10] DONE  total=40ms  analyze=40ms  result=INVALID  level=None
+2026-12-30 14:54:39,693 [PERF] [195719A0] READ  1KB in 0ms  type=FSH
+INFO:cycleiq.perf:[195719A0] READ  1KB in 0ms  type=FSH
+2026-12-30 14:54:39,699 [PERF] [195719A0] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+INFO:cycleiq.perf:[195719A0] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+2026-12-30 14:54:39,701 [PERF] [7CAE1C34] READ  1KB in 0ms  type=LH
+INFO:cycleiq.perf:[7CAE1C34] READ  1KB in 0ms  type=LH
+2026-12-30 14:54:39,708 [PERF] [7CAE1C34] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+INFO:cycleiq.perf:[7CAE1C34] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+2026-12-30 14:54:39,710 [PERF] [F6885AD4] READ  1KB in 0ms  type=FSH
+INFO:cycleiq.perf:[F6885AD4] READ  1KB in 0ms  type=FSH
+2026-12-30 14:54:39,716 [PERF] [F6885AD4] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+INFO:cycleiq.perf:[F6885AD4] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+2026-12-30 14:54:39,718 [PERF] [E87AFCD7] READ  1KB in 0ms  type=LH
+INFO:cycleiq.perf:[E87AFCD7] READ  1KB in 0ms  type=LH
+2026-12-30 14:54:39,725 [PERF] [E87AFCD7] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+INFO:cycleiq.perf:[E87AFCD7] DONE  total=6ms  analyze=6ms  result=INVALID  level=None
+2026-12-30 14:54:39,727 [PERF] [DDCFF4F3] READ  1KB in 0ms  type=FSH
+INFO:cycleiq.perf:[DDCFF4F3] READ  1KB in 0ms  type=FSH
+2026-12-30 14:54:39,733 [PERF] [DDCFF4F3] DONE  total=5ms  analyze=5ms  result=INVALID  level=None
+INFO:cycleiq.perf:[DDCFF4F3] DONE  total=5ms  analyze=5ms  result=INVALID  level=None

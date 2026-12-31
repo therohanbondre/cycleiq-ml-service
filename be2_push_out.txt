@@ -1,0 +1,23 @@
+CMD: git pull --rebase origin main
+ERR: From https://github.com/therohanbondre/cycleiq-ml-service
+ * branch            main       -> FETCH_HEAD
+   3c4640e..f6fbfa3  main       -> origin/main
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/main.
+CMD: git push origin main
+ERR: To https://github.com/therohanbondre/cycleiq-ml-service.git
+   f6fbfa3..5213dcb  main -> main
+PUSH OK
+CMD: git log --oneline -5
+OUT: 5213dcb Fix test_J01: add noise+correct control-line to cassette fixture; add .gitignore
+f6fbfa3 Backend: strict validation gate, 500+ test framework, event mapping contract tests
+3c4640e Perf: set LOG_LEVEL=WARNING, add per-stage timing, remove verbose checkpoints
+835308a Add Dockerfile back
+d8bd163 Remove Dockerfile to use Python runtime
+CMD: git status --short
+OUT: ?? NODE_TEST_RESULTS.txt
+?? PYTHON_TEST_RESULTS.txt
+?? PYTHON_TEST_RESULTS.xml
+?? tests/__init__.py
+?? tests/integration/
+?? tests/unit/__init__.py

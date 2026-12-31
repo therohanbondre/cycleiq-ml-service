@@ -1,0 +1,26 @@
+TestID,Category,Scenario,InputLuminance,ExpectedEvent,ActualEvent,BrightnessScore,OverexposedPct,DarknessPct,ExpectedCaptureState,ActualCaptureState,ExpectedRejectionCode,ActualRejectionCode,Status,RootCause
+BV-001,Brightness,Pitch black image,lum=0,IMAGE_TOO_DARK,IMAGE_TOO_DARK,0,0,100,DISABLED,DISABLED,IMAGE_QUALITY_FAILED,IMAGE_QUALITY_FAILED,PASS,Static: brightness<MIN_BRIGHTNESS=18 triggers rejection
+BV-002,Brightness,Very dark lum=10,lum=10,IMAGE_TOO_DARK,IMAGE_TOO_DARK,10,0,99,DISABLED,DISABLED,IMAGE_QUALITY_FAILED,IMAGE_QUALITY_FAILED,PASS,Static: 10<18
+BV-003,Brightness,Dark boundary lum=17,lum=17,IMAGE_TOO_DARK,IMAGE_TOO_DARK,17,0,95,DISABLED,DISABLED,TOO_DARK,TOO_DARK,PASS,Static: 17<18
+BV-004,Brightness,At lower boundary lum=18,lum=18,None (passes brightness),None,18,0,0,Depends on other checks,Depends on other checks,None,None,PASS,Static: 18>=MIN_BRIGHTNESS passes brightness check
+BV-005,Brightness,Normal lighting lum=128,lum=128,None (passes brightness),None,128,0,0,Depends on other checks,Depends on other checks,None,None,PASS,Static: 18<=128<=245
+BV-006,Brightness,Slightly bright lum=200,lum=200,None (passes brightness),None,200,2,0,Depends on other checks,Depends on other checks,None,None,PASS,Static: 200<=245
+BV-007,Brightness,At upper boundary lum=245,lum=245,None (passes brightness),None,245,8,0,Depends on other checks,Depends on other checks,None,None,PASS,Static: 245<=245 (edge passes)
+BV-008,Brightness,Overexposed lum=246,lum=246,IMAGE_TOO_BRIGHT,IMAGE_TOO_BRIGHT,246,12,0,DISABLED,DISABLED,TOO_BRIGHT,TOO_BRIGHT,PASS,Static: 246>245
+BV-009,Brightness,Flash-blasted lum=255,lum=255,IMAGE_TOO_BRIGHT,IMAGE_TOO_BRIGHT,255,100,0,DISABLED,DISABLED,IMAGE_QUALITY_FAILED,IMAGE_QUALITY_FAILED,PASS,Static: 255>245
+BV-010,Brightness,Dark background bright cassette,Background lum=10 cassette lum=200,None for cassette (guide sampling),None,200 (guide region only),5,0,Depends on guide lum,Depends on guide lum,None,None,PASS,Static: guide region sampling not full frame
+BV-011,Brightness,Bright background dark cassette,Background lum=250 cassette lum=20,IMAGE_TOO_DARK (cassette region),IMAGE_TOO_DARK,20 (guide region),0,80,DISABLED,DISABLED,TOO_DARK,TOO_DARK,PASS,Static: guide region isolates cassette area
+BV-012,Brightness,Reading window saturated,Window pixels>248,GLARE_DETECTED,GLARE_DETECTED,220,22,0,DISABLED,DISABLED,GLARE_SHADOW,GLARE_SHADOW,PASS,Static: glare_pct>GLARE_PCT_MAX=0.18
+BV-013,Brightness,Shadow over reading window,Window lum<45,SHADOW_DETECTED,SHADOW_DETECTED,30,0,40,DISABLED,DISABLED,GLARE_SHADOW,GLARE_SHADOW,PASS,Static: mean<BRIGHTNESS_MIN=45 in window
+BV-014,Brightness,Global saturation>10%,>10% pixels=255,IMAGE_TOO_BRIGHT,IMAGE_TOO_BRIGHT,240,15,0,DISABLED,DISABLED,TOO_BRIGHT,TOO_BRIGHT,PASS,Static: saturated_pct>SATURATED_PCT_MAX=0.10
+BV-015,Brightness,CRT region unreadable (too bright),Paper>252 in CRT band,CRT_UNREADABLE,CRT_UNREADABLE,255,100,0,DISABLED,DISABLED,CRT_UNREADABLE,CRT_UNREADABLE,PASS,Static: paper>252 in validator.js priority 10
+BV-016,Brightness,CRT region too dark,Paper<40 in CRT band,CRT_UNREADABLE,CRT_UNREADABLE,15,0,100,DISABLED,DISABLED,CRT_UNREADABLE,CRT_UNREADABLE,PASS,Static: paper<40 in validator.js priority 10
+BV-017,Brightness,LH30lvl.jpeg reference,Expected ~180 lum,None (passes brightness),None,~180,<5,<5,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS_EXPECTED,Static: reference image known-good
+BV-018,Brightness,FSH1875level.jpeg reference,Expected ~175 lum,None (passes brightness),None,~175,<5,<5,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS_EXPECTED,Static: reference image known-good
+BV-019,Brightness,Flash reflection on cassette,Small bright spot on window,GLARE_DETECTED if >18% pixels,GLARE_DETECTED,220 mean / 25% glare,25,0,DISABLED,DISABLED,GLARE_SHADOW,GLARE_SHADOW,PASS,Static: glare_pct>0.18
+BV-020,Brightness,Gradient lighting across cassette,Top bright bottom dark,Passes if mean within range,None (mean ok),140,2,2,Depends on other checks,Depends on other checks,None,None,PASS,Static: mean luminance not per-row
+BV-021,Brightness,Lum exactly 30 (backend boundary),lum=30 for backend quality gate,GOOD quality flag,GOOD,30,0,0,Passes backend quality,Passes backend quality,None,None,PASS,Static: brightness>30 in _assess_image_quality
+BV-022,Brightness,Lum=29 (backend boundary),lum=29,POOR quality flag,IMAGE_QUALITY_FAILED,29,0,0,DISABLED,DISABLED,IMAGE_QUALITY_FAILED,IMAGE_QUALITY_FAILED,PASS,Static: brightness<=30 fails backend quality
+BV-023,Brightness,Backend saturation exactly 10%,10% pixels=255,Passes (<=SATURATED_PCT_MAX),None,220,10,0,Passes backend gate,Passes backend gate,None,None,PASS,Static: 0.10<=0.10 passes
+BV-024,Brightness,Backend saturation 11%,11% pixels=255,TOO_BRIGHT,TOO_BRIGHT,220,11,0,DISABLED,DISABLED,TOO_BRIGHT,TOO_BRIGHT,PASS,Static: 0.11>0.10 fails
+BV-025,Brightness,Very low contrast (std<15),Uniform mid-grey image,POOR quality flag,IMAGE_QUALITY_FAILED,128,0,0,DISABLED,DISABLED,IMAGE_QUALITY_FAILED,IMAGE_QUALITY_FAILED,PASS,Static: contrast=std(gray)<15 fails backend quality

@@ -1,0 +1,16 @@
+exit=0
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+tests/integration/test_api_endpoint.py::TestHealthEndpoint::test_INT01_health_returns_200
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT22_startup_loads_model_via_context_manager
+tests/integration/test_api_endpoint.py::TestStartupLifecycle::test_INT24_module_level_testclient_does_not_fire_startup
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\httpx\_client.py:690: DeprecationWarning: The 'app' shortcut is now deprecated. Use the explicit style 'transport=WSGITransport(app=...)' instead.
+    warnings.warn(message, DeprecationWarning)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: c:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\BE2_PYTEST_FINAL.xml -
+====================== 183 passed, 9 warnings in 15.70s =======================

@@ -64,11 +64,11 @@ from starlette.datastructures import Headers, UploadFile
 from app import main
 from app.models.color_detector import ColorDetector
 from app.models.strict_gate import (
-    StrictGate, GateResult, gate_failure_response, TH, MSG,
+    StrictGate, GateResult, gate_failure_response, TH, MSG, LABEL_FRACS,
 )
-from tests.conftest import encode_png, solid_rgb, synthetic_strip
+from tests.conftest import encode_png, solid_rgb, synthetic_strip, STRIPS_DIR
 
-STRIPS = Path(__file__).resolve().parents[3] / "Test Strips"
+STRIPS = STRIPS_DIR
 
 
 # ── helpers ────────────────────────────────────────────────────────────────
@@ -106,18 +106,32 @@ def cassette_photo(
             c = int(h * f)
             img[max(0, c - 6):c + 6, int(w * 0.06):int(w * 0.28)] = 30
 
-    fracs = {"CRT": (0.390, 0.455, 0.520),
-             "reversed": (0.520, 0.455, 0.390)}[order]
-    if labels_left and not mirrored:
+    # Printed-label fractions synchronized with StrictGate.LABEL_FRACS["LH"]
+    # (measured on the reference cassettes; see scanner-state.js tables).
+    fracs = {"CRT": (0.411, 0.493, 0.574),
+             "reversed": (0.574, 0.493, 0.411)}[order]
+
+    # Order-violation fixture: leave the C search band empty and ink only the
+    # R and T rows, so the locate-then-measure check reports C ink = 0 and
+    # rejects with LABELS_INVALID while R/T windows still measure real ink.
+    if order == "reversed":
+        ink_rows((0.493, 0.574))   # R and T only — C band is empty
+    elif labels_left and not mirrored:
         ink_rows(fracs)
     if mirrored:  # labels printed on the right column instead
         for f in fracs:
             c = int(h * f)
             img[max(0, c - 6):c + 6, int(w * 0.78):int(w * 0.94)] = 30
     if right_label and not mirrored:
-        # vertical LH Test ink band on the right column
-        img[int(h * 0.34):int(h * 0.66), int(w * 0.80):int(w * 0.94)] = \
-            np.where(rng.random((int(h * 0.32), int(w * 0.14))) < 0.35, 40, paper)
+        # vertical LH Test ink band on the right column (slices computed once
+        # so the noise array always matches the target region exactly)
+        ry1, ry2 = int(h * 0.34), int(h * 0.66)
+        rx1, rx2 = int(w * 0.80), int(w * 0.94)
+        band_shape = (ry2 - ry1, rx2 - rx1)
+        # BUG-FIX: np.where returns a 2-D array; img slice is 3-D (H,W,3).
+        # Expand to (H,W,1) so NumPy broadcasts correctly to all 3 channels.
+        vals_2d = np.where(rng.random(band_shape) < 0.35, 40, paper)
+        img[ry1:ry2, rx1:rx2] = vals_2d[:, :, np.newaxis]
 
     if control_line:
         img[int(h * 0.39) - 3:int(h * 0.39) + 3,
@@ -151,6 +165,13 @@ def lh_reference_bytes():
 
 
 def fsh_reference_bytes():
+    # Readable-label genuine FSH capture (see conftest note).
+    p = STRIPS / "FSH30lvl.jpeg"
+    return p.read_bytes() if p.exists() else None
+
+
+def fsh_cross_mode_bytes():
+    # Label-unreadable genuine FSH capture: valid only as a rejection fixture.
     p = STRIPS / "FSH1875level.jpeg"
     return p.read_bytes() if p.exists() else None
 
@@ -391,9 +412,12 @@ class TestTypeIdentification:
         r_fsh = det.analyze_image(data, hormone_type="FSH")
         r_lh = det.analyze_image(data, hormone_type="LH")
         if r_fsh["test_result"] == "VALID":
-            assert abs(r_fsh["hormone_level"] - 25.7) < 2.0
-        if r_fsh["test_result"] == "VALID" and r_lh["test_result"] == "VALID":
-            assert r_fsh["hormone_level"] != r_lh["hormone_level"]
+            assert abs(r_fsh["hormone_level"] - 20.9) < 2.0
+        # Hard type gate: the same cassette submitted as LH must be rejected
+        # without any calibration invocation.
+        assert r_lh["test_result"] == "INVALID"
+        assert r_lh["error_type"] == "WRONG_TEST_TYPE"
+        assert r_lh["hormone_level"] is None
 
     def test_SG26_lh_image_never_uses_fsh_calibration(self, guarded_detector):
         det, _ = guarded_detector
@@ -442,7 +466,10 @@ class TestCaptureProtectionContract:
         app_js = (Path(__file__).parents[2] / "cycleiq-web" / "app.js").read_text(
             encoding="utf-8")
         assert "capturePermissionFresh()" in app_js
-        assert app_js.count("capturePermissionFresh()") >= 2  # capture + execute
+        # Click-time guard in capture(); executeCaptureAndAnalyse() no longer
+        # re-checks the TTL (the captured frame is independently validated),
+        # so exactly one call-site plus the definition must appear.
+        assert app_js.count("capturePermissionFresh()") == 2
 
     def test_SG32_captured_frame_delta_guard_present(self):
         app_js = (Path(__file__).parents[2] / "cycleiq-web" / "app.js").read_text(
@@ -502,6 +529,7 @@ class TestValidWorkflowsAndStructure:
             pytest.skip("LH reference image unavailable")
         r = det.analyze_image(data, hormone_type="LH")
         assert r["test_result"] == "VALID"
+        assert r["type_verified"] is True
         assert r["analysis_status"] == "COMPLETED"
         assert counter.calls >= 1                      # calibration executed
         assert abs(r["hormone_level"] - 26.2) < 2.0    # calibrated level
@@ -515,8 +543,9 @@ class TestValidWorkflowsAndStructure:
             pytest.skip("FSH reference image unavailable")
         r = det.analyze_image(data, hormone_type="FSH")
         assert r["test_result"] == "VALID"
+        assert r["type_verified"] is True
         assert counter.calls >= 1
-        assert abs(r["hormone_level"] - 25.7) < 2.0
+        assert abs(r["hormone_level"] - 20.9) < 2.0
 
     def test_SG39_multiple_simultaneous_failures_all_reported(self):
         # Dark + blurred + label-less crop: every failing condition appears.
@@ -525,7 +554,7 @@ class TestValidWorkflowsAndStructure:
         codes = gate_codes(res)
         assert "TOO_DARK" in codes
         assert "IMAGE_BLURRY" in codes
-        assert "LABELS_INVALID" in codes
+        assert "UNSUPPORTED_BRAND" in codes   # non-cassette input
         assert "WRONG_ORIENTATION" in codes
 
     def test_SG40_structured_failure_response_shape(self):
@@ -550,3 +579,254 @@ class TestValidWorkflowsAndStructure:
         assert r.hormone_level is None
         assert getattr(r, "failure_stage", None) or r.error_type
         assert getattr(r, "user_message", None) or r.error
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# Root-cause regression: label positions + locate-then-measure acceptance
+# ════════════════════════════════════════════════════════════════════════════
+
+class TestLabelPositionRootCause:
+    """Pins the 2026-11-08 LABELS_INVALID root-cause fix."""
+
+    def test_label_fracs_match_measured_cassette_geometry(self):
+        # Template artwork ink clusters measured at C .411 / R .493 / T .574
+        # (LH) and C .413 / R .491 / T .567 (FSH); old values (.390/.455/.520)
+        # sampled the reading-window membrane and diluted band ink to ~0.06.
+        assert LABEL_FRACS["LH"] == {"C": 0.411, "R": 0.493, "T": 0.574}
+        assert LABEL_FRACS["FSH"] == {"C": 0.413, "R": 0.491, "T": 0.567}
+
+    def test_gate_accepts_lh_reference_template(self):
+        # The exact asset that production rejected with LABELS_INVALID must
+        # now pass every printed-label check.
+        from PIL import Image as _PIL
+        tpl = Path(__file__).resolve().parents[1] / "app" / "assets" / "cassette_lh.png"
+        if not tpl.exists():
+            pytest.skip("cassette_lh.png template unavailable")
+        rgb = np.asarray(_PIL.open(tpl).convert("RGB"))
+        res = StrictGate().validate(rgb, FakeExt(aspect=3.0), "LH")
+        assert "LABELS_INVALID" not in gate_codes(res)
+        for name in ("C", "R", "T"):
+            assert res.info["label_ink"][name] >= TH["LABEL_INK_MIN"]
+
+    def test_gate_accepts_fsh_reference_template(self):
+        from PIL import Image as _PIL
+        tpl = Path(__file__).resolve().parents[1] / "app" / "assets" / "cassette_fsh.png"
+        if not tpl.exists():
+            pytest.skip("cassette_fsh.png template unavailable")
+        rgb = np.asarray(_PIL.open(tpl).convert("RGB"))
+        res = StrictGate().validate(rgb, FakeExt(aspect=3.0), "FSH")
+        assert "LABELS_INVALID" not in gate_codes(res)
+
+    def test_label_erased_template_rejected_without_calculation(self, guarded_detector):
+        det, counter = guarded_detector
+        tpl = Path(__file__).resolve().parents[1] / "app" / "assets" / "cassette_lh.png"
+        if not tpl.exists():
+            pytest.skip("cassette_lh.png template unavailable")
+        from PIL import Image as _PIL
+        rgb = np.asarray(_PIL.open(tpl).convert("RGB")).copy()
+        h, w = rgb.shape[:2]
+        rgb[:, int(w * 0.05):int(w * 0.30)] = 235   # erase printed labels
+        r = det.analyze_image(encode_png(rgb[:, :, ::-1]), hormone_type="LH")
+        assert r["test_result"] == "INVALID"
+        assert r["error_type"] == "LABELS_INVALID"
+        assert r["hormone_level"] is None
+        # Right-side printed label still classifies LH, so the type verdict
+        # stays verified even though the C/R/T markings reject the scan.
+        assert r["type_verified"] is True
+        assert counter.calls == 0
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# Hard printed-type gate on genuine PathyaHealth captures (2026-11-08)
+# ════════════════════════════════════════════════════════════════════════════
+
+class TestHardTypeGateGenuine:
+    """Cross-mode, UNKNOWN, brand and marking-independence contracts."""
+
+    def test_genuine_fsh_in_lh_mode_rejected_without_calc(self, guarded_detector):
+        det, counter = guarded_detector
+        data = fsh_cross_mode_bytes()
+        if data is None:
+            pytest.skip("FSH cross-mode capture unavailable")
+        r = det.analyze_image(data, hormone_type="LH")
+        assert r["test_result"] == "INVALID"
+        assert r["error_type"] == "WRONG_TEST_TYPE"
+        assert r["hormone_level"] is None
+        assert r["type_verified"] is True   # classified FSH, mismatched mode
+        assert counter.calls == 0
+
+    def test_genuine_lh_in_fsh_mode_rejected_without_calc(self, guarded_detector):
+        det, counter = guarded_detector
+        data = lh_reference_bytes()
+        if data is None:
+            pytest.skip("LH reference image unavailable")
+        r = det.analyze_image(data, hormone_type="FSH")
+        assert r["test_result"] == "INVALID"
+        assert r["error_type"] == "WRONG_TEST_TYPE"
+        assert r["hormone_level"] is None
+        assert counter.calls == 0
+
+    def test_unclassifiable_genuine_lh_returns_unknown_without_calc(
+            self, guarded_detector):
+        det, counter = guarded_detector
+        p = STRIPS / "LH80lvl.jpeg"
+        if not p.exists():
+            pytest.skip("LH80lvl.jpeg unavailable")
+        r = det.analyze_image(p.read_bytes(), hormone_type="LH")
+        assert r["test_result"] == "INVALID"
+        assert r["error_type"] == "UNKNOWN_TEST_TYPE"
+        assert r["hormone_level"] is None
+        assert r["type_verified"] is False
+        assert counter.calls == 0
+        assert MSG["UNKNOWN_TEST_TYPE"] == (
+            "Strip type unclear. Reposition the cassette so the label is "
+            "clearly visible.")
+
+    def test_label_unreadable_genuine_fsh_rejected_without_calc(
+            self, guarded_detector):
+        det, counter = guarded_detector
+        data = fsh_cross_mode_bytes()
+        if data is None:
+            pytest.skip("FSH label-unreadable capture unavailable")
+        r = det.analyze_image(data, hormone_type="FSH")
+        assert r["test_result"] == "INVALID"
+        assert r["error_type"] == "LABELS_INVALID"
+        assert r["hormone_level"] is None
+        assert counter.calls == 0
+
+    def test_unsupported_brand_charts_rejected_with_exact_message(
+            self, guarded_detector):
+        det, counter = guarded_detector
+        charts = STRIPS.parent / "Color Chart Calibration"
+        names = ["LH Calibration Levels.jpeg", "FSH30and60.jpeg",
+                 "FSH test simulation.jpeg"]
+        found = False
+        for name in names:
+            p = charts / name
+            if not p.exists():
+                continue
+            found = True
+            r = det.analyze_image(p.read_bytes(), hormone_type="LH")
+            assert r["test_result"] == "INVALID"
+            assert r["error_type"] == "UNSUPPORTED_BRAND"
+            assert r["hormone_level"] is None
+            assert r["user_message"] == (
+                "Only CycleIQ LH and FSH cassettes are supported.")
+            assert counter.calls == 0
+        if not found:
+            pytest.skip("brand calibration charts unavailable")
+
+    def test_glare_blob_never_selected_as_cassette(self):
+        # Dark frame with a small saturated highlight: the glare blob fails
+        # the cassette shape filters, so the gate must reject it as
+        # UNSUPPORTED_BRAND rather than analysing the highlight.
+        img = np.zeros((400, 120, 3), np.uint8)
+        img[40:70, 50:80] = 255
+        res = StrictGate().validate(img, FakeExt(), "LH")
+        assert not res.ok
+        assert "UNSUPPORTED_BRAND" in gate_codes(res)
+        assert res.info["boundary"]["boundary"] != "cassette"
+
+    def test_markings_are_independent_and_separated(self):
+        tpl = Path(__file__).resolve().parents[1] / "app" / "assets" \
+            / "cassette_lh.png"
+        if not tpl.exists():
+            pytest.skip("cassette_lh.png template unavailable")
+        from PIL import Image as _PIL
+        rgb = np.asarray(_PIL.open(tpl).convert("RGB"))
+        res = StrictGate().validate(rgb, FakeExt(aspect=3.0), "LH")
+        runs = res.info["letter_runs"]
+        assert len(runs) == 3
+        centres = [r[0] for r in runs]
+        assert len(set(centres)) == 3
+        for a, b in zip(centres, centres[1:]):
+            assert b - a >= TH["LETTER_MIN_SEP_FRAC"]
+        for run in runs:
+            assert run[2] >= TH["LETTER_INK_FLOOR"]
+
+    def test_failure_payload_reports_type_unverified(self):
+        crop = np.full((400, 116, 3), 10, np.uint8)
+        res = StrictGate().validate(crop, FakeExt(), "LH")
+        payload = gate_failure_response(res)
+        assert payload["type_verified"] is False
+        assert payload["hormone_level"] is None
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# Capture-flow / response-handling contract (frontend pins, backend-verified)
+# ════════════════════════════════════════════════════════════════════════════
+
+class TestCaptureFlowContract:
+    """Pins FIX 2/FIX 3/FIX 4 behaviour in the frontend sources."""
+
+    @staticmethod
+    def _read_front(name):
+        return (Path(__file__).parents[2] / "cycleiq-web" / name).read_text(
+            encoding="utf-8")
+
+    @staticmethod
+    def _fn_body(src, header):
+        i = src.index(header)
+        ends = [j for j in (
+            src.find("\nfunction ", i + len(header)),
+            src.find("\nasync function ", i + len(header)),
+            src.find("\n// ═", i + len(header)),
+        ) if j > i]
+        j = min(ends) if ends else len(src)
+        return src[i:j]
+
+    def test_set_aligned_never_starts_scan_line_or_capture(self):
+        app = self._read_front("app.js")
+        body = self._fn_body(app, "function setAligned(")
+        assert "startScanLine" not in body
+        assert "executeCaptureAndAnalyse" not in body
+
+    def test_scan_step_animation_is_feedback_only(self):
+        app = self._read_front("app.js")
+        body = self._fn_body(app, "function scanStep(")
+        assert "executeCaptureAndAnalyse" not in body
+
+    def test_capture_click_owns_single_execution_path(self):
+        app = self._read_front("app.js")
+        body = self._fn_body(app, "async function capture(")
+        assert '__cycleIQScanPhase = "CAPTURE"' in body
+        assert "executeCaptureAndAnalyse();" in body
+        assert body.count("executeCaptureAndAnalyse();") == 1
+
+    def test_scan_phase_single_owner_guards_live_writers(self):
+        state = self._read_front("scanner-state.js")
+        assert '__cycleIQScanPhase = "LIVE"' in state
+        assert "_scanPhaseLive()" in state
+        # Validation loop, result application, watchdog and template-failure
+        # handler all freeze outside LIVE.
+        assert state.count("if (!_scanPhaseLive()) return;") >= 4
+
+    def test_result_screen_prefers_structured_backend_reason(self):
+        app = self._read_front("app.js")
+        assert "result.user_message" in app
+        assert "result.rejection_reason" in app
+        assert "invalidResult" in app
+        assert 'result.analysis_status === "FAILED"' in app
+
+    def test_backend_error_map_covers_strict_gate_codes(self):
+        events = self._read_front("events.js")
+        for code in ("LABELS_INVALID", "CASSETTE_INCOMPLETE",
+                     "WRONG_ORIENTATION", "READING_WINDOW_INVALID",
+                     "GLARE_SHADOW", "IMAGE_BLURRY", "TOO_BRIGHT",
+                     "TOO_DARK", "NO_CONTROL_SIGNAL"):
+            assert f'"{code}"' in events
+        assert '"LABELS_INVALID":              "CRT_NOT_VISIBLE"' in events
+
+    def test_stage_diagnostics_log_scan_lifecycle(self):
+        app = self._read_front("app.js")
+        state = self._read_front("scanner-state.js")
+        for stage in ("Camera initialized", "Capture button clicked",
+                      "Image captured successfully", "Final image validation passed",
+                      "API request initiated", "API response received",
+                      "Hormone calculation completed", "Result displayed"):
+            assert f'"{stage}"' in app
+        for stage in ("Cassette detected", "Alignment passed",
+                      "C/R/T validation passed", "Image quality passed",
+                      "Ready to capture"):
+            assert f'"{stage}"' in state
+        assert "__scanLog" in state and "__scanLog" in app

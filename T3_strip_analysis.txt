@@ -1,0 +1,32 @@
+File                         Type  Nominal  Measured    Delta TestResult ErrorType
+-------------------------------------------------------------------------------------
+LH30lvl.jpeg                 LH       26.2      None       n/a  INVALID    LABELS_INVALID  (148ms)
+LH60lvl.jpeg                 LH       60.0      None       n/a  INVALID    LABELS_INVALID  (140ms)
+LH80lvl.jpeg                 LH       80.0      None       n/a  INVALID    LABELS_INVALID  (32ms)
+LHNegativeLvl.jpeg           LH       None      None       n/a  INVALID    IMAGE_BLURRY  (84ms)
+LH375Level.png               LH       37.5      None       n/a  INVALID    IMAGE_BLURRY  (85ms)
+LH_sheet_150.png             LH      150.0      None       n/a  INVALID    IMAGE_BLURRY  (64ms)
+LH_sheet_18.75.png           LH      18.75      None       n/a  INVALID    LABELS_INVALID  (78ms)
+LH_sheet_37.5.png            LH       37.5      None       n/a  INVALID    LABELS_INVALID  (76ms)
+LH_sheet_4.68.png            LH       4.68      None       n/a  INVALID    LABELS_INVALID  (55ms)
+LH_sheet_75.png              LH       75.0      None       n/a  INVALID    IMAGE_BLURRY  (52ms)
+LH_sheet_9.375.png           LH      9.375      None       n/a  INVALID    LABELS_INVALID  (63ms)
+FSH1875level.jpeg            FSH      25.7      None       n/a  INVALID    LABELS_INVALID  (28ms)
+FSH30lvl.jpeg                FSH      30.0      None       n/a  INVALID    IMAGE_BLURRY  (95ms)
+FSH375level.jpeg             FSH      37.5      None       n/a  INVALID    LABELS_INVALID  (30ms)
+FSH60lvl.jpeg                FSH      60.0      None       n/a  INVALID    IMAGE_BLURRY  (104ms)
+FSH75level.jpeg              FSH      75.0      None       n/a  INVALID    LABELS_INVALID  (17ms)
+LH: no pairs
+FSH: no pairs
+
+Signal detail [LH30lvl.jpeg]:
+
+Signal detail [FSH1875level.jpeg]:
+
+Signal detail [LH375Level.png]:
+
+Signal detail [LH_sheet_150.png]:
+
+Repeatability LH30 (n=5): [None, None, None, None, None]
+
+DONE

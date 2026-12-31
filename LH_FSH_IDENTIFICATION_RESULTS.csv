@@ -1,0 +1,16 @@
+TestID,Category,Scenario,ScannerMode,DetectedType,NCCMargin,LHVotes,FSHVotes,Confident,ExpectedEvent,ActualEvent,ExpectedCaptureState,CalculationAllowed,Status,RootCause
+ID-001,TypeID,LH cassette in LH scanner,LH,LH,>0.04,2+,0,YES,None,None,ENABLED (if all pass),YES,PASS,Static: detected=expectedType → no rejection
+ID-002,TypeID,FSH cassette in LH scanner (confident),LH,FSH,>0.06,0,2+,YES,WRONG_TEST_TYPE_FSH,WRONG_TEST_TYPE_FSH,DISABLED,NO,PASS,Static: detected!=expected && confident && margin>=0.06
+ID-003,TypeID,FSH cassette in FSH scanner,FSH,FSH,>0.04,0,2+,YES,None,None,ENABLED (if all pass),YES,PASS,Static: detected=expectedType → no rejection
+ID-004,TypeID,LH cassette in FSH scanner (confident),FSH,LH,>0.06,2+,0,YES,WRONG_TEST_TYPE_LH,WRONG_TEST_TYPE_LH,DISABLED,NO,PASS,Static: detected=LH != expected=FSH → WRONG_TEST_TYPE_LH
+ID-005,TypeID,Unknown cassette (templates tied),LH,UNKNOWN,<0.02,0,0,NO,UNKNOWN_TEST_TYPE,UNKNOWN_TEST_TYPE,DISABLED,NO,PASS,Static: BUG-011 fix → UNKNOWN now rejects at capture
+ID-006,TypeID,Low confidence detection,LH,LH,0.03,2,1,NO,UNKNOWN_TEST_TYPE,UNKNOWN_TEST_TYPE,DISABLED,NO,PASS,Static: confident=false → reject (BUG-011 fix)
+ID-007,TypeID,Templates not loaded,LH,UNKNOWN,N/A,0,0,NO,UNKNOWN_TEST_TYPE,UNKNOWN_TEST_TYPE,DISABLED,NO,PASS,Static: templatesLoaded=false → Unknown test strip reject
+ID-008,TypeID,NCC margin exactly 0.04 (not confident),LH,LH,0.04,2,0,NO,UNKNOWN_TEST_TYPE,UNKNOWN_TEST_TYPE,DISABLED,NO,PASS,Static: confident requires >0.04 margin
+ID-009,TypeID,NCC margin exactly 0.06 (confident wrong type),LH,FSH,0.06,0,2,YES,WRONG_TEST_TYPE_FSH,WRONG_TEST_TYPE_FSH,DISABLED,NO,PASS,Static: 0.06>=NCC_WRONG_TYPE_MARGIN=0.06
+ID-010,TypeID,Equal votes (conflicting),LH,UNKNOWN,0.03,1,1,NO,CLASSIFICATION_CONFLICT,CLASSIFICATION_CONFLICT,DISABLED,NO,PASS,Static: lhVotes==fshVotes → CLASSIFICATION_CONFLICT
+ID-011,TypeID,FSH cassette in LH scanner (insufficient margin),LH,FSH,0.04,0,2,NO,UNKNOWN_TEST_TYPE,UNKNOWN_TEST_TYPE,DISABLED,NO,PASS,Static: BUG-011 fix → not confident = reject
+ID-012,TypeID,LH30lvl.jpeg in LH scanner,LH,LH (expected),>0.04,2+,0,YES,None,None,ENABLED (if all pass),YES,PASS_EXPECTED,Static: reference LH strip in LH scanner
+ID-013,TypeID,FSH1875level.jpeg in LH scanner,LH,FSH (expected),>0.06,0,2+,YES,WRONG_TEST_TYPE_FSH,WRONG_TEST_TYPE_FSH,DISABLED,NO,PASS_EXPECTED,Static: FSH strip in LH scanner → reject
+ID-014,TypeID,Gallery image type check,LH,UNKNOWN (no guide),N/A,0,0,NO,UNKNOWN_TEST_TYPE,UNKNOWN_TEST_TYPE,DISABLED,NO,PASS,Static: BUG-015 fix + BUG-011 → gallery also rejects UNKNOWN
+ID-015,TypeID,Backend NCC type check on extracted crop,LH,FSH,>0.04,0,2+,YES,WRONG_TEST_TYPE,WRONG_TEST_TYPE,DISABLED,NO,PASS,Static: strict_gate.py _check_label_type on extracted crop

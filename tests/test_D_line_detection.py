@@ -23,8 +23,9 @@ def make_normalized_strip(c_dark=60, r_dark=100, t_dark=140, bg=200):
       T at y≈208
     """
     img = np.full((400, 100), bg, dtype=np.uint8)
-    # Control line (darkest)
-    img[150:160, 33:67] = c_dark
+    # Control line (darkest) — 3 rows thick so the thin-contrast window above
+    # and below the located C row lands on paper, matching real line width.
+    img[152:155, 33:67] = c_dark
     # Reference line
     img[180:190, 33:67] = r_dark
     # Test line (may be lighter or darker than R)

@@ -1,0 +1,10 @@
+[200] https://cycleiq-web-theta.vercel.app/  (866ms, 7830 bytes)
+[200] https://cycleiq-web-theta.vercel.app/app.js  (903ms, 7182 bytes)
+  OK: app.js does NOT redeclare CAPTURE_PERMISSION_TTL_MS
+[200] https://cycleiq-web-theta.vercel.app/scanner-state.js  (1377ms, 7026 bytes)
+  WARN: 'const CAPTURE_PERMISSION_TTL_MS' appears 1x
+  Context: ...cycleIQCaptureAllowedAt  = 0;
+const CAPTURE_PERMISSION_TTL_MS    = 600;
+
+// All checks for...
+[200] https://cycleiq-ml-service-1.onrender.com/  (3425ms, 166 bytes)

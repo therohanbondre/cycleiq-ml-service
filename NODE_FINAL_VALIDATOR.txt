@@ -1,0 +1,79 @@
+
+═══ CATEGORY A: regionLum ═══
+✅ [A001] regionLum uniform grey 128
+✅ [A002] regionLum pure white
+✅ [A003] regionLum pure black
+✅ [A004] regionLum coloured pixel avg
+✅ [A005] regionLum negative coords clamped
+✅ [A006] regionLum overflow coords clamped
+✅ [A007] regionLum zero-size returns 128
+
+═══ CATEGORY B: brightFraction ═══
+✅ [B001] brightFraction all white > threshold 100
+✅ [B002] brightFraction all black below threshold 100
+✅ [B003] brightFraction half white half black
+✅ [B004] brightFraction grey below threshold
+✅ [B005] brightFraction grey above threshold
+
+═══ CATEGORY C: laplacianVar ═══
+✅ [C001] laplacianVar uniform canvas near zero
+❌ [C002] laplacianVar checkerboard high variance
+   Expected: >50
+   Got:      0.0
+✅ [C003] laplacianVar tiny region handles gracefully
+✅ [C004] laplacianVar uniform region in larger canvas
+
+═══ CATEGORY D: computeNCC ═══
+✅ [D001] NCC identical arrays = 1.0
+✅ [D002] NCC brightness-shifted arrays = 1.0
+✅ [D003] NCC reversed arrays = -1.0
+✅ [D004] NCC uniform arrays = 0 (no variance)
+✅ [D005] NCC different length arrays = 0
+✅ [D006] NCC scaled arrays = 1.0 (invariant to scale)
+
+═══ CATEGORY E: inkDensity ═══
+✅ [E001] inkDensity all black = 1.0
+✅ [E002] inkDensity all white = 0.0
+✅ [E003] inkDensity half black half white = 0.5
+✅ [E004] inkDensity at threshold-1 = dark
+✅ [E005] inkDensity at threshold+1 = light
+
+═══ CATEGORY F: inkRowExtent ═══
+✅ [F001] inkRowExtent all black = 1.0
+✅ [F002] inkRowExtent all white = 0.0
+✅ [F003] inkRowExtent one dark row = 0.1
+✅ [F004] inkRowExtent 5 dark rows = 0.5
+
+═══ CATEGORY G: Threshold Boundaries ═══
+✅ [G001] Cassette present check: white canvas passes 22% threshold
+✅ [G002] Cassette present check: dark canvas fails 22% threshold
+✅ [G003] Brightness check: lum 15 < MIN_BRIGHTNESS 18 → too dark
+✅ [G004] Brightness check: lum 250 > MAX_BRIGHTNESS 245 → too bright
+✅ [G005] Brightness check: lum 128 passes both bounds
+
+═══ CATEGORY H: Corner Detection Logic ═══
+✅ [H001] Corner threshold: max(25, 180*0.30) = 54
+✅ [H002] Corner threshold: max(25, 50*0.30) = 25 (floor applies)
+✅ [H003] Edge threshold: 100 * 0.32 = 32
+
+═══ CATEGORY I: Orientation Detection ═══
+✅ [I001] Orientation: botHalf=200 > topHalf*1.9=190 → inverted
+✅ [I002] Orientation: botHalf=180 NOT > topHalf*1.9=285 → correct
+✅ [I003] Sideways check: w=100 > h*0.6=30 → sideways
+✅ [I004] Sideways check: w=50 NOT > h*0.6=120 → portrait OK
+
+═══ CATEGORY J: Type Identification Logic ═══
+✅ [J001] NCC tied arrays → no vote cast (margin < 0.02)
+✅ [J002] NCC: LH=0.80 FSH=0.70 → LH wins + confident
+✅ [J003] NCC: FSH=0.80 LH=0.70 → FSH wins + confident
+✅ [J004] NCC diff=0.03 < 0.04 → not confident
+
+══════════════════════════════════════════════════
+UNIT TEST SUMMARY
+══════════════════════════════════════════════════
+Total:   47
+Passed:  46
+Failed:  1
+Pass %:  97.9%
+
+Results written to tests/test_reports/unit_test_results.csv

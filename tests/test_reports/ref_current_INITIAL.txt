@@ -1,0 +1,17 @@
+FSH1875level.jpeg            FSH INVALID level=None err=LABELS_INVALID
+FSH30lvl.jpeg                FSH INVALID level=None err=IMAGE_BLURRY
+FSH375level.jpeg             FSH INVALID level=None err=LABELS_INVALID
+FSH60lvl.jpeg                FSH INVALID level=None err=IMAGE_BLURRY
+FSH75level.jpeg              FSH INVALID level=None err=LABELS_INVALID
+LH30lvl.jpeg                 LH  INVALID level=None err=LABELS_INVALID
+LH375Level.png               LH  INVALID level=None err=IMAGE_BLURRY
+LH60lvl.jpeg                 LH  INVALID level=None err=LABELS_INVALID
+LH80lvl.jpeg                 LH  INVALID level=None err=LABELS_INVALID
+LH_sheet_150.png             LH  INVALID level=None err=IMAGE_BLURRY
+LH_sheet_18.75.png           LH  INVALID level=None err=LABELS_INVALID
+LH_sheet_37.5.png            LH  INVALID level=None err=LABELS_INVALID
+LH_sheet_4.68.png            LH  INVALID level=None err=LABELS_INVALID
+LH_sheet_75.png              LH  INVALID level=None err=IMAGE_BLURRY
+LH_sheet_9.375.png           LH  INVALID level=None err=LABELS_INVALID
+LHNegativeLvl.jpeg           LH  INVALID level=None err=IMAGE_BLURRY
+[done] wrote tests\test_reports\ref_current_INITIAL.jsonl

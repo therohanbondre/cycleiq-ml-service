@@ -1,0 +1,18 @@
+FSH1875level.jpeg          FSH fallback   extent=0.045 aspect=None
+FSH30lvl.jpeg              FSH fallback   extent=0.097 aspect=None
+FSH375level.jpeg           FSH fallback   extent=0.047 aspect=None
+FSH60lvl.jpeg              FSH fallback   extent=0.096 aspect=None
+FSH75level.jpeg            FSH fallback   extent=0.029 aspect=None
+LH30lvl.jpeg               LH  fallback   extent=0.128 aspect=None
+LH375Level.png             LH  passthrough extent=0.155 aspect=3.472086613098734
+LH60lvl.jpeg               LH  fallback   extent=0.114 aspect=None
+LH80lvl.jpeg               LH  fallback   extent=0.166 aspect=None
+LH_sheet_150.png           LH  passthrough extent=0.129 aspect=3.418103448275862
+LH_sheet_18.75.png         LH  fallback   extent=0.120 aspect=None
+LH_sheet_37.5.png          LH  fallback   extent=0.119 aspect=None
+LH_sheet_4.68.png          LH  fallback   extent=0.063 aspect=None
+LH_sheet_75.png            LH  fallback   extent=0.130 aspect=None
+LH_sheet_9.375.png         LH  fallback   extent=0.135 aspect=None
+LHNegativeLvl.jpeg         LH  fallback   extent=0.025 aspect=None
+LH extracted extents:  []
+FSH extracted extents: []

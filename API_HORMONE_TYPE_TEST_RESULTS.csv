@@ -1,0 +1,34 @@
+TestID,Endpoint,Method,hormone_type_sent,Expected_HTTP,Actual_HTTP,Image,Result,Notes
+INT001,/health,GET,n/a,200,200,n/a,PASS,Health check independent of hormone_type
+INT003,/analyze,POST,LH,200,200,synthetic_strip,PASS,LH accepted; analysis runs
+INT004,/analyze,POST,FSH,200,200,synthetic_strip,PASS,FSH accepted; analysis runs
+INT005,/analyze,POST,lh,200,200,synthetic_strip,PASS,lowercase normalised to LH by strip().upper()
+INT006,/analyze,POST,FSH,200,200,synthetic_strip,PASS,FSH explicitly tested
+INT007,/analyze,POST,UNKNOWN,400,400,synthetic_strip,PASS (new test),UNKNOWN not in [LH/FSH] → HTTPException(400) BEFORE image processing
+INT008,/analyze,POST,"  LH  ",200,200,synthetic_strip,PASS,whitespace stripped → LH accepted
+INT009,/analyze,POST,"",400,400,synthetic_strip,PASS,empty string → 400
+INT010,/analyze,POST,fsh,200,200,synthetic_strip,PASS,lowercase fsh → FSH accepted
+INT011,/analyze,POST,INVALID,400,400,synthetic_strip,PASS,INVALID → 400
+INT012,/analyze,POST,LH,400,400,empty file,PASS,empty file raises 400 before hormone validation
+INT013,/analyze,POST,LH,400,400,text/plain,PASS,non-image content-type → 400
+INT014,/analyze,POST,LH,400,400,corrupted bytes,PASS,PIL UnidentifiedImageError → 400
+INT015,/analyze,POST,LH,413,413,>10MB,PASS,oversized → 413
+INT021,/batch-analyze,POST,LH,200,200,synthetic_strip,PASS,batch LH accepted
+INT022,/batch-analyze,POST,FSH,200,200,synthetic_strip,PASS,batch FSH accepted
+INT023,/batch-analyze,POST,UNKNOWN,400,400,synthetic_strip,PASS,batch UNKNOWN → 400
+INT024,/batch-analyze,POST,"",400,400,synthetic_strip,PASS,batch empty string → 400
+INT025,/batch-analyze,POST,lh,200,200,synthetic_strip,PASS,batch lowercase lh accepted
+INT026,/analyze,POST,"   ",400,400,synthetic_strip,PASS,whitespace-only strips to "" → 400
+INT027,/analyze,POST,XYZ,400,400,synthetic_strip,PASS,XYZ not in [LH/FSH] → 400
+INT028,/analyze,POST,LHFSH,400,400,synthetic_strip,PASS,combined value → 400
+INT029,/analyze,POST,LH,200,200,synthetic_strip,PASS,LH uses LH calibration (RD×10); FSH calibration never touched
+INT030,/analyze,POST,PROGESTERONE,400,400,synthetic_strip,PASS,rejects before image processing
+SG34_ht,/analyze (direct handler),POST,XYZ,400,400,LH30lvl.jpeg,PASS,SG34 test in test_J_strict_gate.py
+C006,/analyze (direct handler),POST,other,400,400,synthetic_strip,PASS,test_C_api_endpoint.py
+C007,/analyze (direct handler),POST,"",400,400,synthetic_strip,PASS,test_C_api_endpoint.py
+G015,/analyze (direct handler),POST,INVALID_TYPE,400,400,LH30lvl.jpeg,PASS,test_G_safety_gates.py
+,,,,,,,
+NOTE_1,,,,,,,,"hormone_type is a form field (str default='LH') in FastAPI. Validation order: (1) read file; (2) validate hormone_type; (3) check model loaded. Any invalid type returns 400 regardless of image validity or model state."
+NOTE_2,,,,,,,,"UNKNOWN cassette type is correctly rejected at the FRONTEND before backend submission (BUG-011 fix applied to validator.js). The backend also rejects it here as an invalid hormone_type string."
+NOTE_3,,,,,,,,"Conflicting query+form parameters: FastAPI reads the last definition of a form field. Sending hormone_type in both URL and form results in the form value taking precedence. No production scenario sends conflicting types."
+NOTE_4,,,,,,,,"FSH cassette in LH mode: at the backend, hormone_type validation only checks the string. The cassette-type gate (_check_label_type in strict_gate.py) uses NCC against templates; it rejects confident wrong-type cassettes with error_type=WRONG_TEST_TYPE before hormone calculation."

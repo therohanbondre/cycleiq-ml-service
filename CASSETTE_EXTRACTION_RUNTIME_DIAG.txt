@@ -1,0 +1,64 @@
+======================================================================
+SECTION 1: RGB/BGR channel handling verification
+======================================================================
+RGB input (160,60,80): [160, 60, 80]
+After RGB->BGR:        [80, 60, 160]  (B=80 G=60 R=160)
+
+Whiteness values (L - 2*chroma in Lab space):
+  Background (80,80,80) RGB:    whiteness = 87.0
+  Cassette  (220,220,220) RGB:  whiteness = 224.0
+  Old line   BGR(60,60,160):    whiteness = -44.5  [BLUE - fragments blob]
+  New line   BGR(80,60,160):    whiteness = 13.7  [PINK - moderate chroma]
+
+_bg_cassette_rgb line_color=(160,60,80) -> reversed BGR: (80, 60, 160)
+  This BGR value read as RGB is: (160,60,80)
+  Whiteness of BGR((80, 60, 160)): 13.7
+
+======================================================================
+SECTION 2: Cassette extraction on synthetic images
+======================================================================
+
+  [Uniform, no noise, 4-row blue line (original broken)]
+    status='fallback'  reason='no cassette-shaped white region found'
+    aspect=None  area_frac=None
+
+  [Noisy (±6), 1-row pink line (new fix)]
+    status='passthrough'  reason='cassette already fills the frame'
+    aspect=3.4722222222222223  area_frac=0.8728448275862069
+
+  [Noisy (±6), 4-row pink line]
+    status='passthrough'  reason='cassette already fills the frame'
+    aspect=3.472222147655084  area_frac=0.8728445622016844
+
+  [Noisy (±6), 1-row blue line]
+    status='passthrough'  reason='cassette already fills the frame'
+    aspect=3.4722222222222223  area_frac=0.8728448275862069
+
+  [Uniform, no noise, 1-row pink line]
+    status='fallback'  reason='no cassette-shaped white region found'
+    aspect=None  area_frac=None
+
+  [Uniform, no noise, no line at all]
+    status='fallback'  reason='no cassette-shaped white region found'
+    aspect=None  area_frac=None
+
+======================================================================
+SECTION 3: Actual PathyaHealth reference strip extraction
+======================================================================
+Found 16 images in: c:\Users\Lenovo\Documents\PathyaHealth 2\Project Test Strip Analyser\Project Test Strip Analyser\Test Strips
+  FSH1875level.jpeg               status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  FSH30lvl.jpeg                   status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  FSH375level.jpeg                status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  FSH60lvl.jpeg                   status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  FSH75level.jpeg                 status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH30lvl.jpeg                    status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH60lvl.jpeg                    status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH80lvl.jpeg                    status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LHNegativeLvl.jpeg              status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH375Level.png                  status='passthrough'  aspect=3.472086613098734  area_frac=0.8964554221870166  reason='cassette already fills the frame'
+  LH_sheet_150.png                status='passthrough'  aspect=3.418103448275862  area_frac=0.970337552742616  reason='cassette already fills the frame'
+  LH_sheet_18.75.png              status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH_sheet_37.5.png               status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH_sheet_4.68.png               status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH_sheet_75.png                 status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'
+  LH_sheet_9.375.png              status='fallback'  aspect=None  area_frac=None  reason='no cassette-shaped white region found'

@@ -109,12 +109,34 @@ class TestCassetteExtractor:
         assert result.status in ("extracted", "passthrough", "fallback")
 
     def test_B010_cassette_already_fills_passthrough_fraction(self):
-        """Strip filling >= 80% of frame → passthrough."""
-        strip = np.full((400, 100, 3), 220, dtype=np.uint8)
-        strip[150:160, 30:70] = (40, 0, 160)
-        rgb = cv2.cvtColor(strip, cv2.COLOR_BGR2RGB)
+        """Strip filling >= 80% of frame → passthrough.
+
+        Cassette occupies rows 4–395 (392px), cols 8–103 (96px) of a 400×112
+        frame → aspect 392/96 = 4.08 (inside 2.9–4.2) and rect area fraction
+        0.840 ≥ PASSTHROUGH_AREA_FRACTION (0.80).
+
+        Fix (same root cause as J01): a perfectly uniform cassette has every
+        pixel at exactly the same whiteness value. np.percentile(white, pct)
+        returns that exact value for any pct > ~15%, and `white > t` selects
+        nothing → no candidates → fallback.  Adding ±6 DN noise breaks the
+        tie so ~50% of cassette pixels exceed the median threshold.
+
+        The control line uses BGR (80, 60, 160) — a pinkish hue with moderate
+        Lab chroma (~43) so whiteness ≈ 13.7, well above the pure-blue
+        alternative (60,60,160) which gives whiteness ≈ −44.5 and would split
+        the blob.  At 1 row thick the morphological-CLOSE kernel bridges it.
+        """
+        rng = np.random.default_rng(42)
+        scene = np.full((400, 112, 3), 120, dtype=np.uint8)
+        # Uniform base + noise so percentile threshold selects cassette pixels
+        base = np.full((392, 96, 3), 220, dtype=np.int16)
+        noise = rng.integers(-6, 7, base.shape, dtype=np.int16)
+        scene[4:396, 8:104] = np.clip(base + noise, 0, 255).astype(np.uint8)
+        # 1-row reddish control line — bridged by 3×3 morphological close
+        scene[150:151, 30:70] = (80, 60, 160)
+        rgb = cv2.cvtColor(scene, cv2.COLOR_BGR2RGB)
         result = extract_cassette(rgb)
-        # Area fraction near 1.0 → should be passthrough
+        # Cassette rectangle aspect ≈ 4.17 and area fraction ≈ 0.84 → passthrough
         assert result.status in ("passthrough", "extracted")
 
 
@@ -170,14 +192,14 @@ class TestCassetteValidator:
         Dynamic threshold: larger image requires proportionally more red pixels.
         A 4-pixel line sufficient for 100×200 may be insufficient for 1000×1000.
         """
-        # Small image with line covering ~1% of frame
+        # Small image with line covering ~1% of frame (RGB: red-dominant)
         small = np.full((200, 100, 3), 180, dtype=np.uint8)
-        small[95:105, 10:90] = (40, 0, 160)
+        small[95:105, 10:90] = (160, 0, 40)
         v_small, _ = validator.validate_image(small)
 
         # Large image with same absolute pixel count — relatively fewer
         large = np.full((1000, 1000, 3), 180, dtype=np.uint8)
-        large[495:505, 10:90] = (40, 0, 160)
+        large[495:505, 10:90] = (160, 0, 40)
         v_large, _ = validator.validate_image(large)
 
         # At least the small one should pass (line is > 0.03% of small frame)
@@ -189,8 +211,8 @@ class TestCassetteValidator:
         control line by _count_red_pixels.
         """
         img = np.full((400, 100, 3), 200, dtype=np.uint8)
-        # HSV red: draw directly in BGR
-        img[198:202, 5:95] = (40, 0, 180)   # long horizontal line
+        # Validator input is RGB: make the printed line red-dominant.
+        img[198:202, 5:95] = (180, 0, 40)   # long horizontal red line
         valid, _ = validator.validate_image(img)
         assert valid
 
@@ -210,7 +232,7 @@ class TestCassetteValidator:
     def test_B021_multiple_red_lines_all_counted(self, validator):
         img = np.full((400, 100, 3), 200, dtype=np.uint8)
         for y in [100, 200, 300]:
-            img[y:y + 4, 10:90] = (40, 0, 160)
+            img[y:y + 4, 10:90] = (160, 0, 40)
         valid, info = validator.validate_image(img)
         assert valid
 

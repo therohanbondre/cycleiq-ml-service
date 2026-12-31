@@ -1,0 +1,10 @@
+extractor status=passthrough
+result=INVALID err=LABELS_INVALID level=None tv=True
+gate.boundary={'boundary': 'cassette', 'aspect': 3.01, 'rectangularity': 1.0, 'area_fraction': 0.995, 'pct': 20}
+gate.letter_runs=[]
+gate.right_label_ink=0.059
+gate.label_ink=None
+gate.label_centres=None
+gate.label_type_detected=LH
+gate.type_verified=True
+gate.left_labels=None

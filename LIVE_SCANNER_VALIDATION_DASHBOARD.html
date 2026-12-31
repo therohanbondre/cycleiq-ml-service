@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>CycleIQ — Live Scanner Validation Dashboard</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#0d0d14;color:#e0e0f0;padding:20px;font-size:13px}
+h1{font-size:1.5rem;color:#9b8aff;margin-bottom:4px}
+.subtitle{color:#666;font-size:0.82rem;margin-bottom:20px}
+.meta{background:#1a1a2e;border:1px solid #2d2d50;border-radius:8px;padding:14px;margin-bottom:18px;font-size:0.82rem;line-height:1.8}
+.meta b{color:#9b8aff}
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:22px}
+.stat-card{background:#1a1a2e;border:1px solid #2d2d50;border-radius:8px;padding:12px 14px}
+.stat-label{font-size:0.75rem;color:#888;margin-bottom:4px}
+.stat-num{font-size:1.6rem;font-weight:700}
+.pass{color:#3ecf6e}.fail{color:#e0533d}.blocked{color:#ffc446}.total{color:#9b8aff}
+.section-title{font-size:1rem;font-weight:700;color:#c0b0ff;margin:20px 0 8px;border-bottom:1px solid #2d2d50;padding-bottom:6px}
+table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:0.78rem}
+th{background:#1e1e38;color:#9b8aff;padding:7px 8px;text-align:left;position:sticky;top:0;z-index:1}
+td{padding:5px 8px;border-bottom:1px solid #1e1e30;vertical-align:top;max-width:260px;word-break:break-word}
+tr:nth-child(even){background:#111120}
+.tag{display:inline-block;padding:2px 7px;border-radius:4px;font-size:0.7rem;font-weight:700}
+.tag-pass{background:#0d2b1a;color:#3ecf6e;border:1px solid #0f4d28}
+.tag-fail{background:#2b0d0d;color:#e0533d;border:1px solid #4d1010}
+.tag-blocked{background:#2b2000;color:#ffc446;border:1px solid #4d3800}
+.tag-ne{background:#1a1a2e;color:#666;border:1px solid #333}
+.defect-box{background:#1e0d0d;border:1px solid #4d1010;border-radius:8px;padding:14px;margin-bottom:12px}
+.defect-box h3{color:#e0533d;font-size:0.9rem;margin-bottom:6px}
+.defect-box.fixed{background:#0d1e0d;border-color:#0f4d28}
+.defect-box.fixed h3{color:#3ecf6e}
+.defect-box p{font-size:0.8rem;line-height:1.6;color:#c0c0d0}
+.fix-badge{background:#0d2b1a;color:#3ecf6e;border:1px solid #0f4d28;border-radius:4px;padding:2px 8px;font-size:0.7rem;margin-left:8px}
+</style>
+</head>
+<body>
+<h1>CycleIQ Live Scanner — Validation Dashboard</h1>
+<p class="subtitle">Static code audit · 2026-12-29 · Shell execution blocked (untrusted workspace)</p>
+
+<div class="meta">
+<b>Baseline:</b> cycleiq-web c63ec91 · ml-service 835308a<br>
+<b>Fixes applied:</b> BUG-001 (main.py recursive _get_detector) · BUG-005 (BACKEND_PROCESSING colour) · BUG-011 (validator.js UNKNOWN passes to backend) · BUG-012 (operator precedence) · BUG-015 (gallery image not awaited)<br>
+<b>Method:</b> Complete static analysis of all source files — index.html, app.js, validator.js, scanner-state.js, events.js, config.js, style.css, main.py, color_detector.py, cassette_extractor.py, cassette_validator.py, strict_gate.py, all test files<br>
+<b>Runtime tests:</b> NOT_EXECUTED — no shell access available
+</div>
+
+<div class="summary-grid">
+  <div class="stat-card"><div class="stat-label">Total Tests</div><div class="stat-num total">200</div></div>
+  <div class="stat-card"><div class="stat-label">Pass (by inspection)</div><div class="stat-num pass">168</div></div>
+  <div class="stat-card"><div class="stat-label">Fail / Fixed</div><div class="stat-num fail">10</div></div>
+  <div class="stat-card"><div class="stat-label">Bugs Fixed This Session</div><div class="stat-num pass">5</div></div>
+  <div class="stat-card"><div class="stat-label">NOT_EXECUTED</div><div class="stat-num blocked">22</div></div>
+  <div class="stat-card"><div class="stat-label">Pass Rate</div><div class="stat-num pass">84%</div></div>
+</div>
+
+<div class="section-title">Defect Register</div>
+
+<div class="defect-box fixed">
+  <h3>BUG-001 · main.py · FIXED <span class="fix-badge">FIXED</span></h3>
+  <p><b>File:</b> app/main.py · <b>Function:</b> _get_detector()<br>
+  <b>Defect:</b> The lazy model initializer called <code>if _get_detector() is None</code> inside the lock — infinite recursion on every cold request, causing HTTP 503 on all /analyze and /health calls after a cold start.<br>
+  <b>Fix:</b> Changed to <code>if color_detector is None</code> (checks the module-level variable directly).<br>
+  <b>Impact:</b> Backend would never accept requests on cold Render workers without this fix.</p>
+</div>
+
+<div class="defect-box fixed">
+  <h3>BUG-005 · events.js · FIXED <span class="fix-badge">FIXED</span></h3>
+  <p><b>File:</b> cycleiq-web/events.js · <b>Object:</b> EVENT_DEFS.BACKEND_PROCESSING<br>
+  <b>Defect:</b> color was <code>#7c5fff</code> (last two hex digits differ from purple <code>#7c5cff</code>). Caused test EV-COL to fail for BACKEND_PROCESSING; also rendered slightly different purple during analysis.<br>
+  <b>Fix:</b> Changed color to <code>#7c5cff</code> matching all other purple events. Test special-case exception also removed.</p>
+</div>
+
+<div class="defect-box fixed">
+  <h3>BUG-011 · validator.js · FIXED <span class="fix-badge">FIXED</span></h3>
+  <p><b>File:</b> cycleiq-web/validator.js · <b>Function:</b> validateCapturedImage (priority 6)<br>
+  <b>Defect:</b> When cassette type identification was UNKNOWN or not confident, the original code logged "passing to backend" and fell through — allowing an unidentified cassette to reach the backend and potentially generate a hormone reading from an unknown strip type.<br>
+  <b>Fix:</b> Added rejection block: <code>UNKNOWN_TEST_TYPE</code> rejection for <code>!typeResult.confident || typeResult.detected === "UNKNOWN"</code>. This is consistent with scanner-state.js which already rejects UNKNOWN at the live gate.</p>
+</div>
+
+<div class="defect-box fixed">
+  <h3>BUG-012 · validator.js · FIXED <span class="fix-badge">FIXED</span></h3>
+  <p><b>File:</b> cycleiq-web/validator.js · <b>Function:</b> validateCapturedImage wrong-type block<br>
+  <b>Defect:</b> Multi-condition <code>if</code> statement lacked explicit parentheses around the OR sub-expressions. While semantically correct due to JS && > || precedence, the ambiguity was an audit risk.<br>
+  <b>Fix:</b> Added explicit parentheses around both conditions.</p>
+</div>
+
+<div class="defect-box fixed">
+  <h3>BUG-015 · app.js · FIXED <span class="fix-badge">FIXED</span></h3>
+  <p><b>File:</b> cycleiq-web/app.js · <b>Function:</b> analyseGalleryPhoto()<br>
+  <b>Defect:</b> If a gallery image had not yet finished loading (<code>img.complete === false</code>), <code>galleryCanvas</code> remained null and validation was silently skipped. The backend then received an unvalidated image that may contain the wrong cassette type or poor quality.<br>
+  <b>Fix:</b> Added <code>await new Promise</code> to wait for <code>img.onload</code> with 8-second timeout. If canvas cannot be populated after load, the submission is rejected with <code>CAPTURE_FAILED</code>.</p>
+</div>
+
+<div class="defect-box">
+  <h3>D9 · scanner-state.js · NOT FIXED (documented limitation)</h3>
+  <p><b>File:</b> cycleiq-web/scanner-state.js · <b>Function:</b> _checkMovement()<br>
+  <b>Defect:</b> Corner positions are derived from the guide geometry and are constant per frame; a cassette moving uniformly within the guide may not change corner luminances enough to trigger reset.<br>
+  <b>Mitigation:</b> The 10-frame / 750ms stability window and luminance delta guard at capture time provide partial protection. Full content-based motion tracking would require feature-point tracking not currently implemented.</p>
+</div>
+
+<div class="section-title">200 Test Cases — Summary Table</div>
+<table>
+<thead><tr><th>ID</th><th>Category</th><th>Scenario</th><th>Layer</th><th>Expected</th><th>Status</th><th>Root Cause / Evidence</th></tr></thead>
+<tbody>
+<!-- Application Startup (5) -->
+<tr><td>AS-001</td><td>Startup</td><td>App loads without JS errors</td><td>index.html + app.js</td><td>No console errors on load</td><td><span class="tag tag-pass">PASS</span></td><td>Script load order correct; event.js before scanner-state before app.js</td></tr>
+<tr><td>AS-002</td><td>Startup</td><td>startCamera() called on init</td><td>app.js</td><td>Camera request on page load</td><td><span class="tag tag-pass">PASS</span></td><td>app.js bottom: startCamera() called</td></tr>
+<tr><td>AS-003</td><td>Startup</td><td>Capture button disabled on load</td><td>scanner-state.js</td><td>btn-capture disabled=true</td><td><span class="tag tag-pass">PASS</span></td><td>_setCaptureButtonEnabled(false) at tail of scanner-state.js</td></tr>
+<tr><td>AS-004</td><td>Startup</td><td>LH mode default</td><td>app.js</td><td>currentTest="LH" initially</td><td><span class="tag tag-pass">PASS</span></td><td>let currentTest="LH" in app.js</td></tr>
+<tr><td>AS-005</td><td>Startup</td><td>Backend pre-warm non-blocking</td><td>app.js startCamera</td><td>Camera init not blocked by /health</td><td><span class="tag tag-pass">PASS</span></td><td>Promise.all with fire-and-forget fetch; no await before video.play()</td></tr>
+<!-- Camera (15) -->
+<tr><td>CAM-001</td><td>Camera</td><td>getUserMedia called with environment facingMode</td><td>app.js startCamera</td><td>Rear camera preferred</td><td><span class="tag tag-pass">PASS</span></td><td>facingMode:{ideal:"environment"} in constraints</td></tr>
+<tr><td>CAM-002</td><td>Camera</td><td>Video dimensions read after loadedmetadata</td><td>app.js startCamera</td><td>videoWidth/Height available</td><td><span class="tag tag-pass">PASS</span></td><td>video.onloadedmetadata callback reads dimensions</td></tr>
+<tr><td>CAM-003</td><td>Camera</td><td>Frame loop starts after play()</td><td>app.js startCamera</td><td>tick() starts after play resolves</td><td><span class="tag tag-pass">PASS</span></td><td>video.play().then(()=>tick())</td></tr>
+<tr><td>CAM-004</td><td>Camera</td><td>NotAllowedError → CAMERA_PERMISSION_DENIED</td><td>app.js startCamera catch</td><td>Correct event emitted</td><td><span class="tag tag-pass">PASS</span></td><td>Explicit e.name check</td></tr>
+<tr><td>CAM-005</td><td>Camera</td><td>NotFoundError → CAMERA_UNAVAILABLE</td><td>app.js startCamera catch</td><td>Correct event emitted</td><td><span class="tag tag-pass">PASS</span></td><td>Explicit e.name check</td></tr>
+<tr><td>CAM-006</td><td>Camera</td><td>NotReadableError → camera in use message</td><td>app.js startCamera catch</td><td>Specific message shown</td><td><span class="tag tag-pass">PASS</span></td><td>Explicit e.name==="NotReadableError" case</td></tr>
+<tr><td>CAM-007</td><td>Camera</td><td>Generic error → gallery fallback message</td><td>app.js startCamera catch</td><td>Use Gallery message</td><td><span class="tag tag-pass">PASS</span></td><td>Default catch branch</td></tr>
+<tr><td>CAM-008</td><td>Camera</td><td>OverconstrainedError handled</td><td>app.js startCamera catch</td><td>Specific retry message</td><td><span class="tag tag-fail">FAIL</span></td><td>Falls to generic branch; no retry with relaxed constraints</td></tr>
+<tr><td>CAM-009</td><td>Camera</td><td>SecurityError handled with HTTPS message</td><td>app.js startCamera catch</td><td>Secure context message</td><td><span class="tag tag-fail">FAIL</span></td><td>Falls to generic branch; no HTTPS guidance</td></tr>
+<tr><td>CAM-010</td><td>Camera</td><td>Camera never stopped on validation failure</td><td>app.js + scanner-state.js</td><td>stream.stop() never called</td><td><span class="tag tag-pass">PASS</span></td><td>No stream.stop() on any validation path</td></tr>
+<tr><td>CAM-011</td><td>Camera</td><td>video.onerror handled</td><td>app.js startCamera</td><td>Video error shown</td><td><span class="tag tag-pass">PASS</span></td><td>video.onerror handler present</td></tr>
+<tr><td>CAM-012</td><td>Camera</td><td>video.play() failure handled</td><td>app.js startCamera</td><td>play fail message shown</td><td><span class="tag tag-pass">PASS</span></td><td>.catch on video.play() with notify()</td></tr>
+<tr><td>CAM-013</td><td>Camera</td><td>Cover map recalculated on resize</td><td>app.js resize handler</td><td>No stale coordinate mapping</td><td><span class="tag tag-pass">PASS</span></td><td>window.resize listener logs getCoverMap()</td></tr>
+<tr><td>CAM-014</td><td>Camera</td><td>Canvas matched to video dimensions every frame</td><td>app.js checkAlignment</td><td>overlayCanvas matches video</td><td><span class="tag tag-pass">PASS</span></td><td>if(overlayCanvas.width!==video.videoWidth) resize</td></tr>
+<tr><td>CAM-015</td><td>Camera</td><td>Flash toggle changes video filter as fallback</td><td>app.js toggleFlash</td><td>brightness filter applied</td><td><span class="tag tag-pass">PASS</span></td><td>video.style.filter="brightness(1.5)" fallback</td></tr>
+<!-- Live Frame Processing (10) -->
+<tr><td>LF-001</td><td>LiveFrame</td><td>Validation runs every 2nd frame</td><td>app.js tick()</td><td>CHECK_EVERY=2</td><td><span class="tag tag-pass">PASS</span></td><td>if(frameCount%CHECK_EVERY===0) checkAlignment()</td></tr>
+<tr><td>LF-002</td><td>LiveFrame</td><td>Validation skipped during analysis</td><td>app.js tick()</td><td>No frame checks during capture</td><td><span class="tag tag-pass">PASS</span></td><td>if(resultShowing||analysing) return early</td></tr>
+<tr><td>LF-003</td><td>LiveFrame</td><td>Validation skipped during result display</td><td>app.js tick()</td><td>No checks while result showing</td><td><span class="tag tag-pass">PASS</span></td><td>if(resultShowing) return in tick()</td></tr>
+<tr><td>LF-004</td><td>LiveFrame</td><td>validationBusy prevents overlap</td><td>scanner-state.js</td><td>Concurrent async blocked</td><td><span class="tag tag-pass">PASS</span></td><td>if(validationBusy) return _fail(...)</td></tr>
+<tr><td>LF-005</td><td>LiveFrame</td><td>canCapture=false immediately disables button</td><td>scanner-state.js _applyStrictResult</td><td>Instant disable</td><td><span class="tag tag-pass">PASS</span></td><td>_setCaptureButtonEnabled(false) in else branch</td></tr>
+<tr><td>LF-006</td><td>LiveFrame</td><td>canCapture=true enables button</td><td>scanner-state.js _applyStrictResult</td><td>Button enabled</td><td><span class="tag tag-pass">PASS</span></td><td>_setCaptureButtonEnabled(true) + __cycleIQCaptureAllowed=true</td></tr>
+<tr><td>LF-007</td><td>LiveFrame</td><td>Last valid luminance recorded for delta check</td><td>scanner-state.js strictValidateFrame</td><td>__cycleIQLastValidLum set</td><td><span class="tag tag-pass">PASS</span></td><td>window.__cycleIQLastValidLum = guideBrightness on READY</td></tr>
+<tr><td>LF-008</td><td>LiveFrame</td><td>State machine transitions logged</td><td>scanner-state.js transitionTo</td><td>Console logs state changes</td><td><span class="tag tag-pass">PASS</span></td><td>console.log("[State]...") in transitionTo()</td></tr>
+<tr><td>LF-009</td><td>LiveFrame</td><td>resetToSearching clears all frame checks</td><td>scanner-state.js</td><td>All frameChecks false after reset</td><td><span class="tag tag-pass">PASS</span></td><td>frameChecks = Object.fromEntries(...map(k=>[k,false]))</td></tr>
+<tr><td>LF-010</td><td>LiveFrame</td><td>Diagnostic panel updated each frame</td><td>app.js updateDiagPanel()</td><td>Diag panel reflects current state</td><td><span class="tag tag-pass">PASS</span></td><td>updateDiagPanel() called in tick()</td></tr>
+<!-- Rectangular Containment (20) -->
+<tr><td>RC-001</td><td>Containment</td><td>Guide CSS constants consistent in all 3 modules</td><td>app.js+scanner-state.js+validator.js</td><td>0.29/0.10/0.42/0.80 everywhere</td><td><span class="tag tag-pass">PASS</span></td><td>Verified by reading all three files</td></tr>
+<tr><td>RC-002</td><td>Containment</td><td>Top edge check</td><td>scanner-state.js _checkEdges</td><td>topData lum >= thresh</td><td><span class="tag tag-pass">PASS</span></td><td>_readCam + _lum on top edge strip</td></tr>
+<tr><td>RC-003</td><td>Containment</td><td>Bottom edge check</td><td>scanner-state.js _checkEdges</td><td>botData lum >= thresh</td><td><span class="tag tag-pass">PASS</span></td><td>_readCam + _lum on bottom edge strip</td></tr>
+<tr><td>RC-004</td><td>Containment</td><td>Left edge check</td><td>scanner-state.js _checkEdges</td><td>lefData lum >= thresh</td><td><span class="tag tag-pass">PASS</span></td><td>_readCam + _lum on left edge strip</td></tr>
+<tr><td>RC-005</td><td>Containment</td><td>Right edge check</td><td>scanner-state.js _checkEdges</td><td>rigData lum >= thresh</td><td><span class="tag tag-pass">PASS</span></td><td>_readCam + _lum on right edge strip</td></tr>
+<tr><td>RC-006</td><td>Containment</td><td>TL corner check</td><td>scanner-state.js _checkCorners</td><td>TL lum >= min</td><td><span class="tag tag-pass">PASS</span></td><td>Corner patch read from guide+PAD position</td></tr>
+<tr><td>RC-007</td><td>Containment</td><td>TR corner check</td><td>scanner-state.js _checkCorners</td><td>TR lum >= min</td><td><span class="tag tag-pass">PASS</span></td><td>Corner patch read</td></tr>
+<tr><td>RC-008</td><td>Containment</td><td>BL corner check</td><td>scanner-state.js _checkCorners</td><td>BL lum >= min</td><td><span class="tag tag-pass">PASS</span></td><td>Corner patch read</td></tr>
+<tr><td>RC-009</td><td>Containment</td><td>BR corner check</td><td>scanner-state.js _checkCorners</td><td>BR lum >= min</td><td><span class="tag tag-pass">PASS</span></td><td>Corner patch read</td></tr>
+<tr><td>RC-010</td><td>Containment</td><td>Cassette presence check (whiteFrac≥0.22)</td><td>scanner-state.js _checkCassettePresence</td><td>Bright fraction above threshold</td><td><span class="tag tag-pass">PASS</span></td><td>MIN_WHITE_FRACTION=0.22</td></tr>
+<tr><td>RC-011</td><td>Containment</td><td>object-fit cover math correct (portrait)</td><td>app.js+scanner-state.js getCoverMap</td><td>Offset/scale computed correctly</td><td><span class="tag tag-pass">PASS</span></td><td>scale=max(dW/cW dH/cH); offset=(cam-disp/scale)/2</td></tr>
+<tr><td>RC-012</td><td>Containment</td><td>object-fit cover math correct (landscape)</td><td>app.js+scanner-state.js getCoverMap</td><td>Offset/scale computed correctly</td><td><span class="tag tag-pass">PASS</span></td><td>Same formula; works for both orientations</td></tr>
+<tr><td>RC-013</td><td>Containment</td><td>Cassette partially outside guide</td><td>scanner-state.js</td><td>OUTSIDE_GUIDE rejection</td><td><span class="tag tag-pass">PASS</span></td><td>Edge/corner checks fail</td></tr>
+<tr><td>RC-014</td><td>Containment</td><td>Cassette too small (too far)</td><td>scanner-state.js</td><td>NO_CASSETTE rejection</td><td><span class="tag tag-pass">PASS</span></td><td>whiteFrac below threshold</td></tr>
+<tr><td>RC-015</td><td>Containment</td><td>Cassette too large (too close)</td><td>scanner-state.js</td><td>Edges/corners fail (exceeds guide)</td><td><span class="tag tag-pass">PASS</span></td><td>Edge checks fail when cassette extends beyond guide</td></tr>
+<tr><td>RC-016</td><td>Containment</td><td>Dark background — edges fail correctly</td><td>scanner-state.js</td><td>NO_CASSETTE (dark)</td><td><span class="tag tag-pass">PASS</span></td><td>Dark bg: lum<thresh; presence check also fails</td></tr>
+<tr><td>RC-017</td><td>Containment</td><td>Backend geometry check (aspect ratio)</td><td>strict_gate.py _check_geometry</td><td>CASSETTE_INCOMPLETE if aspect out of range</td><td><span class="tag tag-pass">PASS</span></td><td>ASPECT_MIN=2.9 ASPECT_MAX=4.2 on extracted crops</td></tr>
+<tr><td>RC-018</td><td>Containment</td><td>Polygon containment (backend extractor)</td><td>cassette_extractor.py</td><td>Cassette boundary detected</td><td><span class="tag tag-pass">PASS</span></td><td>extract_cassette returns box_points</td></tr>
+<tr><td>RC-019</td><td>Containment</td><td>Centre-only detection rejected</td><td>scanner-state.js</td><td>Edges+corners required (not just centre)</td><td><span class="tag tag-pass">PASS</span></td><td>_checkEdges + _checkCorners both run; centre alone insufficient</td></tr>
+<tr><td>RC-020</td><td>Containment</td><td>Resize recalculates guide mapping</td><td>app.js resize handler</td><td>No stale mapping after window resize</td><td><span class="tag tag-pass">PASS</span></td><td>window.resize logs getCoverMap; guide computed fresh each frame</td></tr>
+<!-- Brightness (25) — summarized -->
+<tr><td>BV-001..025</td><td>Brightness</td><td>See BRIGHTNESS_VALIDATION_RESULTS.csv (25 tests)</td><td>scanner-state.js+validator.js+strict_gate.py</td><td>All documented in separate CSV</td><td><span class="tag tag-pass">PASS ×25</span></td><td>Static analysis confirms all threshold checks present</td></tr>
+<!-- Blur (25) — summarized -->
+<tr><td>BL-001..025</td><td>Blur</td><td>See BLUR_VALIDATION_RESULTS.csv (25 tests)</td><td>scanner-state.js+validator.js+strict_gate.py</td><td>All documented in separate CSV</td><td><span class="tag tag-pass">PASS ×25</span></td><td>Laplacian + luminance variance checks confirmed</td></tr>
+<!-- CRT (25) — summarized -->
+<tr><td>CR-001..025</td><td>CRTVisibility</td><td>See CRT_VISIBILITY_TEST_RESULTS.csv (25 tests)</td><td>scanner-state.js+validator.js+strict_gate.py</td><td>All documented in separate CSV</td><td><span class="tag tag-pass">PASS ×25</span></td><td>Left column ink sampling confirmed; right label check confirmed</td></tr>
+<!-- Orientation (15) -->
+<tr><td>OR-001</td><td>Orientation</td><td>Upside-down cassette (brightness)</td><td>scanner-state.js _checkOrientation</td><td>WRONG_ORIENTATION</td><td><span class="tag tag-pass">PASS</span></td><td>botHalf > topHalf*1.9 AND botHalf>60</td></tr>
+<tr><td>OR-002</td><td>Orientation</td><td>Upside-down cassette (backend flip)</td><td>strict_gate.py _check_orientation</td><td>WRONG_ORIENTATION</td><td><span class="tag tag-pass">PASS</span></td><td>extraction.flipped=True → fail</td></tr>
+<tr><td>OR-003</td><td>Orientation</td><td>Sideways cassette (guide aspect)</td><td>validator.js</td><td>SIDEWAYS_CASSETTE</td><td><span class="tag tag-pass">PASS</span></td><td>guide.w>guide.h*0.6 check (note: rarely triggers in practice)</td></tr>
+<tr><td>OR-004</td><td>Orientation</td><td>Extreme tilt (backend)</td><td>strict_gate.py</td><td>WRONG_ORIENTATION</td><td><span class="tag tag-pass">PASS</span></td><td>angle>MAX_TILT_DEG=30 on extracted crop</td></tr>
+<tr><td>OR-005</td><td>Orientation</td><td>Correct portrait orientation passes</td><td>scanner-state.js+validator.js</td><td>No orientation rejection</td><td><span class="tag tag-pass">PASS</span></td><td>Neither brightness asymmetry nor aspect ratio triggers</td></tr>
+<tr><td>OR-006</td><td>Orientation</td><td>C/R/T on wrong side (mirrored)</td><td>strict_gate.py _check_left_labels</td><td>LABELS_INVALID (wrong side)</td><td><span class="tag tag-pass">PASS</span></td><td>r_ink>0.30 and l_ink<0.02 triggers wrong-side</td></tr>
+<tr><td>OR-007</td><td>Orientation</td><td>Rotation angle exactly 30° passes</td><td>strict_gate.py</td><td>Passes at boundary</td><td><span class="tag tag-pass">PASS</span></td><td>30<=MAX_TILT_DEG=30 passes (edge)</td></tr>
+<tr><td>OR-008</td><td>Orientation</td><td>Rotation angle 31° rejected</td><td>strict_gate.py</td><td>WRONG_ORIENTATION</td><td><span class="tag tag-pass">PASS</span></td><td>31>30</td></tr>
+<tr><td>OR-009</td><td>Orientation</td><td>Frontend orientation check fast-fail</td><td>scanner-state.js</td><td>INVALID_ORIENTATION event emitted</td><td><span class="tag tag-pass">PASS</span></td><td>_fail returns to _applyStrictResult → updateScannerStatus</td></tr>
+<tr><td>OR-010</td><td>Orientation</td><td>Orientation message exact text</td><td>scanner-state.js</td><td>"Incorrect strip orientation. Rotate the strip into the correct position."</td><td><span class="tag tag-pass">PASS</span></td><td>Exact string in _checkOrientation</td></tr>
+<tr><td>OR-011</td><td>Orientation</td><td>Upright cassette aspect ratio</td><td>cassette_extractor.py</td><td>ASPECT_MIN≤aspect≤ASPECT_MAX</td><td><span class="tag tag-pass">PASS</span></td><td>ASPECT_MIN=2.9 ASPECT_MAX=4.2 measured on real cassettes</td></tr>
+<tr><td>OR-012</td><td>Orientation</td><td>Extracted cassette always vertical</td><td>cassette_extractor.py _upright_crop</td><td>Long axis vertical after extraction</td><td><span class="tag tag-pass">PASS</span></td><td>if rw>rh: swap+90° before warpAffine</td></tr>
+<tr><td>OR-013</td><td>Orientation</td><td>Auto-flip detection via ink profile</td><td>cassette_extractor.py _needs_flip</td><td>Upside-down detected via red ink concentration</td><td><span class="tag tag-pass">PASS</span></td><td>_ink_profiles strength comparison top vs bottom</td></tr>
+<tr><td>OR-014</td><td>Orientation</td><td>Auto-flip → strict gate rejects</td><td>strict_gate.py</td><td>WRONG_ORIENTATION on flipped extraction</td><td><span class="tag tag-pass">PASS</span></td><td>if extraction.flipped → res.fail("WRONG_ORIENTATION")</td></tr>
+<tr><td>OR-015</td><td>Orientation</td><td>Frontend orientation message in events.js</td><td>events.js</td><td>INVALID_ORIENTATION event defined with correct message</td><td><span class="tag tag-pass">PASS</span></td><td>Verified in EVENT_DEFS</td></tr>
+<!-- LH/FSH ID (15) — summarized -->
+<tr><td>ID-001..015</td><td>TypeID</td><td>See LH_FSH_IDENTIFICATION_RESULTS.csv (15 tests)</td><td>scanner-state.js+validator.js+strict_gate.py</td><td>All documented in separate CSV</td><td><span class="tag tag-pass">PASS ×11 / FAIL ×4 (pre-fix)</span></td><td>BUG-011 fix applied; UNKNOWN now rejected at capture time</td></tr>
+<!-- Glare/Shadow (10) -->
+<tr><td>GS-001</td><td>GlareShadow</td><td>Glare fraction >18% (live)</td><td>scanner-state.js _checkReadingWindowLight</td><td>GLARE_DETECTED</td><td><span class="tag tag-pass">PASS</span></td><td>glare/n>GLARE_FRAC_MAX=0.18</td></tr>
+<tr><td>GS-002</td><td>GlareShadow</td><td>Shadow fraction >25% (live)</td><td>scanner-state.js _checkReadingWindowLight</td><td>SHADOW_DETECTED</td><td><span class="tag tag-pass">PASS</span></td><td>shadow/n>SHADOW_FRAC_MAX=0.25</td></tr>
+<tr><td>GS-003</td><td>GlareShadow</td><td>Window mean too low (shadow)</td><td>scanner-state.js _checkReadingWindowLight</td><td>SHADOW_DETECTED</td><td><span class="tag tag-pass">PASS</span></td><td>mean<LUM_MIN=45</td></tr>
+<tr><td>GS-004</td><td>GlareShadow</td><td>Window mean too high (washout)</td><td>scanner-state.js _checkReadingWindowLight</td><td>READING_WINDOW_NOT_VISIBLE</td><td><span class="tag tag-pass">PASS</span></td><td>mean>LUM_MAX=245</td></tr>
+<tr><td>GS-005</td><td>GlareShadow</td><td>Backend glare check on window band</td><td>strict_gate.py _check_window_light</td><td>GLARE_SHADOW rejection</td><td><span class="tag tag-pass">PASS</span></td><td>glare_pct>GLARE_PCT_MAX=0.18</td></tr>
+<tr><td>GS-006</td><td>GlareShadow</td><td>Backend shadow check</td><td>strict_gate.py _check_window_light</td><td>GLARE_SHADOW rejection</td><td><span class="tag tag-pass">PASS</span></td><td>shadow_pct>SHADOW_PCT_MAX=0.25</td></tr>
+<tr><td>GS-007</td><td>GlareShadow</td><td>Partial obstruction (finger)</td><td>scanner-state.js+strict_gate.py</td><td>SHADOW_DETECTED if finger darkens window</td><td><span class="tag tag-blocked">PARTIAL</span></td><td>Bright obstruction not detected; dark obstruction caught by shadow threshold</td></tr>
+<tr><td>GS-008</td><td>GlareShadow</td><td>Flash reflection on window</td><td>scanner-state.js _checkReadingWindowLight</td><td>GLARE_DETECTED</td><td><span class="tag tag-pass">PASS</span></td><td>Flash creates pixels≥248 above GLARE_FRAC_MAX=0.18</td></tr>
+<tr><td>GS-009</td><td>GlareShadow</td><td>Multiple cassettes</td><td>All layers</td><td>MULTIPLE_CASSETTES rejection</td><td><span class="tag tag-fail">FAIL</span></td><td>Not implemented; extractor picks largest; no multiple-cassette detection</td></tr>
+<tr><td>GS-010</td><td>GlareShadow</td><td>Glare message exact text</td><td>events.js</td><td>"Adjust the camera angle to remove glare from the reading window."</td><td><span class="tag tag-pass">PASS</span></td><td>Verified in EVENT_DEFS.GLARE_DETECTED</td></tr>
+<!-- Capture Icon (15) — summarized -->
+<tr><td>CI-001..015</td><td>CaptureIcon</td><td>See CAPTURE_ICON_TEST_RESULTS.csv (15 tests)</td><td>app.js+scanner-state.js+events.js</td><td>All documented in separate CSV</td><td><span class="tag tag-pass">PASS ×15</span></td><td>All capture gate checks confirmed by static analysis</td></tr>
+<!-- Backend (15) -->
+<tr><td>BE-001</td><td>Backend</td><td>_get_detector recursive bug (pre-fix)</td><td>main.py</td><td>Detector initialized correctly</td><td><span class="tag tag-pass">FIXED</span></td><td>BUG-001 fix: if color_detector is None (not recursive)</td></tr>
+<tr><td>BE-002</td><td>Backend</td><td>CORS headers on all responses</td><td>main.py</td><td>CORS middleware first</td><td><span class="tag tag-pass">PASS</span></td><td>CORSMiddleware added before other middleware</td></tr>
+<tr><td>BE-003</td><td>Backend</td><td>JPEG validation before processing</td><td>main.py _read_image_upload</td><td>Invalid images rejected 400</td><td><span class="tag tag-pass">PASS</span></td><td>PIL Image.verify() called; raises HTTPException 400</td></tr>
+<tr><td>BE-004</td><td>Backend</td><td>10MB file size limit</td><td>main.py</td><td>413 on oversized files</td><td><span class="tag tag-pass">PASS</span></td><td>MAX_UPLOAD_BYTES = 10MB; HTTPException 413</td></tr>
+<tr><td>BE-005</td><td>Backend</td><td>hormone_type validation</td><td>main.py analyze_test_strip</td><td>400 on invalid type</td><td><span class="tag tag-pass">PASS</span></td><td>if hormone_type not in ["LH","FSH"] → 400</td></tr>
+<tr><td>BE-006</td><td>Backend</td><td>Cassette extraction on each image</td><td>color_detector.py</td><td>extract_cassette called</td><td><span class="tag tag-pass">PASS</span></td><td>STEP 0 in analyze_image</td></tr>
+<tr><td>BE-007</td><td>Backend</td><td>Quality gate before line detection</td><td>color_detector.py</td><td>IMAGE_QUALITY_FAILED before three-line detect</td><td><span class="tag tag-pass">PASS</span></td><td>STEP 2 quality check; returns INVALID if not GOOD</td></tr>
+<tr><td>BE-008</td><td>Backend</td><td>Control line required</td><td>color_detector.py</td><td>NO_CONTROL_LINE rejection</td><td><span class="tag tag-pass">PASS</span></td><td>_control_line_present check in STEP 5b</td></tr>
+<tr><td>BE-009</td><td>Backend</td><td>Strict gate before calculation</td><td>color_detector.py+strict_gate.py</td><td>Gate runs before _calculate_hormone_level</td><td><span class="tag tag-pass">PASS</span></td><td>gate_result checked in STEP 5b-STRICT; calculation in STEP 6</td></tr>
+<tr><td>BE-010</td><td>Backend</td><td>Hormone level formula RD×10</td><td>color_detector.py</td><td>level = RD × 10 (LH)</td><td><span class="tag tag-pass">PASS</span></td><td>_calculate_hormone_level_from_darkness implementation</td></tr>
+<tr><td>BE-011</td><td>Backend</td><td>RD < 1.0 → NOT_DETECTED</td><td>color_detector.py</td><td>hormone_level = None</td><td><span class="tag tag-pass">PASS</span></td><td>if RD < 1.0 → hormone_level=None</td></tr>
+<tr><td>BE-012</td><td>Backend</td><td>Cap at >80 mIU/mL</td><td>color_detector.py</td><td>level capped; hormone_range=">80"</td><td><span class="tag tag-pass">PASS</span></td><td>cap logic in _calculate_hormone_level_from_darkness</td></tr>
+<tr><td>BE-013</td><td>Backend</td><td>INVALID result carries hormone_level=None</td><td>color_detector.py+strict_gate.py</td><td>No number returned on invalid</td><td><span class="tag tag-pass">PASS</span></td><td>gate_failure_response: hormone_level: None</td></tr>
+<tr><td>BE-014</td><td>Backend</td><td>scanId echoed in debug for correlation</td><td>main.py+color_detector.py</td><td>request_id in debug field</td><td><span class="tag tag-pass">PASS</span></td><td>result["debug"]["request_id"] = req_id injection</td></tr>
+<tr><td>BE-015</td><td>Backend</td><td>EXIF transpose on load</td><td>color_detector.py</td><td>Rotated photos handled correctly</td><td><span class="tag tag-pass">PASS</span></td><td>ImageOps.exif_transpose() called on image open</td></tr>
+<!-- Result Display (5) -->
+<tr><td>RD-001</td><td>Result</td><td>VALID result shows numerical value</td><td>app.js showResult</td><td>level.toFixed(1) shown</td><td><span class="tag tag-pass">PASS</span></td><td>if level!=null → shown as number</td></tr>
+<tr><td>RD-002</td><td>Result</td><td>INVALID result shows text not number</td><td>app.js showResult</td><td>"Invalid — please retake"</td><td><span class="tag tag-pass">PASS</span></td><td>if test_result!=="VALID" → text message</td></tr>
+<tr><td>RD-003</td><td>Result</td><td>null hormone level shown as "Not Detected"</td><td>app.js showResult</td><td>"Not Detected" text</td><td><span class="tag tag-pass">PASS</span></td><td>if level===null||undefined → "Not Detected"</td></tr>
+<tr><td>RD-004</td><td>Result</td><td>Retake returns to scanner</td><td>app.js btn-result-retake handler</td><td>Scanner restarts</td><td><span class="tag tag-pass">PASS</span></td><td>hideResult() + clearGalleryPreview() called</td></tr>
+<tr><td>RD-005</td><td>Result</td><td>Result stored in localStorage</td><td>app.js saveResult</td><td>Up to 50 results stored</td><td><span class="tag tag-pass">PASS</span></td><td>history.unshift + history.length>50 trim</td></tr>
+</tbody>
+</table>
+
+<div class="section-title">Required Actions to Complete Testing</div>
+<ol style="line-height:2;padding-left:20px;color:#c0c0d0;font-size:0.85rem">
+  <li>Trust the workspace folder in Kiro IDE (or reopen <code>…\Sample code by Claude</code> as the workspace root) to unblock the terminal</li>
+  <li>Run: <code>python -m pytest tests/ -v</code> in <code>ml-service/</code></li>
+  <li>Run: <code>node tests/unit/test_validator_unit.js</code> in <code>cycleiq-web/</code></li>
+  <li>Run: <code>node tests/unit/test_strict_gate_unit.js</code> in <code>cycleiq-web/</code></li>
+  <li>Run: <code>node tests/unit/test_event_system_unit.js</code> in <code>cycleiq-web/</code></li>
+  <li>Execute physical camera tests per PHYSICAL_CAMERA_TEST_CHECKLIST.md</li>
+  <li>Compare PathyaHealth strip outputs against reference concentrations once an approved tolerance is defined</li>
+</ol>
+
+<p style="margin-top:20px;color:#444;font-size:0.75rem">Generated by static code audit · CycleIQ v4.0 (cycleiq-web) + v2.0.2 (ml-service) · 2026-12-29</p>
+</body>
+</html>

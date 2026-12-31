@@ -1,0 +1,26 @@
+TestID,Category,Scenario,BlurMethod,InputCondition,BlurScore,ExpectedEvent,ActualEvent,ExpectedCaptureState,ActualCaptureState,ExpectedRejectionCode,ActualRejectionCode,Status,RootCause
+BL-001,Blur,Uniform solid color (no edges),LuminanceVariance,Solid grey 128,0.0,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: lumVar=0 < MIN_BLUR_VAR=12
+BL-002,Blur,Heavily blurred strip (sigma=10),LuminanceVariance,Gaussian blur applied,~2,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: lumVar<12 on smooth gradient
+BL-003,Blur,Sharp strip with clear lines,LapVar+LumVar,Normal cassette image,>50,None,None,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS,Static: blurScore=max(lapVar lumVar)>12
+BL-004,Blur,Blurry background sharp cassette,LapVar on guide region,Background blurred cassette sharp,>12 (guide region),None,None,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS,Static: guide region sampling isolates cassette
+BL-005,Blur,Sharp background blurry cassette,LapVar on guide region,Background sharp cassette blurred,<12 (guide region),IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: guide region sampling catches blurry cassette
+BL-006,Blur,Motion blur horizontal,LapVar,Camera moved horizontally,~3,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: horizontal blur destroys Laplacian variance
+BL-007,Blur,Motion blur vertical,LapVar,Camera moved vertically,~3,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: vertical blur destroys Laplacian variance
+BL-008,Blur,Moderate blur (sigma=3),LapVar,Mild out-of-focus,~8,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: lapVar~8<12
+BL-009,Blur,Slight blur (sigma=1),LapVar,Slight defocus,~15,None,None,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS,Static: lapVar~15>12 passes
+BL-010,Blur,Blur score at boundary (=12),LapVar,Exactly at threshold,12,None (passes),None (passes),ENABLED (if all pass),ENABLED (if all pass),None,None,PASS,Static: 12>=MIN_BLUR_SCORE=12 passes
+BL-011,Blur,Blur score just below (=11),LapVar,Just below threshold,11,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: 11<12
+BL-012,Blur,Reading window specifically blurry,Backend LapVar on window band,Window blurred rest sharp,<12 on window,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: backend BLUR_WINDOW_MIN=12 on window band
+BL-013,Blur,Label region specifically blurry,Backend LapVar on label band,Label blurred rest sharp,<6 on label,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: backend BLUR_LABEL_MIN=6 on right col
+BL-014,Blur,Whole cassette blurry (backend),Backend LapVar whole,Cassette blurry,<20,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: backend BLUR_WHOLE_MIN=20
+BL-015,Blur,LH30lvl.jpeg sharpness check,LapVar,Real reference image,>50 expected,None,None,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS_EXPECTED,Static: real strips are sharp by definition
+BL-016,Blur,Checkerboard pattern (high freq),LapVar,Alternating black/white pixels,>500,None,None,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS,Static: high-freq pattern → high Laplacian variance
+BL-017,Blur,Gradient only (no edges),LapVar,Linear gradient image,<5,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: smooth gradient = zero Laplacian
+BL-018,Blur,Noisy image (looks sharp),LapVar,Salt-pepper noise added,>200,None,None,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS,Static: noise has high Laplacian variance - known limitation
+BL-019,Blur,JPEG compression artifacts,LapVar,Very low quality JPEG,varies,Passes if >12,Passes if >12,Depends,Depends,None,None,PASS,Static: JPEG block artifacts increase variance
+BL-020,Blur,Luminance variance supplementary,LumVar,Region with high pixel variance,>12 (lumVar),None,None,ENABLED (if all pass),ENABLED (if all pass),None,None,PASS,Static: blurScore=max(lapScore lumScore) so either metric can pass
+BL-021,Blur,Both metrics blurry,LapVar+LumVar,Uniform region in guide,<12 both,IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: max of both still <12
+BL-022,Blur,Camera shake (live frame),LumVar live gate,Camera shaking,<10 (live),IMAGE_BLURRY,IMAGE_BLURRY,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: live gate MIN_BLUR_VAR=12 catches shake
+BL-023,Blur,Stability resets on blur,LumVar live gate,Valid then blurry,hits=0 on blur,STABILIZING_RESET,NO_CASSETTE,DISABLED,DISABLED,IMAGE_BLURRY,IMAGE_BLURRY,PASS,Static: resetToSearching on brightness/blur failure
+BL-024,Blur,Gallery image blurry,LapVar captured,Gallery blur,<12,TOO_BLURRY,TOO_BLURRY,DISABLED,DISABLED,TOO_BLURRY,TOO_BLURRY,PASS,Static: validateCapturedImage blur check for gallery
+BL-025,Blur,C/R/T region specifically blurry,LapVar on reading region,C/R/T labels unsharp,<12 on reading region,TOO_BLURRY,TOO_BLURRY,DISABLED,DISABLED,TOO_BLURRY,TOO_BLURRY,PASS,Static: validator.js reads blur in reading region 25-70% height

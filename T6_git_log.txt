@@ -1,0 +1,13 @@
+=== BACKEND ===
+5213dcb Fix test_J01: add noise+correct control-line to cassette fixture; add .gitignore
+f6fbfa3 Backend: strict validation gate, 500+ test framework, event mapping contract tests
+3c4640e Perf: set LOG_LEVEL=WARNING, add per-stage timing, remove verbose checkpoints
+835308a Add Dockerfile back
+d8bd163 Remove Dockerfile to use Python runtime
+
+=== FRONTEND ===
+5d5f138 Remove node_modules and runtime diagnostics from tracking
+d5945a6 Add .gitignore; commit final test reports; node_modules excluded
+e5e8b77 Frontend: centralized event/message manager, strict capture protection, UI event tests
+15b189e Perf: resize image before upload, add scan ID timing, pre-warm templates
+9d1cd19 Fix post-capture: timeout, overlay, progress messages, retake button, backend wake-up

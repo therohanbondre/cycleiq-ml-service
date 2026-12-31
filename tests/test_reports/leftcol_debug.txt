@@ -1,0 +1,39 @@
+FSH1875 info={'blur_whole': 16.7, 'blur_label': 18.1, 'blur_window': 5.3, 'right_label_ink': 0.046} codes=['IMAGE_BLURRY', 'IMAGE_BLURRY', 'LABELS_INVALID']
+   seg max=0.587 mean=0.031 rows>0.03=13 paper=188
+   x-slab ink means=[0.002, 0.005, 0.044, 0.029, 0.052, 0.111, 0.068, 0.031]
+   slab[16:24] band max=1.000 rows>0.06=10
+   slab[24:32] band max=0.625 rows>0.06=11
+   slab[32:40] band max=1.000 rows>0.06=13
+   slab[40:48] band max=1.000 rows>0.06=13
+   slab[48:56] band max=0.875 rows>0.06=11
+FSH375 info={'blur_whole': 45.9, 'blur_label': 62.1, 'blur_window': 5.7, 'right_label_ink': 0.052} codes=['IMAGE_BLURRY', 'LABELS_INVALID']
+   seg max=0.651 mean=0.030 rows>0.03=13 paper=189
+   x-slab ink means=[0.008, 0.019, 0.032, 0.047, 0.034, 0.017, 0.041, 0.11]
+   slab[8:16] band max=0.250 rows>0.06=5
+   slab[16:24] band max=1.000 rows>0.06=7
+   slab[24:32] band max=1.000 rows>0.06=7
+   slab[32:40] band max=0.500 rows>0.06=5
+   slab[40:48] band max=1.000 rows>0.06=11
+   slab[48:56] band max=1.000 rows>0.06=13
+FSH30 info={'blur_whole': 110.6, 'blur_label': 717.4, 'blur_window': 6.3, 'right_label_ink': 0.086} codes=['IMAGE_BLURRY']
+   seg max=0.349 mean=0.076 rows>0.03=78 paper=190
+   x-slab ink means=[0.005, 0.001, 0.052, 0.068, 0.082, 0.027, 0.027, 0.028]
+   slab[16:24] band max=0.875 rows>0.06=48
+   slab[24:32] band max=1.000 rows>0.06=55
+   slab[32:40] band max=1.000 rows>0.06=69
+   slab[40:48] band max=0.750 rows>0.06=34
+LHNeg info={'blur_whole': 98.4, 'blur_label': 4.1, 'blur_window': 41.6, 'right_label_ink': 0.022} codes=['IMAGE_BLURRY', 'UNKNOWN_TEST_TYPE']
+   seg max=0.429 mean=0.103 rows>0.03=78 paper=206
+   x-slab ink means=[0.047, 0.049, 0.12, 0.285, 0.149, 0.093, 0.049, 0.052]
+   slab[16:24] band max=0.875 rows>0.06=49
+   slab[24:32] band max=1.000 rows>0.06=78
+   slab[32:40] band max=1.000 rows>0.06=68
+   slab[40:48] band max=1.000 rows>0.06=49
+   slab[48:56] band max=0.250 rows>0.06=10
+tplLH info={'blur_whole': 137.7, 'blur_label': 333.7, 'blur_window': 18.0, 'right_label_ink': 0.059} codes=[]
+   seg max=0.381 mean=0.113 rows>0.03=91 paper=200
+   x-slab ink means=[0.0, 0.0, 0.039, 0.093, 0.09, 0.031, 0.042, 0.07]
+   slab[16:24] band max=0.625 rows>0.06=59
+   slab[24:32] band max=1.000 rows>0.06=90
+   slab[32:40] band max=1.000 rows>0.06=83
+   slab[40:48] band max=0.625 rows>0.06=52

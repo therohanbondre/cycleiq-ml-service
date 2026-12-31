@@ -1,0 +1,5 @@
+strict_gate: STRICT GATE UNIT TESTS: 45 passed, 0 failed, 45 total
+events: EVENT SYSTEM TESTS: 337 passed, 0 failed, 337 total
+validator: ?
+
+All Node tests done.

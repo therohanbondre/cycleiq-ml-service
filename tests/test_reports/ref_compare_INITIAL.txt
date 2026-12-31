@@ -1,0 +1,4 @@
+LH nominal-vs-updated: n=0
+FSH nominal-vs-updated: n=0
+wrong-type probes (FSH submitted as LH): {'FSH1875level.jpeg': ('INVALID', None), 'FSH30lvl.jpeg': ('INVALID', None), 'FSH375level.jpeg': ('INVALID', None), 'FSH60lvl.jpeg': ('INVALID', None), 'FSH75level.jpeg': ('INVALID', None)}
+[done] wrote tests\test_reports\LH_OUTPUT_COMPARISON_INITIAL.csv

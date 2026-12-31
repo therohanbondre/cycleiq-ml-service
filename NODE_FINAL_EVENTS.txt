@@ -1,0 +1,341 @@
+✅ [EV-01a] CAMERA_INITIALIZING definition exists
+✅ [EV-01b] CAMERA_INITIALIZING exact title
+✅ [EV-01c] CAMERA_INITIALIZING exact message
+✅ [EV-02a] CAMERA_PERMISSION_DENIED definition exists
+✅ [EV-02b] CAMERA_PERMISSION_DENIED exact title
+✅ [EV-02c] CAMERA_PERMISSION_DENIED exact message
+✅ [EV-03a] CAMERA_UNAVAILABLE definition exists
+✅ [EV-03b] CAMERA_UNAVAILABLE exact title
+✅ [EV-03c] CAMERA_UNAVAILABLE exact message
+✅ [EV-04a] NO_CASSETTE definition exists
+✅ [EV-04b] NO_CASSETTE exact title
+✅ [EV-04c] NO_CASSETTE exact message
+✅ [EV-05a] INCOMPLETE_CASSETTE definition exists
+✅ [EV-05b] INCOMPLETE_CASSETTE exact title
+✅ [EV-05c] INCOMPLETE_CASSETTE exact message
+✅ [EV-06a] OUTSIDE_GUIDE definition exists
+✅ [EV-06b] OUTSIDE_GUIDE exact title
+✅ [EV-06c] OUTSIDE_GUIDE exact message
+✅ [EV-07a] CASSETTE_TOO_CLOSE definition exists
+✅ [EV-07b] CASSETTE_TOO_CLOSE exact title
+✅ [EV-07c] CASSETTE_TOO_CLOSE exact message
+✅ [EV-08a] CASSETTE_TOO_FAR definition exists
+✅ [EV-08b] CASSETTE_TOO_FAR exact title
+✅ [EV-08c] CASSETTE_TOO_FAR exact message
+✅ [EV-09a] INVALID_ORIENTATION definition exists
+✅ [EV-09b] INVALID_ORIENTATION exact title
+✅ [EV-09c] INVALID_ORIENTATION exact message
+✅ [EV-10a] EXCESSIVE_TILT definition exists
+✅ [EV-10b] EXCESSIVE_TILT exact title
+✅ [EV-10c] EXCESSIVE_TILT exact message
+✅ [EV-11a] MULTIPLE_CASSETTES definition exists
+✅ [EV-11b] MULTIPLE_CASSETTES exact title
+✅ [EV-11c] MULTIPLE_CASSETTES exact message
+✅ [EV-12a] CASSETTE_OBSTRUCTED definition exists
+✅ [EV-12b] CASSETTE_OBSTRUCTED exact title
+✅ [EV-12c] CASSETTE_OBSTRUCTED exact message
+✅ [EV-13a] IMAGE_BLURRY definition exists
+✅ [EV-13b] IMAGE_BLURRY exact title
+✅ [EV-13c] IMAGE_BLURRY exact message
+✅ [EV-14a] MOTION_BLUR definition exists
+✅ [EV-14b] MOTION_BLUR exact title
+✅ [EV-14c] MOTION_BLUR exact message
+✅ [EV-15a] IMAGE_TOO_BRIGHT definition exists
+✅ [EV-15b] IMAGE_TOO_BRIGHT exact title
+✅ [EV-15c] IMAGE_TOO_BRIGHT exact message
+✅ [EV-16a] IMAGE_TOO_DARK definition exists
+✅ [EV-16b] IMAGE_TOO_DARK exact title
+✅ [EV-16c] IMAGE_TOO_DARK exact message
+✅ [EV-17a] GLARE_DETECTED definition exists
+✅ [EV-17b] GLARE_DETECTED exact title
+✅ [EV-17c] GLARE_DETECTED exact message
+✅ [EV-18a] SHADOW_DETECTED definition exists
+✅ [EV-18b] SHADOW_DETECTED exact title
+✅ [EV-18c] SHADOW_DETECTED exact message
+✅ [EV-19a] LOW_CONTRAST definition exists
+✅ [EV-19b] LOW_CONTRAST exact title
+✅ [EV-19c] LOW_CONTRAST exact message
+✅ [EV-20a] EXCESSIVE_BACKGROUND definition exists
+✅ [EV-20b] EXCESSIVE_BACKGROUND exact title
+✅ [EV-20c] EXCESSIVE_BACKGROUND exact message
+✅ [EV-21a] CRT_NOT_VISIBLE definition exists
+✅ [EV-21b] CRT_NOT_VISIBLE exact title
+✅ [EV-21c] CRT_NOT_VISIBLE exact message
+✅ [EV-22a] CRT_WRONG_SIDE definition exists
+✅ [EV-22b] CRT_WRONG_SIDE exact title
+✅ [EV-22c] CRT_WRONG_SIDE exact message
+✅ [EV-23a] CRT_WRONG_ORDER definition exists
+✅ [EV-23b] CRT_WRONG_ORDER exact title
+✅ [EV-23c] CRT_WRONG_ORDER exact message
+✅ [EV-24a] READING_WINDOW_NOT_VISIBLE definition exists
+✅ [EV-24b] READING_WINDOW_NOT_VISIBLE exact title
+✅ [EV-24c] READING_WINDOW_NOT_VISIBLE exact message
+✅ [EV-25a] READING_WINDOW_BLURRY definition exists
+✅ [EV-25b] READING_WINDOW_BLURRY exact title
+✅ [EV-25c] READING_WINDOW_BLURRY exact message
+✅ [EV-26a] ASSAY_SIGNALS_UNREADABLE definition exists
+✅ [EV-26b] ASSAY_SIGNALS_UNREADABLE exact title
+✅ [EV-26c] ASSAY_SIGNALS_UNREADABLE exact message
+✅ [EV-27a] REQUIRED_CONTROL_FAILED definition exists
+✅ [EV-27b] REQUIRED_CONTROL_FAILED exact title
+✅ [EV-27c] REQUIRED_CONTROL_FAILED exact message
+✅ [EV-28a] TEST_LABEL_UNREADABLE definition exists
+✅ [EV-28b] TEST_LABEL_UNREADABLE exact title
+✅ [EV-28c] TEST_LABEL_UNREADABLE exact message
+✅ [EV-29a] WRONG_TEST_TYPE_FSH definition exists
+✅ [EV-29b] WRONG_TEST_TYPE_FSH exact title
+✅ [EV-29c] WRONG_TEST_TYPE_FSH exact message
+✅ [EV-30a] WRONG_TEST_TYPE_LH definition exists
+✅ [EV-30b] WRONG_TEST_TYPE_LH exact title
+✅ [EV-30c] WRONG_TEST_TYPE_LH exact message
+✅ [EV-31a] UNKNOWN_TEST_TYPE definition exists
+✅ [EV-31b] UNKNOWN_TEST_TYPE exact title
+✅ [EV-31c] UNKNOWN_TEST_TYPE exact message
+✅ [EV-32a] CLASSIFICATION_CONFLICT definition exists
+✅ [EV-32b] CLASSIFICATION_CONFLICT exact title
+✅ [EV-32c] CLASSIFICATION_CONFLICT exact message
+✅ [EV-33a] STABILIZING definition exists
+✅ [EV-33b] STABILIZING exact title
+✅ [EV-33c] STABILIZING exact message
+✅ [EV-34a] READY_TO_CAPTURE definition exists
+✅ [EV-34b] READY_TO_CAPTURE exact title
+✅ [EV-34c] READY_TO_CAPTURE exact message
+✅ [EV-35a] CAPTURING definition exists
+✅ [EV-35b] CAPTURING exact title
+✅ [EV-35c] CAPTURING exact message
+✅ [EV-36a] IMAGE_CAPTURED definition exists
+✅ [EV-36b] IMAGE_CAPTURED exact title
+✅ [EV-36c] IMAGE_CAPTURED exact message
+✅ [EV-37a] CAPTURE_VALIDATING definition exists
+✅ [EV-37b] CAPTURE_VALIDATING exact title
+✅ [EV-37c] CAPTURE_VALIDATING exact message
+✅ [EV-38a] IMAGE_PREPROCESSING definition exists
+✅ [EV-38b] IMAGE_PREPROCESSING exact title
+✅ [EV-38c] IMAGE_PREPROCESSING exact message
+✅ [EV-39a] UPLOADING definition exists
+✅ [EV-39b] UPLOADING exact title
+✅ [EV-39c] UPLOADING exact message
+✅ [EV-40a] BACKEND_PROCESSING definition exists
+✅ [EV-40b] BACKEND_PROCESSING exact title
+✅ [EV-40c] BACKEND_PROCESSING exact message
+✅ [EV-41a] RESULT_READY definition exists
+✅ [EV-41b] RESULT_READY exact title
+✅ [EV-41c] RESULT_READY exact message
+✅ [EV-42a] NETWORK_OFFLINE definition exists
+✅ [EV-42b] NETWORK_OFFLINE exact title
+✅ [EV-42c] NETWORK_OFFLINE exact message
+✅ [EV-43a] API_TIMEOUT definition exists
+✅ [EV-43b] API_TIMEOUT exact title
+✅ [EV-43c] API_TIMEOUT exact message
+✅ [EV-44a] BACKEND_UNAVAILABLE definition exists
+✅ [EV-44b] BACKEND_UNAVAILABLE exact title
+✅ [EV-44c] BACKEND_UNAVAILABLE exact message
+✅ [EV-45a] CAPTURE_FAILED definition exists
+✅ [EV-45b] CAPTURE_FAILED exact title
+✅ [EV-45c] CAPTURE_FAILED exact message
+✅ [EV-46a] CAPTURE_VALIDATION_FAILED definition exists
+✅ [EV-46b] CAPTURE_VALIDATION_FAILED exact title
+✅ [EV-47a] SIGNAL_MEASUREMENT_FAILED definition exists
+✅ [EV-47b] SIGNAL_MEASUREMENT_FAILED exact title
+✅ [EV-47c] SIGNAL_MEASUREMENT_FAILED exact message
+✅ [EV-48a] CALIBRATION_UNAVAILABLE definition exists
+✅ [EV-48b] CALIBRATION_UNAVAILABLE exact title
+✅ [EV-48c] CALIBRATION_UNAVAILABLE exact message
+✅ [EV-49a] INVALID_API_RESPONSE definition exists
+✅ [EV-49b] INVALID_API_RESPONSE exact title
+✅ [EV-49c] INVALID_API_RESPONSE exact message
+✅ [EV-50a] ANALYSIS_CANCELLED definition exists
+✅ [EV-50b] ANALYSIS_CANCELLED exact title
+✅ [EV-50c] ANALYSIS_CANCELLED exact message
+✅ [EV-51a] ANALYSIS_WAIT_5S definition exists
+✅ [EV-51b] ANALYSIS_WAIT_5S exact title
+✅ [EV-51c] ANALYSIS_WAIT_5S exact message
+✅ [EV-52a] ANALYSIS_WAIT_15S definition exists
+✅ [EV-52b] ANALYSIS_WAIT_15S exact title
+✅ [EV-52c] ANALYSIS_WAIT_15S exact message
+✅ [EV-53a] ANALYSIS_WAIT_30S definition exists
+✅ [EV-53b] ANALYSIS_WAIT_30S exact title
+✅ [EV-53c] ANALYSIS_WAIT_30S exact message
+✅ [EV-STRUCT-01] Every event carries the full mandated structure
+✅ [EV-CAP-01] captureAllowed=true exists only for READY_TO_CAPTURE
+✅ [EV-CALC-01] INVALID_ORIENTATION blocks calculation
+✅ [EV-CALC-02] IMAGE_BLURRY blocks calculation
+✅ [EV-CALC-03] IMAGE_TOO_BRIGHT blocks calculation
+✅ [EV-CALC-04] CRT_NOT_VISIBLE blocks calculation
+✅ [EV-CALC-05] CRT_WRONG_SIDE blocks calculation
+✅ [EV-CALC-06] WRONG_TEST_TYPE_FSH blocks calculation
+✅ [EV-CALC-07] WRONG_TEST_TYPE_LH blocks calculation
+✅ [EV-CALC-08] REQUIRED_CONTROL_FAILED blocks calculation
+✅ [EV-CALC-09] NETWORK_OFFLINE blocks calculation
+✅ [EV-CALC-10] API_TIMEOUT blocks calculation
+✅ [EV-CALC-11] CAPTURE_FAILED blocks calculation
+✅ [EV-COL-01] CAMERA_INITIALIZING colour matches severity grey
+✅ [EV-COL-02] CAMERA_PERMISSION_DENIED colour matches severity red
+✅ [EV-COL-03] CAMERA_UNAVAILABLE colour matches severity red
+✅ [EV-COL-04] NO_CASSETTE colour matches severity grey
+✅ [EV-COL-05] INCOMPLETE_CASSETTE colour matches severity orange
+✅ [EV-COL-06] OUTSIDE_GUIDE colour matches severity orange
+✅ [EV-COL-07] CASSETTE_TOO_CLOSE colour matches severity orange
+✅ [EV-COL-08] CASSETTE_TOO_FAR colour matches severity orange
+✅ [EV-COL-09] INVALID_ORIENTATION colour matches severity red
+✅ [EV-COL-10] EXCESSIVE_TILT colour matches severity orange
+✅ [EV-COL-11] MULTIPLE_CASSETTES colour matches severity orange
+✅ [EV-COL-12] CASSETTE_OBSTRUCTED colour matches severity orange
+✅ [EV-COL-13] IMAGE_BLURRY colour matches severity orange
+✅ [EV-COL-14] MOTION_BLUR colour matches severity orange
+✅ [EV-COL-15] IMAGE_TOO_BRIGHT colour matches severity orange
+✅ [EV-COL-16] IMAGE_TOO_DARK colour matches severity orange
+✅ [EV-COL-17] GLARE_DETECTED colour matches severity orange
+✅ [EV-COL-18] SHADOW_DETECTED colour matches severity orange
+✅ [EV-COL-19] LOW_CONTRAST colour matches severity orange
+✅ [EV-COL-20] EXCESSIVE_BACKGROUND colour matches severity orange
+✅ [EV-COL-21] CRT_NOT_VISIBLE colour matches severity red
+✅ [EV-COL-22] CRT_WRONG_SIDE colour matches severity red
+✅ [EV-COL-23] CRT_WRONG_ORDER colour matches severity orange
+✅ [EV-COL-24] READING_WINDOW_NOT_VISIBLE colour matches severity red
+✅ [EV-COL-25] READING_WINDOW_BLURRY colour matches severity orange
+✅ [EV-COL-26] ASSAY_SIGNALS_UNREADABLE colour matches severity red
+✅ [EV-COL-27] REQUIRED_CONTROL_FAILED colour matches severity red
+✅ [EV-COL-28] TEST_LABEL_UNREADABLE colour matches severity orange
+✅ [EV-COL-29] WRONG_TEST_TYPE_FSH colour matches severity red
+✅ [EV-COL-30] WRONG_TEST_TYPE_LH colour matches severity red
+✅ [EV-COL-31] UNKNOWN_TEST_TYPE colour matches severity red
+✅ [EV-COL-32] CLASSIFICATION_CONFLICT colour matches severity orange
+✅ [EV-COL-33] STABILIZING colour matches severity orange
+✅ [EV-COL-34] READY_TO_CAPTURE colour matches severity green
+✅ [EV-COL-35] CAPTURING colour matches severity purple
+✅ [EV-COL-36] IMAGE_CAPTURED colour matches severity purple
+✅ [EV-COL-37] CAPTURE_VALIDATING colour matches severity purple
+✅ [EV-COL-38] IMAGE_PREPROCESSING colour matches severity purple
+✅ [EV-COL-39] UPLOADING colour matches severity purple
+✅ [EV-COL-40] BACKEND_PROCESSING colour matches severity purple
+✅ [EV-COL-41] RESULT_READY colour matches severity green
+✅ [EV-COL-42] ANALYSIS_WAIT_5S colour matches severity purple
+✅ [EV-COL-43] ANALYSIS_WAIT_15S colour matches severity purple
+✅ [EV-COL-44] ANALYSIS_WAIT_30S colour matches severity purple
+✅ [EV-COL-45] NETWORK_OFFLINE colour matches severity red
+✅ [EV-COL-46] API_TIMEOUT colour matches severity red
+✅ [EV-COL-47] BACKEND_UNAVAILABLE colour matches severity red
+✅ [EV-COL-48] CAPTURE_FAILED colour matches severity red
+✅ [EV-COL-49] CAPTURE_VALIDATION_FAILED colour matches severity red
+✅ [EV-COL-50] SIGNAL_MEASUREMENT_FAILED colour matches severity red
+✅ [EV-COL-51] CALIBRATION_UNAVAILABLE colour matches severity red
+✅ [EV-COL-52] INVALID_API_RESPONSE colour matches severity red
+✅ [EV-COL-53] ANALYSIS_CANCELLED colour matches severity grey
+✅ [EV-COL-KEY-01] Wrong test type is red
+✅ [EV-COL-KEY-02] Invalid orientation is red
+✅ [EV-COL-KEY-03] Darkness guidance is orange
+✅ [EV-COL-KEY-04] Stabilizing guide is orange
+✅ [EV-COL-KEY-05] Ready guide is green
+✅ [EV-COL-KEY-06] Result success is green
+✅ [EV-COL-KEY-7] CAPTURING processing is purple
+✅ [EV-COL-KEY-8] UPLOADING processing is purple
+✅ [EV-COL-KEY-9] BACKEND_PROCESSING processing is purple
+✅ [EV-COL-KEY-10] CAMERA_INITIALIZING is grey
+✅ [EV-COL-KEY-11] ANALYSIS_CANCELLED is grey
+✅ [EV-ICON-01] Every state also carries an icon
+✅ [EV-PRIO-01] Confirmed wrong type outranks blur warning
+✅ [EV-PRIO-02] No-cassette outranks darkness
+✅ [EV-PRIO-03] Guide containment outranks orientation
+✅ [EV-PRIO-04] CRT visibility outranks blur
+✅ [EV-PRIO-05] Glare listed before shadow in priority order
+✅ [EV-PRIO-06] Stabilizing shown before ready (readiness last)
+✅ [EV-PRIO-07] Camera permission outranks wrong type
+✅ [EV-PRIO-08] Empty failure list resolves to null
+✅ [EV-PRIO-09] Priority array orders wrong-type before blur
+✅ [EV-DEBOUNCE-01] Live-frame event waits for consecutive-frame confirmation
+✅ [EV-DEBOUNCE-02] Repeated identical frames do not flicker the message
+✅ [EV-DEBOUNCE-03] Persisted event commits after the debounce window
+✅ [EV-DEBOUNCE-04] Immediate-severity change commits without debounce
+✅ [EV-DEBOUNCE-05] Red camera failure commits immediately
+✅ [EV-DEBOUNCE-06] Toast dedupe interval defined
+✅ [EV-DEBOUNCE-07] Debounce window is 400 ms (300–500 ms band)
+✅ [EV-WIRE-S01] scanner-state emits OUTSIDE_GUIDE
+✅ [EV-WIRE-S02] scanner-state emits INCOMPLETE_CASSETTE
+✅ [EV-WIRE-S03] scanner-state emits INVALID_ORIENTATION
+✅ [EV-WIRE-S04] scanner-state emits CRT_NOT_VISIBLE
+✅ [EV-WIRE-S05] scanner-state emits IMAGE_TOO_DARK
+✅ [EV-WIRE-S06] scanner-state emits IMAGE_TOO_BRIGHT
+✅ [EV-WIRE-S07] scanner-state emits IMAGE_BLURRY
+✅ [EV-WIRE-S08] scanner-state emits GLARE_DETECTED
+✅ [EV-WIRE-S09] scanner-state emits SHADOW_DETECTED
+✅ [EV-WIRE-S10] scanner-state emits READING_WINDOW_NOT_VISIBLE
+✅ [EV-WIRE-S11] scanner-state emits MOTION_BLUR
+✅ [EV-WIRE-S12] scanner-state emits WRONG_TEST_TYPE_FSH
+✅ [EV-WIRE-S13] scanner-state emits WRONG_TEST_TYPE_LH
+✅ [EV-WIRE-S14] scanner-state emits UNKNOWN_TEST_TYPE
+✅ [EV-WIRE-S15] scanner-state emits CLASSIFICATION_CONFLICT
+✅ [EV-WIRE-S16] scanner-state emits TEST_LABEL_UNREADABLE
+✅ [EV-WIRE-S17] scanner-state emits STABILIZING
+✅ [EV-WIRE-S18] scanner-state emits READY_TO_CAPTURE
+✅ [EV-WIRE-S19] scanner-state emits CAMERA_INITIALIZING
+✅ [EV-WIRE-S20] scanner-state emits NO_CASSETTE
+✅ [EV-WIRE-A01] app.js emits CAPTURING
+✅ [EV-WIRE-A02] app.js emits IMAGE_CAPTURED
+✅ [EV-WIRE-A03] app.js emits CAPTURE_VALIDATING
+✅ [EV-WIRE-A04] app.js emits IMAGE_PREPROCESSING
+✅ [EV-WIRE-A05] app.js emits UPLOADING
+✅ [EV-WIRE-A06] app.js emits BACKEND_PROCESSING
+✅ [EV-WIRE-A07] app.js emits RESULT_READY
+✅ [EV-WIRE-A08] app.js emits CAPTURE_VALIDATION_FAILED
+✅ [EV-WIRE-A09] app.js emits CAPTURE_FAILED
+✅ [EV-WIRE-A10] app.js emits API_TIMEOUT
+✅ [EV-WIRE-A11] app.js emits NETWORK_OFFLINE
+✅ [EV-WIRE-A12] app.js emits BACKEND_UNAVAILABLE
+✅ [EV-WIRE-A13] app.js emits INVALID_API_RESPONSE
+✅ [EV-WIRE-A14] app.js emits ANALYSIS_CANCELLED
+✅ [EV-WIRE-A15] app.js emits ANALYSIS_WAIT_5S
+✅ [EV-WIRE-A16] app.js emits ANALYSIS_WAIT_15S
+✅ [EV-WIRE-A17] app.js emits ANALYSIS_WAIT_30S
+✅ [EV-WIRE-A18] app.js emits CAMERA_INITIALIZING
+✅ [EV-WIRE-A19] app.js emits CAMERA_PERMISSION_DENIED
+✅ [EV-WIRE-A20] app.js emits CAMERA_UNAVAILABLE
+✅ [EV-WIRE-A21] app.js emits NO_CASSETTE
+✅ [EV-WIRE-LOAD-01] events.js loads before scanner-state.js
+✅ [EV-WIRE-PROC-01] Capture pipeline starts progress tracking
+✅ [EV-WIRE-PROC-02] Progress always cleared on completion paths
+✅ [EV-SLOW-01] Waiting thresholds are 5s / 15s / 30s
+✅ [EV-SLOW-02] Cancel button available during analysis
+✅ [EV-SLOW-03] Cancellation aborts the active request
+✅ [EV-SLOW-04] AbortController wired to cancel
+✅ [EV-SLOW-05] Validated image stored for Retry
+✅ [EV-SLOW-06] Retry resubmits the previously validated image
+✅ [EV-SLOW-07] Duplicate API requests prevented
+✅ [EV-SLOW-08] Late responses from cancelled scans ignored
+✅ [EV-SLOW-09] Stale-response guard compares scan IDs
+✅ [EV-SLOW-10] Retake starts a fresh scanning session
+✅ [EV-SLOW-11] Request deadline 60s (Render cold start allowance)
+✅ [EV-SLOW-12] Retake action clears stale results and blob
+✅ [EV-BE-01] NO_CONTROL_LINE maps to invalid-test guidance
+✅ [EV-BE-02] Line detection failure maps to signal guidance
+✅ [EV-BE-03] Unreadable lines map to signal guidance
+✅ [EV-BE-04] Quality failure maps to capture-validation guidance
+✅ [EV-BE-05] Generic analysis failure maps to retry guidance
+✅ [EV-BE-06] Result renderer uses the honest backend mapping
+✅ [EV-BE-07] Invalid analysis never renders as a hormone value
+✅ [EV-BTN-01] Button enabled only by an all-conditions-pass result
+✅ [EV-BTN-02] Event manager mirrors capture policy onto the button
+✅ [EV-BTN-03] Interaction-level disable, not CSS-only
+✅ [EV-BTN-04] Handler-level guard backs the UI state
+✅ [EV-BTN-05] Visual disabled style exists
+✅ [EV-HELP-01] Help shows the 10-step scanning guide (found 10)
+✅ [EV-HELP-02] Step 1 text present
+✅ [EV-HELP-03] Step 8 text present
+✅ [EV-HELP-04] Step 10 text present
+✅ [EV-HELP-05] Assay reading-time guidance not invented
+✅ [EV-A11Y-01] Status updates announced politely (aria-live)
+✅ [EV-A11Y-02] Status region exposes role=status
+✅ [EV-A11Y-03] Icon buttons carry aria-labels
+✅ [EV-BANNER-01] Top banner instruction preserved (LH)
+✅ [EV-BANNER-02] Dynamic banner subtitle element present
+✅ [EV-SWITCH-01] FSH scanner banner text switches correctly
+✅ [EV-SWITCH-02] LH/FSH scanner switching implemented
+✅ [EV-SWITCH-03] Switching resets scanner state
+✅ [EV-INV-01] Old success caption removed
+✅ [EV-INV-02] Perfect Alignment shown only on the all-pass path
+✅ [EV-INV-03] Any failure path revokes capture permission
+✅ [EV-INV-04] No processing event re-enables capture
+
+══════════════════════════════════════════════════
+EVENT SYSTEM TESTS: 337 passed, 0 failed, 337 total
+Results written to tests/test_reports/UI_EVENT_TEST_RESULTS.csv

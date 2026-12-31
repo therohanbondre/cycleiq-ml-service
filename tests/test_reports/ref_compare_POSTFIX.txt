@@ -1,0 +1,4 @@
+LH nominal-vs-updated: n=9 MAE=14.30 RMSE=24.67 bias=-9.81 max_abs=70.00
+FSH nominal-vs-updated: n=5 MAE=10.55 RMSE=13.35 bias=-5.37 max_abs=26.60
+wrong-type probes (FSH submitted as LH): {'FSH1875level.jpeg': ('VALID', 53.1), 'FSH30lvl.jpeg': ('VALID', 41.7), 'FSH375level.jpeg': ('VALID', 80.0), 'FSH60lvl.jpeg': ('VALID', 64.2), 'FSH75level.jpeg': ('VALID', 80.0)}
+[done] wrote tests\test_reports\LH_OUTPUT_COMPARISON_POSTFIX.csv

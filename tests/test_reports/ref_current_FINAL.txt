@@ -1,0 +1,17 @@
+FSH1875level.jpeg            FSH VALID level=25.7 err=None
+FSH30lvl.jpeg                FSH VALID level=20.9 err=None
+FSH375level.jpeg             FSH VALID level=43.5 err=None
+FSH60lvl.jpeg                FSH VALID level=33.4 err=None
+FSH75level.jpeg              FSH VALID level=70.9 err=None
+LH30lvl.jpeg                 LH  VALID level=26.2 err=None
+LH375Level.png               LH  VALID level=26.5 err=None
+LH60lvl.jpeg                 LH  VALID level=46.6 err=None
+LH80lvl.jpeg                 LH  VALID level=80.0 err=None
+LH_sheet_150.png             LH  VALID level=80.0 err=None
+LH_sheet_18.75.png           LH  VALID level=23.4 err=None
+LH_sheet_37.5.png            LH  VALID level=27.2 err=None
+LH_sheet_4.68.png            LH  VALID level=None err=None
+LH_sheet_75.png              LH  VALID level=80.0 err=None
+LH_sheet_9.375.png           LH  VALID level=19.9 err=None
+LHNegativeLvl.jpeg           LH  VALID level=None err=None
+[done] wrote tests\test_reports\ref_current_FINAL.jsonl

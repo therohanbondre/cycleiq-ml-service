@@ -1,0 +1,9 @@
+commit_exit=0
+push_exit=0
+[main 0791fbc] Fix: remove duplicate CAPTURE_PERMISSION_TTL_MS declaration in app.js
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+0791fbc Fix: remove duplicate CAPTURE_PERMISSION_TTL_MS declaration in app.js
+6bbede1 Finalize CycleIQ scanner validation, camera controls and hormone result generation
+5d5f138 Remove node_modules and runtime diagnostics from tracking
+d5945a6 Add .gitignore; commit final test reports; node_modules excluded

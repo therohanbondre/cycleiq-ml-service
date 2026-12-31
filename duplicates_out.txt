@@ -1,0 +1,11 @@
+======================================================================
+DUPLICATE TOP-LEVEL DECLARATIONS (declared in 2+ files)
+======================================================================
+
+IDENTIFIER: CAPTURE_PERMISSION_TTL_MS  (2 declarations)
+  scanner-state.js:95  [const]  const CAPTURE_PERMISSION_TTL_MS    = 600;  // All checks for
+  app.js:60  [const]  const CAPTURE_PERMISSION_TTL_MS = 600;  function capturePerm
+
+======================================================================
+SINGLE DECLARATIONS (for reference)
+======================================================================

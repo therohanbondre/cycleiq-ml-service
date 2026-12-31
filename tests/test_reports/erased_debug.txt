@@ -1,0 +1,8 @@
+codes=['LABELS_INVALID']
+boundary={'boundary': 'cassette', 'aspect': 3.01, 'rectangularity': 1.0, 'area_fraction': 0.995, 'pct': 20}
+letter_runs=[]
+right_label_ink=0.059
+label_ink=None
+label_centres=None
+label_type_detected=LH
+type_verified=True

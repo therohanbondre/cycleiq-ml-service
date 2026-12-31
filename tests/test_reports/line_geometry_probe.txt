@@ -1,0 +1,10 @@
+== LH
+  LH30lvl.jpeg         result=VALID   lvl=26.2 RD=2.617 pos={"control_y": 34, "reference_y": 60, "test_y": 83, "reading_window_height": 120, "c_offset_to_r": 26, "c_offset_to_t": 49}
+  LH60lvl.jpeg         result=VALID   lvl=46.6 RD=4.655 pos={"control_y": 34, "reference_y": 59, "test_y": 82, "reading_window_height": 120, "c_offset_to_r": 25, "c_offset_to_t": 48}
+  LH80lvl.jpeg         result=VALID   lvl=80.0 RD=8.567 pos={"control_y": 34, "reference_y": 63, "test_y": 86, "reading_window_height": 120, "c_offset_to_r": 29, "c_offset_to_t": 52}
+  LHNegativeLvl.jpeg   result=VALID   lvl=None RD=0.000 pos={"control_y": 34, "reference_y": 66, "test_y": 89, "reading_window_height": 120, "c_offset_to_r": 32, "c_offset_to_t": 55}
+== FSH
+  FSH1875level.jpeg    result=VALID   lvl=25.7 RD=5.306 pos={"control_y": 34, "reference_y": 62, "test_y": 85, "reading_window_height": 120, "c_offset_to_r": 28, "c_offset_to_t": 51}
+  FSH30lvl.jpeg        result=VALID   lvl=20.9 RD=4.165 pos={"control_y": 34, "reference_y": 58, "test_y": 81, "reading_window_height": 120, "c_offset_to_r": 24, "c_offset_to_t": 47}
+  FSH60lvl.jpeg        result=VALID   lvl=33.4 RD=6.422 pos={"control_y": 34, "reference_y": 56, "test_y": 79, "reading_window_height": 120, "c_offset_to_r": 22, "c_offset_to_t": 45}
+  FSH375level.jpeg     result=VALID   lvl=43.5 RD=8.289 pos={"control_y": 34, "reference_y": 65, "test_y": 88, "reading_window_height": 120, "c_offset_to_r": 31, "c_offset_to_t": 54}

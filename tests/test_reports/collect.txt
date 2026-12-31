@@ -1,0 +1,94 @@
+tests/test_K_event_mapping.py::TestEventMapping::test_K01_frontend_mapping_constant_matches_backend_taxonomy
+tests/test_K_event_mapping.py::TestEventMapping::test_K02_failure_payload_carries_event_fields
+tests/test_K_event_mapping.py::TestEventMapping::test_K03_failure_payload_never_carries_hormone
+tests/test_K_event_mapping.py::TestEventMapping::test_K04_failure_stage_values_are_pipeline_stages
+tests/test_K_event_mapping.py::TestEventMapping::test_K05_messages_are_user_actionable_nonempty
+tests/test_K_event_mapping.py::TestEventMapping::test_K06_analyze_failure_keeps_schema_enums
+tests/test_K_event_mapping.py::TestEventMapping::test_K07_analyze_success_emits_no_failure_fields
+tests/test_K_event_mapping.py::TestEventMapping::test_K08_events_js_loaded_before_state_scripts
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG01_labels_missing_rejected
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG02_labels_on_right_side_rejected
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG03_labels_incorrect_order_rejected
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG04_overlay_only_cannot_satisfy_label_check
+tests/test_J_strict_gate.py::TestPrintedLabels::test_SG12_mirrored_labels_rejected_via_pipeline
+tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG05_to_SG10_message_exact
+tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG05_aspect_outside_cassette_geometry_rejected
+tests/test_J_strict_gate.py::TestGuideContainmentConstants::test_SG06_partial_cassette_aspect_rejected_no_calc
+tests/test_J_strict_gate.py::TestOrientation::test_SG11_upside_down_rejected
+tests/test_J_strict_gate.py::TestOrientation::test_SG11_message_exact
+tests/test_J_strict_gate.py::TestOrientation::test_SG13_sideways_tilt_rejected
+tests/test_J_strict_gate.py::TestOrientation::test_SG13_upright_cassette_passes_orientation
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG14_window_washed_out_rejected
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG15_window_obstructed_shadow_rejected
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG16_missing_control_signal_rejected_no_calc
+tests/test_J_strict_gate.py::TestReadingWindowAndSignals::test_SG17_weak_test_signal_is_not_rejected
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG18_whole_cassette_blur_rejected
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG19_label_region_blur_rejected
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG20_window_blur_reported
+tests/test_J_strict_gate.py::TestRegionalBlur::test_SG18_message_exact
+tests/test_J_strict_gate.py::TestBrightness::test_SG21_excessive_brightness_rejected
+tests/test_J_strict_gate.py::TestBrightness::test_SG22_excessive_darkness_rejected
+tests/test_J_strict_gate.py::TestBrightness::test_SG23_glare_on_window_rejected
+tests/test_J_strict_gate.py::TestBrightness::test_SG24_shadow_on_window_rejected
+tests/test_J_strict_gate.py::TestBrightness::test_SG23_message_exact
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG25_fsh_image_never_uses_lh_calibration
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG26_lh_image_never_uses_fsh_calibration
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG27_unknown_payload_rejected_no_calc
+tests/test_J_strict_gate.py::TestTypeIdentification::test_SG28_blank_unknown_cassette_rejected_no_calc
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG29_movement_invalidates_stability_constants
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG30_permission_defaults_denied
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG31_programmatic_path_guarded
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG32_captured_frame_delta_guard_present
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG37_duplicate_capture_guard_present
+tests/test_J_strict_gate.py::TestCaptureProtectionContract::test_SG38_stale_validation_ttl_defined
+tests/test_J_strict_gate.py::TestInvalidSubmissions::test_SG33_invalid_gallery_payload_rejected
+tests/test_J_strict_gate.py::TestInvalidSubmissions::test_SG34_direct_invalid_backend_submission_rejected
+tests/test_J_strict_gate.py::TestInvalidSubmissions::test_SG34_invalid_hormone_type_rejected
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG35_valid_lh_completes_full_pipeline
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG36_valid_fsh_completes_full_pipeline
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG39_multiple_simultaneous_failures_all_reported
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG40_structured_failure_response_shape
+tests/test_J_strict_gate.py::TestValidWorkflowsAndStructure::test_SG40_handler_returns_strict_fields_on_failure
+tests/test_L_backend_type_gate.py::test_L001_matching_type_still_valid[LH375Level.png]
+tests/test_L_backend_type_gate.py::test_L001_matching_type_still_valid[LH_sheet_150.png]
+tests/test_L_backend_type_gate.py::test_L002_wrong_type_rejected_before_calculation[LH375Level.png]
+tests/test_L_backend_type_gate.py::test_L002_wrong_type_rejected_before_calculation[LH_sheet_150.png]
+tests/test_L_backend_type_gate.py::test_L003_type_gate_records_ncc_evidence
+
+============================== warnings summary ===============================
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_config.py:271: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.5/migration/
+    warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning)
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_confidence" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\pydantic\_internal\_fields.py:149: UserWarning: Field "model_name" has conflict with protected namespace "model_".
+  
+  You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+    warnings.warn(
+
+app\main.py:132
+  C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\main.py:132: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("startup")
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495
+  C:\Users\Lenovo\AppData\Local\Programs\Python\Python312\Lib\site-packages\fastapi\applications.py:4495: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+56 tests collected in 3.30s

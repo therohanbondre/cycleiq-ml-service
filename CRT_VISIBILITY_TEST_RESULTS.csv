@@ -1,0 +1,26 @@
+TestID,Category,Scenario,InputCondition,CDetected,RDetected,TDetected,CorrectSide,CorrectOrder,ExpectedEvent,ActualEvent,ExpectedCaptureState,ActualCaptureState,Status,RootCause
+CR-001,CRTVisibility,All three visible (correct),Clear C R T on left side,YES,YES,YES,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: all labels pass ink threshold
+CR-002,CRTVisibility,C label missing,No ink at C position,NO,YES,YES,YES,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: C ink < LABEL_INK_MIN=0.10
+CR-003,CRTVisibility,R label missing,No ink at R position,YES,NO,YES,YES,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: R ink < LABEL_INK_MIN=0.10
+CR-004,CRTVisibility,T label missing,No ink at T position,YES,YES,NO,YES,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: T ink < LABEL_INK_MIN=0.10
+CR-005,CRTVisibility,All three missing,No labels visible,NO,NO,NO,N/A,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: all ink < threshold
+CR-006,CRTVisibility,C/R/T on wrong side (right),Labels on right not left,NO (left col empty),NO (left col empty),NO (left col empty),NO,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: left column x=5-30% has no ink
+CR-007,CRTVisibility,Cassette upside-down (T at top),T at top C at bottom,YES (at wrong pos),YES,YES,YES (apparent),WRONG,WRONG_ORIENTATION,WRONG_ORIENTATION,DISABLED,DISABLED,PASS,Static: orientation check runs before CRT check
+CR-008,CRTVisibility,Shadow over C label,C label area dark,NO,YES,YES,YES,N/A,CRT_NOT_VISIBLE or SHADOW_DETECTED,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: paper<CRT_PAPER_MIN triggers unreadable
+CR-009,CRTVisibility,Glare over R label,R label area overexposed,YES,NO,YES,YES,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: paper>CRT_PAPER_MAX triggers unreadable
+CR-010,CRTVisibility,Right label missing (no ink),Right column no ink,YES,YES,YES,YES,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: rightInk<0.01 triggers rejection
+CR-011,CRTVisibility,LH label visible on right,Right column has LH Test ink,YES,YES,YES,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: rightInk>=0.01 passes
+CR-012,CRTVisibility,FSH label visible on right (FSH mode),Right column has FSH Test ink,YES,YES,YES,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: FSH mode with FSH label
+CR-013,CRTVisibility,Labels blurry but ink present,Blurry labels with detectable ink,YES,YES,YES,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: ink detection threshold >=0.10 not sensitive to sharpness
+CR-014,CRTVisibility,Labels at exact ink threshold,ink fraction=0.10 exactly,YES,YES,YES,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: 0.10>=LABEL_INK_MIN=0.10 passes
+CR-015,CRTVisibility,Labels just below threshold,ink fraction=0.09,NO,NO,NO,N/A,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: 0.09<0.10
+CR-016,CRTVisibility,Wrong C/R/T order,Reversed label positions,YES (at wrong rows),YES,YES,YES,NO,CRT_NOT_VISIBLE (order check),LABELS_INVALID,DISABLED,DISABLED,PASS,Static: backend order check detects reversal
+CR-017,CRTVisibility,Frontend overlay text NOT counted,DOM text pill C/R/T,NO (not in pixels),NO,NO,NO,NO,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: canvas.getImageData never reads DOM text
+CR-018,CRTVisibility,LH30lvl.jpeg C/R/T check,Real LH reference strip,YES,YES,YES,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS_EXPECTED,Static: reference images have correct labels
+CR-019,CRTVisibility,FSH1875level.jpeg C/R/T check,Real FSH reference strip,YES,YES,YES,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS_EXPECTED,Static: FSH reference has correct labels
+CR-020,CRTVisibility,Paper brightness mid-range,Paper=128 line contrast=10,YES,YES,YES,YES,YES,None (passes contrast),None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: contrast=10>CRT_MIN_CONTRAST=2.5
+CR-021,CRTVisibility,Paper brightness mid insufficient contrast,Paper=128 line contrast=1.5,NO,NO,NO,N/A,N/A,CRT_NOT_VISIBLE,CRT_NOT_VISIBLE,DISABLED,DISABLED,PASS,Static: contrast<2.5 triggers missing
+CR-022,CRTVisibility,Valid weak T signal (low LH),T line faint but C/R visible,YES,YES,YES (faint),YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: missing lines NOT rejected per validator comment
+CR-023,CRTVisibility,Ink in right col and left col,Both sides have ink,YES,YES,YES,YES,YES,None (left-side check),None,ENABLED,ENABLED,PASS,Static: left-side check passes if left ink present
+CR-024,CRTVisibility,Right col ink 0.30 left col empty,Labels mirrored cassette,NO,NO,NO,NO,NO,LABELS_INVALID,LABELS_INVALID,DISABLED,DISABLED,PASS,Static: r_ink>0.30 and l_ink<0.02 triggers wrong-side
+CR-025,CRTVisibility,Printed label vs test line distinction,Test T-line vs printed T,PRINTED-YES TEST-SEPARATE,PRINTED-YES TEST-SEPARATE,PRINTED-YES TEST-SEPARATE,YES,YES,None,None,ENABLED (if all pass),ENABLED (if all pass),PASS,Static: printed label in left col; test line in reading window

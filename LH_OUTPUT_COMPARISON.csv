@@ -1,0 +1,12 @@
+TestID,ImageFilename,ScannerMode,OriginalAlgorithmOutput_mIUmL,UpdatedAlgorithmOutput_mIUmL,AbsoluteError_mIUmL,PercentError,WithinTolerance,AlgorithmMatchStatus,Notes
+LHC-001,LH30lvl.jpeg,LH,26.2 (from docstring),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Shell blocked; reference value from strict_gate.py docstring only
+LHC-002,FSH1875level.jpeg,FSH,25.7 (from docstring),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Shell blocked; reference value from strict_gate.py docstring only
+LHC-003,LH60lvl.jpeg,LH,~60 (estimated),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,No approved tolerance document available
+LHC-004,LH80lvl.jpeg,LH,~80 (estimated),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Value expected to map to ">80" band
+LHC-005,LHNegativeLvl.jpeg,LH,NOT_DETECTED,NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Expected RD<1.0 → hormone_level=null
+LHC-006,LH375Level.png,LH,37.5 (from filename),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Shell blocked
+LHC-007,LH_sheet_18.75.png,LH,18.75 (from filename),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Sheet image may require cassette extraction
+LHC-008,LH_sheet_37.5.png,LH,37.5 (from filename),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Sheet image
+LHC-009,LH_sheet_75.png,LH,75.0 (from filename),NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Sheet image
+LHC-010,LH_sheet_150.png,LH,150 mIU/mL → ">80" band,NOT_EXECUTED,NOT_COMPUTABLE,NOT_COMPUTABLE,NOT_VERIFIED,NOT_EXECUTED,Capped at >80; RD×10=150 but output will show ">80"
+ALGORITHM_NOTE,ALL,ALL,Calculation: RD = raw_T_peak/raw_R_peak; LH_level=RD×10; cap=80; FSH uses separate FSH_T_OVER_C_SCALE,NOT_EXECUTED,N/A,N/A,N/A,NOT_EXECUTED,No approved tolerance document in repository. Numerical differences cannot be claimed as verified accuracy.

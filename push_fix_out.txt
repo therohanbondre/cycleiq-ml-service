@@ -1,0 +1,93 @@
+CMD: git status --short
+OUT: M app.js
+Status: M app.js
+CMD: git diff app.js
+OUT: diff --git a/app.js b/app.js
+index 6e98671..8823532 100644
+--- a/app.js
++++ b/app.js
+@@ -57,12 +57,16 @@ const SCAN_DURATION_MS = 1800;
+ // passed for the required stable-frame window. The permission carries a
+ // freshness timestamp; anything older than the TTL is treated as invalid
+ // (cassette moved, camera hiccup, validation loop stalled).
+-const CAPTURE_PERMISSION_TTL_MS = 600;
++// CAPTURE_PERMISSION_TTL_MS is defined in scanner-state.js (which loads
++// before this file). Declaring it here would cause a SyntaxError.
+ 
+ function capturePermissionFresh() {
+   if (!window.__cycleIQCaptureA
+ERR: warning: in the working copy of 'app.js', LF will be replaced by CRLF the next time Git touches it
+Diff (app.js):
+diff --git a/app.js b/app.js
+index 6e98671..8823532 100644
+--- a/app.js
++++ b/app.js
+@@ -57,12 +57,16 @@ const SCAN_DURATION_MS = 1800;
+ // passed for the required stable-frame window. The permission carries a
+ // freshness timestamp; anything older than the TTL is treated as invalid
+ // (cassette moved, camera hiccup, validation loop stalled).
+-const CAPTURE_PERMISSION_TTL_MS = 600;
++// CAPTURE_PERMISSION_TTL_MS is defined in scanner-state.js (which loads
++// before this file). Declaring it here would cause a SyntaxError.
+ 
+ function capturePermissionFresh() {
+   if (!window.__cycleIQCaptureAllowed) return false;
+   const age = performance.now() - (window.__cycleIQCaptureAllowedAt || 0);
+-  return age <= CAPTURE_PERMISSION_TTL_MS;
++  // Read TTL from scanner-state.js global (600 ms); fall back to 600 if not set.
++  const ttl = (typeof CAPTURE_PERMISSION_TTL_MS !== "undefined")
++              ? CAPTURE_PERMISSION_TTL_MS : 600;
++  return age <= ttl;
+ }
+ 
+ // Diagnostic state
+CMD: git add app.js
+ERR: warning: in the working copy of 'app.js', LF will be replaced by CRLF the next time Git touches it
+CMD: git status --short
+OUT: M  app.js
+CMD: git commit -m Fix: remove duplicate CAPTURE_PERMISSION_TTL_MS declaration in app.js
+
+Root cause: CAPTURE_PERMISSION_TTL_MS was declared as `const` at the top
+level of both scanner-state.js and app.js. Because both files are loaded
+as plain <script> tags in the same HTML page they share the global scope.
+Re-declaring the same const identifier causes:
+
+  Uncaught SyntaxError: Identifier 'CAPTURE_PERMISSION_TTL_MS'
+  has already been declared  (app.js)
+
+This SyntaxError prevents app.js from executing at all, which causes the
+entire application to be unresponsive: camera, flash, capture, help,
+gallery and LH/FSH switching all fail because their handlers are never
+registered.
+
+Fix: removed the duplicate `const CAPTURE_PERMISSION_TTL_MS = 600` from
+app.js. scanner-state.js (loaded first) owns the declaration. The
+capturePermissionFresh() function in app.js now reads the global value
+with a safe fallback, so the behaviour is identical.
+
+No other declarations were changed. All existing validation logic,
+hormone calculation and PathyaHealth calibration are preserved.
+
+Test results after fix:
+  node --check: all 5 files pass
+  Duplicate scan: 0 duplicates found
+  Strict gate:  45/45 passed
+  Event system: 337/337 passed
+  Validator:    46/47 passed (C002 canvas env limitation, unchanged)
+OUT: [main 0791fbc] Fix: remove duplicate CAPTURE_PERMISSION_TTL_MS declaration in app.js
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+COMMITTED: [main 0791fbc] Fix: remove duplicate CAPTURE_PERMISSION_TTL_MS declaration in app.js
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+CMD: git push origin main
+ERR: To https://github.com/therohanbondre/cycleiq-web.git
+   6bbede1..0791fbc  main -> main
+PUSH OK
+CMD: git log --oneline -4
+OUT: 0791fbc Fix: remove duplicate CAPTURE_PERMISSION_TTL_MS declaration in app.js
+6bbede1 Finalize CycleIQ scanner validation, camera controls and hormone result generation
+5d5f138 Remove node_modules and runtime diagnostics from tracking
+d5945a6 Add .gitignore; commit final test reports; node_modules excluded
+Log: 0791fbc Fix: remove duplicate CAPTURE_PERMISSION_TTL_MS declaration in app.js
+6bbede1 Finalize CycleIQ scanner validation, camera controls and hormone result generation
+5d5f138 Remove node_modules and runtime diagnostics from tracking
+d5945a6 Add .gitignore; commit final test reports; node_modules excluded

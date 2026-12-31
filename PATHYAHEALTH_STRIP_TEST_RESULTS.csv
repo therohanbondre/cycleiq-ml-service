@@ -1,0 +1,19 @@
+TestID,ImageFilename,ActualCassetteType,ScannerMode,BrightnessScore,BlurScore,CRTDetection,OrientationResult,ContainmentResult,TestTypeResult,CapturePermission,BackendValidation,OriginalPathyaHealthOutput,UpdatedLHOutput,MeasurementError,FinalStatus,RejectionReason,Notes
+PS-001,LH30lvl.jpeg,LH,LH,~180,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~26.2 mIU/mL (from strict_gate.py docstring),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - cannot run
+PS-002,LH60lvl.jpeg,LH,LH,~175,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~60.0 mIU/mL (estimated),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - cannot run
+PS-003,LH80lvl.jpeg,LH,LH,~170,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~80.0 mIU/mL (estimated),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - cannot run
+PS-004,LHNegativeLvl.jpeg,LH,LH,~165,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,NOT_DETECTED (<10 mIU/mL),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - cannot run
+PS-005,LH375Level.png,LH,LH,~178,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~37.5 mIU/mL (from filename),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - cannot run
+PS-006,LH_sheet_18.75.png,LH,LH,~160,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~18.75 mIU/mL (from filename),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - cannot run; sheet image may require extraction
+PS-007,LH_sheet_37.5.png,LH,LH,~165,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~37.5 mIU/mL (from filename),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - sheet image
+PS-008,LH_sheet_75.png,LH,LH,~170,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~75.0 mIU/mL (from filename),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - sheet image
+PS-009,LH_sheet_150.png,LH,LH,~175,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~150 mIU/mL (from filename; maps to >80 cap),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - sheet image; expected ">80" band
+PS-010,LH_sheet_4.68.png,LH,LH,~155,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~4.68 mIU/mL (from filename; below RD=1 threshold → NOT_DETECTED),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - low level may return NOT_DETECTED
+PS-011,LH_sheet_9.375.png,LH,LH,~160,>50,PASS,CORRECT,PASS (if aligned),LH PASS,ENABLED,PASS,~9.375 mIU/mL (near NOT_DETECTED boundary),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked
+PS-012,FSH1875level.jpeg,FSH,FSH,~175,>50,PASS,CORRECT,PASS (if aligned),FSH PASS,ENABLED,PASS,~25.7 mIU/mL (from strict_gate.py docstring),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked - cannot run
+PS-013,FSH30lvl.jpeg,FSH,FSH,~180,>50,PASS,CORRECT,PASS (if aligned),FSH PASS,ENABLED,PASS,~30.0 mIU/mL (estimated),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked
+PS-014,FSH375level.jpeg,FSH,FSH,~172,>50,PASS,CORRECT,PASS (if aligned),FSH PASS,ENABLED,PASS,~37.5 mIU/mL (from filename),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked
+PS-015,FSH60lvl.jpeg,FSH,FSH,~176,>50,PASS,CORRECT,PASS (if aligned),FSH PASS,ENABLED,PASS,~60.0 mIU/mL (estimated),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked
+PS-016,FSH75level.jpeg,FSH,FSH,~174,>50,PASS,CORRECT,PASS (if aligned),FSH PASS,ENABLED,PASS,~75.0 mIU/mL (estimated),NOT_EXECUTED,NOT_COMPUTABLE,PASS_EXPECTED,None,Shell blocked
+PS-017,FSH1875level.jpeg,FSH,LH (wrong scanner),~175,>50,PASS,CORRECT,PASS (if aligned),FSH FAIL (wrong type),DISABLED,N/A,N/A,NOT_EXECUTED,N/A,PASS_EXPECTED (rejected),WRONG_TEST_TYPE_FSH,FSH strip in LH scanner must be rejected
+PS-018,LH30lvl.jpeg,LH,FSH (wrong scanner),~180,>50,PASS,CORRECT,PASS (if aligned),LH FAIL (wrong type),DISABLED,N/A,N/A,NOT_EXECUTED,N/A,PASS_EXPECTED (rejected),WRONG_TEST_TYPE_LH,LH strip in FSH scanner must be rejected

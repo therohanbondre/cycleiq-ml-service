@@ -1,0 +1,20 @@
+PASS genuine LH30 (LH)                          type=LH  result=VALID   level=  26.2 ref= 26.2 err=                       tv=True calc=1
+PASS genuine LH60 (LH)                          type=LH  result=VALID   level=  46.6 ref= 46.6 err=                       tv=True calc=1
+PASS genuine FSH30 (FSH)                        type=FSH result=VALID   level=  20.9 ref= 20.9 err=                       tv=True calc=1
+PASS genuine FSH60 (FSH)                        type=FSH result=VALID   level=  33.4 ref= 33.4 err=                       tv=True calc=1
+PASS genuine FSH in LH mode                     type=LH  result=INVALID level=       ref=      err=WRONG_TEST_TYPE        tv=True calc=0
+PASS genuine FSH30 in LH mode                   type=LH  result=INVALID level=       ref=      err=WRONG_TEST_TYPE        tv=True calc=0
+PASS genuine LH30 in FSH mode                   type=FSH result=INVALID level=       ref=      err=WRONG_TEST_TYPE        tv=True calc=0
+PASS unclassifiable genuine LH80                type=LH  result=INVALID level=       ref=      err=UNKNOWN_TEST_TYPE      tv=False calc=0
+PASS label-unreadable genuine FSH1875           type=FSH result=INVALID level=       ref=      err=LABELS_INVALID         tv=True calc=0
+PASS unsupported brand chart (LH Calibration Levels.jpeg) type=LH  result=INVALID level=       ref=      err=UNSUPPORTED_BRAND      tv=False calc=0
+PASS unsupported brand chart (FSH30and60.jpeg)  type=LH  result=INVALID level=       ref=      err=UNSUPPORTED_BRAND      tv=False calc=0
+PASS unsupported brand chart (FSH test simulation.jpeg) type=LH  result=INVALID level=       ref=      err=UNSUPPORTED_BRAND      tv=False calc=0
+PASS genuine LH30 blurred                       type=LH  result=INVALID level=       ref=      err=IMAGE_QUALITY_FAILED   tv=None calc=0
+PASS genuine LH30 overexposed                   type=LH  result=INVALID level=       ref=      err=IMAGE_QUALITY_FAILED   tv=None calc=0
+PASS genuine LH30 upside_down                   type=LH  result=INVALID level=       ref=      err=NO_CONTROL_LINE        tv=None calc=0
+PASS genuine LH30 partial_crop                  type=LH  result=INVALID level=       ref=      err=UNSUPPORTED_BRAND      tv=False calc=0
+PASS template LH labels erased                  type=LH  result=INVALID level=       ref=      err=LABELS_INVALID         tv=True calc=0
+
+cases=17 pass=17 fail=0
+written: C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\tests\test_reports\verify_readings_local.csv

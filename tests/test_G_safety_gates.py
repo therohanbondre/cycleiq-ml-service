@@ -330,6 +330,8 @@ class TestStatusConsistency:
         known_codes = {
             "IMAGE_QUALITY_FAILED", "THREE_LINE_DETECTION_FAILED",
             "NO_CONTROL_LINE", "LINES_UNREADABLE", "ANALYSIS_FAILED",
+            "UNSUPPORTED_BRAND", "UNKNOWN_TEST_TYPE", "WRONG_TEST_TYPE",
+            "LABELS_INVALID",
         }
         r = analyze(dark_image_bytes(5), "LH")
         assert r["error_type"] in known_codes
@@ -340,7 +342,8 @@ class TestStatusConsistency:
         r = analyze(img, "LH")
         assert r["error_type"] in (
             "IMAGE_QUALITY_FAILED", "NO_CONTROL_LINE",
-            "THREE_LINE_DETECTION_FAILED", "LINES_UNREADABLE", "ANALYSIS_FAILED"
+            "THREE_LINE_DETECTION_FAILED", "LINES_UNREADABLE", "ANALYSIS_FAILED",
+            "UNSUPPORTED_BRAND", "UNKNOWN_TEST_TYPE"
         )
 
     def test_G033_model_confidence_zero_on_failed(self):

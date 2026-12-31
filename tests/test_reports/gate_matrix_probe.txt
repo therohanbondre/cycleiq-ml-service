@@ -1,0 +1,20 @@
+tplLH/LH               ok=True codes=[] detected=LH type_verified=True centres={'C': 0.411, 'R': 0.492, 'T': 0.574} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.01, 'rectangularity': 1.0, 'area_fraction': 0.995, 'pct': 20}
+tplFSH/FSH             ok=True codes=[] detected=FSH type_verified=True centres={'C': 0.417, 'R': 0.491, 'T': 0.569} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.0, 'rectangularity': 0.99, 'area_fraction': 0.991, 'pct': 20}
+tplLH/FSH-mode         ok=False codes=['WRONG_TEST_TYPE'] detected=LH type_verified=True centres={'C': 0.411, 'R': 0.492, 'T': 0.574} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.01, 'rectangularity': 1.0, 'area_fraction': 0.995, 'pct': 20}
+tplFSH/LH-mode         ok=False codes=['WRONG_TEST_TYPE'] detected=FSH type_verified=True centres={'C': 0.417, 'R': 0.491, 'T': 0.569} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.0, 'rectangularity': 0.99, 'area_fraction': 0.991, 'pct': 20}
+LH30/LH                ok=True codes=[] detected=LH type_verified=True centres={'C': 0.387, 'R': 0.45, 'T': 0.51} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.5, 'rectangularity': 0.98, 'area_fraction': 0.984, 'pct': 20}
+LH60/LH                ok=True codes=[] detected=LH type_verified=True centres={'C': 0.388, 'R': 0.452, 'T': 0.512} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.44, 'rectangularity': 0.97, 'area_fraction': 0.988, 'pct': 20}
+LH80/LH                ok=False codes=['UNKNOWN_TEST_TYPE'] detected=None type_verified=False centres={'C': 0.4, 'R': 0.461, 'T': 0.519} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.36, 'rectangularity': 0.92, 'area_fraction': 0.991, 'pct': 20}
+LHNeg/LH               ok=False codes=['UNKNOWN_TEST_TYPE'] detected=None type_verified=False centres={'C': 0.384, 'R': 0.449, 'T': 0.509} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.48, 'rectangularity': 0.96, 'area_fraction': 0.935, 'pct': 20}
+FSH1875/FSH            ok=False codes=['LABELS_INVALID'] detected=FSH type_verified=True centres=None runs=1 boundary={'boundary': 'cassette', 'aspect': 3.4, 'rectangularity': 0.91, 'area_fraction': 0.99, 'pct': 25}
+FSH30/FSH              ok=True codes=[] detected=FSH type_verified=True centres={'C': 0.39, 'R': 0.449, 'T': 0.512} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.48, 'rectangularity': 0.95, 'area_fraction': 0.988, 'pct': 20}
+FSH60/FSH              ok=True codes=[] detected=FSH type_verified=True centres={'C': 0.382, 'R': 0.44, 'T': 0.502} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.46, 'rectangularity': 0.98, 'area_fraction': 0.953, 'pct': 20}
+FSH375/FSH             ok=False codes=['LABELS_INVALID'] detected=FSH type_verified=True centres=None runs=1 boundary={'boundary': 'cassette', 'aspect': 3.41, 'rectangularity': 0.95, 'area_fraction': 0.99, 'pct': 20}
+FSH1875/LH-mode        ok=False codes=['WRONG_TEST_TYPE', 'LABELS_INVALID'] detected=FSH type_verified=True centres=None runs=1 boundary={'boundary': 'cassette', 'aspect': 3.4, 'rectangularity': 0.91, 'area_fraction': 0.99, 'pct': 25}
+LH30/FSH-mode          ok=False codes=['WRONG_TEST_TYPE'] detected=LH type_verified=True centres={'C': 0.387, 'R': 0.45, 'T': 0.51} runs=3 boundary={'boundary': 'cassette', 'aspect': 3.5, 'rectangularity': 0.98, 'area_fraction': 0.984, 'pct': 20}
+brand-chart-lh         ok=False codes=['UNSUPPORTED_BRAND'] detected=None type_verified=False centres=None runs=0 boundary={'boundary': 'no cassette-shaped dominant region'}
+brand-chart-fsh        ok=False codes=['UNSUPPORTED_BRAND'] detected=None type_verified=False centres=None runs=0 boundary={'boundary': 'no cassette-shaped dominant region'}
+brand-sim              ok=False codes=['UNSUPPORTED_BRAND'] detected=None type_verified=False centres=None runs=0 boundary={'boundary': 'no cassette-shaped dominant region'}
+independence: centres=[0.411, 0.492, 0.574] distinct=True separations=[0.081, 0.082]
+MSG_UNSUPPORTED=Only CycleIQ LH and FSH cassettes are supported.
+MSG_UNKNOWN=Strip type unclear. Reposition the cassette so the label is clearly visible.

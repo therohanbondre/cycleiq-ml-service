@@ -1,0 +1,51 @@
+TestID,Category,Scenario,Method,ExpectedBehavior,VerificationEvidence,Status
+PASS-001,Startup,Camera opens independently of backend,Static,Camera init not blocked by backend unavailability,startCamera() pre-warms backend as fire-and-forget; no await on /health before video.play(),PASS
+PASS-002,Startup,LH button wired,Static,btn-switch triggers switchTest(),document.getElementById("btn-switch").addEventListener("click" switchTest) in app.js line ~460,PASS
+PASS-003,Startup,FSH button wired,Static,LH⇄FSH toggle present in banner,index.html <button id="btn-switch" class="switch-btn"> wired to switchTest,PASS
+PASS-004,Startup,Capture disabled on load,Static,Button starts disabled,scanner-state.js tail: _setCaptureButtonEnabled(false) called on DOMContentLoaded,PASS
+PASS-005,Camera,Rear camera preferred,Static,facingMode:{ideal:'environment'} in constraints,app.js startCamera: video:{facingMode:{ideal:"environment"}},PASS
+PASS-006,Camera,NotAllowedError handled,Static,CAMERA_PERMISSION_DENIED event,app.js catch: e.name==="NotAllowedError" → updateScannerStatus("CAMERA_PERMISSION_DENIED"),PASS
+PASS-007,Camera,NotFoundError handled,Static,CAMERA_UNAVAILABLE event,app.js catch: e.name==="NotFoundError" → notify + updateScannerStatus("CAMERA_UNAVAILABLE"),PASS
+PASS-008,Camera,NotReadableError handled,Static,Camera in use message,app.js catch: e.name==="NotReadableError" → "Camera is in use by another app",PASS
+PASS-009,Camera,Camera stays open on invalid cassette,Static,Stream never stopped on validation failure,No stream.stop() call on any validation failure path in scanner-state.js or app.js,PASS
+PASS-010,Camera,Camera stays open on no cassette,Static,Stream never stopped,setAligned(false) only changes UI; never calls stream.stop(),PASS
+PASS-011,CaptureIcon,Capture disabled for every non-READY event,Static,captureAllowed=true only for READY_TO_CAPTURE,events.js: Object.entries(E).filter(d=>d.captureAllowed===true) has only "READY_TO_CAPTURE",PASS
+PASS-012,CaptureIcon,TTL watchdog disables stale permission,Static,Permission expires after 600ms,scanner-state.js setInterval checks performance.now()-__cycleIQCaptureAllowedAt>600,PASS
+PASS-013,CaptureIcon,capture() checks fresh permission,Static,Even button tap verifies freshness,app.js capture(): if(photoBlob===null && !capturePermissionFresh()) return,PASS
+PASS-014,CaptureIcon,executeCaptureAndAnalyse() checks fresh permission,Static,Programmatic capture also blocked,app.js executeCaptureAndAnalyse(): same capturePermissionFresh() guard,PASS
+PASS-015,CaptureIcon,analysing flag prevents duplicate capture,Static,Concurrent requests blocked,app.js: if(analysing) return at start of executeCaptureAndAnalyse(),PASS
+PASS-016,Gate,AND gate: all conditions required,Static,Single failure disables capture,strictValidateFrame short-circuits on first failure; no score compensation,PASS
+PASS-017,Gate,Brightness failure blocks capture,Static,IMAGE_TOO_DARK → capture disabled,_checkBrightness returns _fail() on brightness<18; _setCaptureButtonEnabled(false),PASS
+PASS-018,Gate,Blur failure blocks capture,Static,IMAGE_BLURRY → capture disabled,_checkBrightness includes blur check; blur<MIN_BLUR_VAR=12 → _fail(),PASS
+PASS-019,Gate,CRT failure blocks capture,Static,CRT_NOT_VISIBLE → capture disabled,_checkCRTMarkings failure → _applyStrictResult with canCapture:false,PASS
+PASS-020,Gate,Orientation failure blocks capture,Static,WRONG_ORIENTATION → capture disabled,_checkOrientation failure → _fail("WRONG_ORIENTATION"),PASS
+PASS-021,Gate,Type mismatch blocks capture,Static,WRONG_TEST_TYPE_FSH → capture disabled,_checkTestType returns ok:false for confident wrong type,PASS
+PASS-022,Gate,Stability requirement enforced,Static,10 frames AND 750ms required,REQUIRED_STABLE_FRAMES=10 AND REQUIRED_STABLE_MS=750ms both checked,PASS
+PASS-023,LiveFrame,Validation runs continuously,Static,checkAlignment called every 2nd animation frame,tick(): if(frameCount%CHECK_EVERY===0) checkAlignment(),PASS
+PASS-024,LiveFrame,validationBusy prevents overlap,Static,Concurrent async validations blocked,validationBusy flag returns _fail("Validation in progress") immediately,PASS
+PASS-025,Brightness,Min brightness 18 (live gate),Static,lum<18 → IMAGE_TOO_DARK,SCAN_CFG.MIN_BRIGHTNESS=18 in _checkBrightness,PASS
+PASS-026,Brightness,Max brightness 245 (live gate),Static,lum>245 → IMAGE_TOO_BRIGHT,SCAN_CFG.MAX_BRIGHTNESS=245 in _checkBrightness,PASS
+PASS-027,Brightness,Glare fraction >18% rejected,Static,GLARE_DETECTED,_checkReadingWindowLight: glare/n>GLARE_FRAC_MAX=0.18,PASS
+PASS-028,Brightness,Shadow fraction >25% rejected,Static,SHADOW_DETECTED,_checkReadingWindowLight: shadow/n>SHADOW_FRAC_MAX=0.25,PASS
+PASS-029,Blur,MIN_BLUR_VAR=12 (live gate),Static,blur<12 → IMAGE_BLURRY,SCAN_CFG.MIN_BLUR_VAR=12 in _checkBrightness,PASS
+PASS-030,Blur,Laplacian variance used (captured image),Static,lapVar<MIN_BLUR_SCORE=12 → TOO_BLURRY,validator.js: lapScore=laplacianVar(); blurStatus=blurScore>=VAL_CFG.MIN_BLUR_SCORE?"GOOD":"POOR",PASS
+PASS-031,Events,All mandated event definitions present,Static,All 50+ event codes defined,events.js EVENT_DEFS contains all required codes,PASS
+PASS-032,Events,Priority resolution implemented,Static,Most critical failure shown,resolvePrimaryEvent sorts by EVENT_PRIORITY array,PASS
+PASS-033,Events,Debounce 400ms for grey events,Static,Grey events wait for confirmation,MESSAGE_DEBOUNCE_MS=400 with pendingCode pattern,PASS
+PASS-034,Events,Immediate commit for red/orange/purple,Static,Failures commit without debounce,immediate = def.severity !== "grey",PASS
+PASS-035,Backend,Capture-to-backend pipeline,Static,Image submitted once per scan,sendToBackend called once; scanId stale-response guard discards duplicates,PASS
+PASS-036,Backend,JPEG 0.88 quality encoding,Static,Cassette details preserved,captureCanvas.toBlob(b=>..., "image/jpeg", 0.88),PASS
+PASS-037,Backend,Max 800px upload cap,Static,Bandwidth efficient,MAX_UPLOAD_PX=800; scaled down if larger,PASS
+PASS-038,Backend,60s upload timeout,Static,No indefinite hang,TIMEOUT_MS=60000; AbortController used,PASS
+PASS-039,Backend,Stale response discarded,Static,Old scan cannot replace new result,scanId check: if(__cycleIQActiveScanId!==scanId) return {__stale:true},PASS
+PASS-040,Backend,Invalid result never shows hormone number,Static,INVALID results show text not number,showResult: if(result.test_result!=="VALID") → resultValue.textContent="Invalid",PASS
+PASS-041,Backend,Hormone_level null shown as "Not Detected",Static,Missing LH shown correctly,showResult: if(level===null||undefined) → "Not Detected",PASS
+PASS-042,Backend,LH calculation formula confirmed,Static,RD×10 continuous mapping,_calculate_hormone_level_from_darkness: RD=raw_T/raw_R; level=RD×10; cap=80,PASS
+PASS-043,Backend,Control line required for valid result,Static,No control line → INVALID,_control_line_present check before gate; NO_CONTROL_LINE error type,PASS
+PASS-044,Backend,T line faint/absent not rejected,Static,Low LH levels valid,validator.js: "missing lines NOT rejected"; backend: "T may be faint/absent",PASS
+PASS-045,Backend,Backend independent gate,Static,Server re-validates regardless of frontend,strict_gate.py runs brightness/blur/labels/type checks on actual pixels,PASS
+PASS-046,CRTCheck,Left column sampling (5-30% x),Static,Only left side checked for C/R/T,_checkCRTMarkings: colX=camGuide.x+w*0.05 colW=w*0.25,PASS
+PASS-047,CRTCheck,Frontend overlay not in pixel data,Static,DOM text cannot satisfy CRT check,canvas.getContext("2d").drawImage(video...) captures camera pixels only; no DOM,PASS
+PASS-048,TypeID,Wrong-type message is scanner-specific,Static,LH scanner shows "FSH detected"; FSH scanner shows "LH detected",scanner-state.js _checkTestType: isFsh=detected==="FSH"; two separate messages,PASS
+PASS-049,Gallery,Gallery photo goes through validation,Static,Gallery not sent to backend raw,analyseGalleryPhoto() calls validateCapturedImage() before sendToBackend(),PASS
+PASS-050,Gallery,Gallery preview awaited before canvas draw (after BUG-015 fix),Static,Image loaded before validation,analyseGalleryPhoto now awaits image load; rejects if canvas null,PASS

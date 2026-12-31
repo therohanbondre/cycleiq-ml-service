@@ -1,0 +1,17 @@
+image_filename,requested_type,original_pathyahealth_result,original_pathyahealth_level,updated_cycleiq_result,updated_cycleiq_level,updated_relative_darkness,updated_raw_r,updated_raw_t,nominal_reference_concentration,measurement_unit,abs_error_vs_original,pct_error_vs_nominal,approved_tolerance,wrong_type_probe_result,wrong_type_probe_level,wrong_type_probe_error
+FSH1875level.jpeg,FSH,VALID,25.7,INVALID,,,,,18.75,mIU/mL,,,NOT_DOCUMENTED,INVALID,,LABELS_INVALID
+FSH30lvl.jpeg,FSH,VALID,20.9,INVALID,,,,,30.0,mIU/mL,,,NOT_DOCUMENTED,INVALID,,IMAGE_BLURRY
+FSH375level.jpeg,FSH,VALID,43.5,INVALID,,,,,37.5,mIU/mL,,,NOT_DOCUMENTED,INVALID,,LABELS_INVALID
+FSH60lvl.jpeg,FSH,VALID,33.4,INVALID,,,,,60.0,mIU/mL,,,NOT_DOCUMENTED,INVALID,,IMAGE_BLURRY
+FSH75level.jpeg,FSH,VALID,70.9,INVALID,,,,,75.0,mIU/mL,,,NOT_DOCUMENTED,INVALID,,LABELS_INVALID
+LH30lvl.jpeg,LH,VALID,26.2,INVALID,,,,,30.0,mIU/mL,,,NOT_DOCUMENTED,,,
+LH375Level.png,LH,VALID,26.5,INVALID,,,,,37.5,mIU/mL,,,NOT_DOCUMENTED,,,
+LH60lvl.jpeg,LH,VALID,46.6,INVALID,,,,,60.0,mIU/mL,,,NOT_DOCUMENTED,,,
+LH80lvl.jpeg,LH,VALID,80.0,INVALID,,,,,80.0,mIU/mL,,,NOT_DOCUMENTED,,,
+LHNegativeLvl.jpeg,LH,VALID,,INVALID,,,,,,mIU/mL,,,NOT_DOCUMENTED,,,
+LH_sheet_150.png,LH,VALID,80.0,INVALID,,,,,150.0,mIU/mL,,,NOT_DOCUMENTED,,,
+LH_sheet_18.75.png,LH,VALID,23.4,INVALID,,,,,18.75,mIU/mL,,,NOT_DOCUMENTED,,,
+LH_sheet_37.5.png,LH,VALID,27.2,INVALID,,,,,37.5,mIU/mL,,,NOT_DOCUMENTED,,,
+LH_sheet_4.68.png,LH,VALID,,INVALID,,,,,4.68,mIU/mL,,,NOT_DOCUMENTED,,,
+LH_sheet_75.png,LH,VALID,80.0,INVALID,,,,,75.0,mIU/mL,,,NOT_DOCUMENTED,,,
+LH_sheet_9.375.png,LH,VALID,19.9,INVALID,,,,,9.375,mIU/mL,,,NOT_DOCUMENTED,,,

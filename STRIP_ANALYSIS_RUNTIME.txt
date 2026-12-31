@@ -1,0 +1,59 @@
+File                         Type  Nominal  Measured    Delta TestResult ErrorType
+------------------------------------------------------------------------------------------
+LH30lvl.jpeg                 LH      26.20     26.20    +0.00  VALID      
+LH60lvl.jpeg                 LH      60.00     46.60   -13.40  VALID      
+LH80lvl.jpeg                 LH      80.00     80.00    +0.00  VALID      
+LHNegativeLvl.jpeg           LH       None      None       n/a  VALID      
+LH375Level.png               LH       37.5      None       n/a  INVALID    ANALYSIS_FAILED
+LH_sheet_150.png             LH      150.0      None       n/a  INVALID    ANALYSIS_FAILED
+LH_sheet_18.75.png           LH      18.75     23.40    +4.65  VALID      
+LH_sheet_37.5.png            LH      37.50     27.20   -10.30  VALID      
+LH_sheet_4.68.png            LH       4.68      None       n/a  VALID      
+LH_sheet_75.png              LH      75.00     80.00    +5.00  VALID      
+LH_sheet_9.375.png           LH       9.38     19.90   +10.52  VALID      
+FSH1875level.jpeg            FSH     25.70     25.70    +0.00  VALID      
+FSH30lvl.jpeg                FSH     30.00     20.90    -9.10  VALID      
+FSH375level.jpeg             FSH     37.50     43.50    +6.00  VALID      
+FSH60lvl.jpeg                FSH     60.00     33.40   -26.60  VALID      
+FSH75level.jpeg              FSH     75.00     70.90    -4.10  VALID      
+
+LH statistics (n=7):
+  MAE   = 6.27 mIU/mL
+  RMSE  = 7.96 mIU/mL
+  Bias  = -0.50 mIU/mL
+  MaxAE = 13.40 mIU/mL
+  Tolerance note: ±2.0 mIU/mL is an EXPLORATORY engineering threshold.
+  No PathyaHealth-approved clinical tolerance has been sighted.
+
+FSH statistics (n=5):
+  MAE   = 9.16 mIU/mL
+  RMSE  = 12.99 mIU/mL
+  Bias  = -6.76 mIU/mL
+  MaxAE = 26.60 mIU/mL
+  Tolerance note: ±2.0 mIU/mL is an EXPLORATORY engineering threshold.
+  No PathyaHealth-approved clinical tolerance has been sighted.
+
+Repeatability LH30lvl.jpeg (n=3): [26.2, 26.2, 26.2]
+  Mean=26.20  SD=0.0000  CV=0.00%
+Analysis failed: ValueError
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\color_detector.py", line 192, in analyze_image
+    gate_result = self.strict_gate.validate(gate_src, extraction, hormone_type)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\strict_gate.py", line 215, in validate
+    self._check_label_type(res, gray, h, w, normalized, hormone_type)
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\strict_gate.py", line 453, in _check_label_type
+    if not any(templates.values()):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()
+Analysis failed: ValueError
+Traceback (most recent call last):
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\color_detector.py", line 192, in analyze_image
+    gate_result = self.strict_gate.validate(gate_src, extraction, hormone_type)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\strict_gate.py", line 215, in validate
+    self._check_label_type(res, gray, h, w, normalized, hormone_type)
+  File "C:\Users\Lenovo\Documents\PathyaHealth 2\Sample code by Claude\ml-service\app\models\strict_gate.py", line 453, in _check_label_type
+    if not any(templates.values()):
+           ^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

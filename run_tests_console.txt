@@ -1,0 +1,6 @@
+Written: PYTHON_FINAL_RUNTIME_RESULTS.txt  (exit=1)
+Written: CASSETTE_EXTRACTION_RUNTIME_DIAG.txt  (exit=0)
+Written: STRIP_ANALYSIS_RUNTIME.txt  (exit=0)
+Written: HORMONE_TYPE_RUNTIME_DIAG.txt  (exit=0)
+
+All done. Exit codes: pytest=1 extraction=0 strips=0 ht=0

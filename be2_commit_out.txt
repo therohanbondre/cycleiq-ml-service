@@ -1,0 +1,99 @@
+CMD: git branch --show-current
+OUT: main
+CMD: git status --short
+OUT: M app/main.py
+?? .gitignore
+?? BACKEND_STARTUP_TEST_RESULTS.csv
+?? CAMERA_WORKFLOW_TEST_RESULTS.csv
+?? CAPTURE_ICON_TEST_RESULTS.csv
+?? FINAL_RUNTIME_TEST_REPORT.md
+?? LH_ACCURACY_REPORT.md
+?? NODE_TEST_RESULTS.txt
+?? PATHYAHEALTH_ACTUAL_READINGS.csv
+?? PYTHON_FINAL_RESULTS.txt
+?? PYTHON_FINAL_RESULTS.xml
+?? PYTHON_TEST_RESULTS.txt
+?? PYTHON_TEST_RESULTS.xml
+?? PYTHON_TEST_RESULTS_AFTER_FIX.txt
+?? PYTHON_TEST_RESULTS_AFTER_FIX.xml
+?? REMAINING_BUGS.md
+?? STRICT_REJECTION_TEST_RESULTS.csv
+?? tests/
+CMD: git add app/main.py tests/unit/test_color_detector.py .gitignore REMAINING_BUGS.md PYTHON_FINAL_RESULTS.txt PYTHON_FINAL_RESULTS.xml PYTHON_TEST_RESULTS_AFTER_FIX.txt PYTHON_TEST_RESULTS_AFTER_FIX.xml PATHYAHEALTH_ACTUAL_READINGS.csv LH_ACCURACY_REPORT.md STRICT_REJECTION_TEST_RESULTS.csv CAPTURE_ICON_TEST_RESULTS.csv CAMERA_WORKFLOW_TEST_RESULTS.csv BACKEND_STARTUP_TEST_RESULTS.csv FINAL_RUNTIME_TEST_REPORT.md
+ERR: warning: in the working copy of 'app/main.py', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'BACKEND_STARTUP_TEST_RESULTS.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CAMERA_WORKFLOW_TEST_RESULTS.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'CAPTURE_ICON_TEST_RESULTS.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'FINAL_RUNTIME_TEST_REPORT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'LH_ACCURACY_REPORT.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'PATHYAHEALTH_ACTUAL_READINGS.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'REMAINING_BUGS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'STRICT_REJECTION_TEST_RESULTS.csv', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/unit/test_color_detector.py', LF will be replaced by CRLF the next time Git touches it
+CMD: git status --short
+OUT: A  .gitignore
+A  BACKEND_STARTUP_TEST_RESULTS.csv
+A  CAMERA_WORKFLOW_TEST_RESULTS.csv
+A  CAPTURE_ICON_TEST_RESULTS.csv
+A  FINAL_RUNTIME_TEST_REPORT.md
+A  LH_ACCURACY_REPORT.md
+A  PATHYAHEALTH_ACTUAL_READINGS.csv
+A  PYTHON_FINAL_RESULTS.txt
+A  PYTHON_FINAL_RESULTS.xml
+A  PYTHON_TEST_RESULTS_AFTER_FIX.txt
+A  PYTHON_TEST_RESULTS_AFTER_FIX.xml
+A  REMAINING_BUGS.md
+A  STRICT_REJECTION_TEST_RESULTS.csv
+M  app/main.py
+A  tests/unit/test_color_detector.py
+?? NODE_TEST_RESULTS.txt
+?? PYTHON_TEST_RESULTS.txt
+?? PYTHON_TEST_RESULTS.xml
+?? tests/__init__.py
+?? tests/integration/
+?? tests/unit/__init__.py
+CMD: git commit -m Fix test_J01: add noise+correct control-line to cassette fixture; add .gitignore
+
+Root cause: uniform cassette image (all pixels = 220) gives every pixel
+identical Lab L value. np.percentile(white,pct) == cassette whiteness for
+any pct > 15%, so strict `white > t` selects zero pixels -> no candidates
+-> fallback. Fix: add +-6 DN noise to cassette body + 1-row pinkish-red
+control line at 40% from top (within C-zone 33-47%). Same root cause and
+fix as confirmed in ml-service working copy diagnostics (see CASSETTE_
+EXTRACTION_RUNTIME_DIAG.txt).
+
+Test results after fix: 183 passed, 0 failed (was 182/1).
+Previous: test_J01 'fallback' because no cassette-shaped white region found.
+
+Also add .gitignore: excludes __pycache__, .env, *.pyc, venv, temp files.
+OUT: [main 00fb33f] Fix test_J01: add noise+correct control-line to cassette fixture; add .gitignore
+ 15 files changed, 1896 insertions(+), 3 deletions(-)
+ create mode 100644 .gitignore
+ create mode 100644 BACKEND_STARTUP_TEST_RESULTS.csv
+ create mode 100644 CAMERA_WORKFLOW_TEST_RESULTS.csv
+ create mode 100644 CAPTURE_ICON_TEST_RESULTS.csv
+ create mode 100644 FINAL_RUNTIME_TEST_REPORT.md
+ create mode 100644 LH_ACCURACY_REPORT.md
+ create mode 100644 PATHYAHEALTH_ACTUAL_READINGS.csv
+ create mode 100644 PYTHON_FINAL_RESULTS.txt
+ create mode 100644 PYTHON_FINAL_RESULTS.xml
+ create mode 100644 PYTHON_TEST_RESULTS_AFTER_FIX.txt
+ create mode 100644 PYTHON_TEST_RESULTS_AFTER_FIX.xml
+ create mode 100644 REMAINING_BUGS.md
+ create mode 100644 STRICT_REJECTION_TEST_RESULTS.csv
+ create mode 100644 tests/unit/test_color_detector.py
+CMD: git push origin main
+ERR: To https://github.com/therohanbondre/cycleiq-ml-service.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/therohanbondre/cycleiq-ml-service.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+PUSH FAILED — credentials may be needed
+CMD: git log --oneline -3
+OUT: 00fb33f Fix test_J01: add noise+correct control-line to cassette fixture; add .gitignore
+3c4640e Perf: set LOG_LEVEL=WARNING, add per-stage timing, remove verbose checkpoints
+835308a Add Dockerfile back

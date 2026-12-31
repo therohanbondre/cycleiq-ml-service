@@ -1,0 +1,27 @@
+processing_stage,frontend_evidence,backend_evidence,covers_rejects,status_this_session,notes
+Image loading/video readiness,checkAlignment readyState>=2 and dimension guards,n/a decodes upload with EXIF transpose,black/empty frames,VERIFIED_BY_CODE_INSPECTION,none
+Camera lifecycle,startCamera with environment camera and error events,none,camera permission/unavailable errors,VERIFIED_WITH_GAPS,D8 missing Overconstrained/Security-specific handling
+Cassette detection,presence bright fraction 0.22,extractor whiteness candidates aspect/rectangularity,no cassette,VERIFIED_BY_CODE_INSPECTION,coverage proxy L1
+Complete cassette visibility,edges + corner patches,aspect gate from extractor,incomplete cassette,VERIFIED_BY_CODE_INSPECTION,proxy-based
+Guide containment,cover-mapped guide geometry constants,none server-side,outside guide,VERIFIED_BY_CODE_INSPECTION,constant duplication D11
+Four-corner detection,corner patches with ratio thresholds,none server-side,missing corners,VERIFIED_BY_CODE_INSPECTION,none
+Orientation detection,brightness-asymmetry heuristic plus dead sideways rule,flip rejection and tilt 30deg from extractor,upside-down/sideways/tilt,PARTIAL_COVERAGE,frontend dead sideways rule (REJ-G11)
+C/R/T left labels,CRT contrast/paper thresholds plus right-label ink,LABEL_INK_MIN bands and order/wrong-side rules,missing/wrong-side/wrong-order labels,VERIFIED_BY_CODE_INSPECTION,none
+Reading-window visibility,window light band thresholds mirrored from backend,window mean 45-245 glare 0.18 shadow 0.25,window invisible/glare/shadow,VERIFIED_BY_CODE_INSPECTION,none
+Assay signal validation,printed-glyph checks only; T-line faintness accepted by design,C-line hard gate; LINES_UNREADABLE on fallback path only,missing control signal/unreadable lines,PARTIAL_COVERAGE,unreadable-lines rule not enforced on extracted crops (REJ-C06)
+Blur detection,luminance variance frontend; Laplacian validator/backend,Laplacian var bands 20/6/12,blurry images,VERIFIED_BY_CODE_INSPECTION,frontend metric weaker
+Brightness/darkness detection,15-248 window and 18-245 validator,30-235 mean plus saturation plus window bounds,dark/bright images,VERIFIED_BY_CODE_INSPECTION,none
+Glare/shadow detection,window band glare/shadow fractions identical to backend,identical constants both sides,glare/shadow,VERIFIED_BY_CODE_INSPECTION,constants mirrored intentionally
+Background/obstruction,coverage 0.25 plus window shadow proxy,area fraction/aspect; no bright-occluder detection,excessive background/obstruction,PARTIAL_COVERAGE,bright obstruction undetected
+LH/FSH identification,NCC plus ink extent/density votes with conservative pass-through,NO backend type verification,wrong-type cassettes,DEFECT,backend trusts hormone_type parameter (D3)
+Scanner mode matching,expectedTestType threaded through live gate and validator validation,hormone_type validated as LH/FSH string only,mode mismatch,PARTIAL_COVERAGE,see D3
+Frame stability,frame/time window plus movement detector that cannot fire,none,motion during stabilization,DEFECT,D9 constant-coordinate movement check
+Captured-image validation,full validator pipeline on native frame,literal re-gating server-side,invalid captured frames,VERIFIED_BY_CODE_INSPECTION,gallery framing defect D4
+Backend validation,strict gate all-AND with structured failure payload,strict_gate.py validate,server-side rejection of invalid uploads,VERIFIED_BY_CODE_INSPECTION,type gate missing
+Signal extraction,C/R/T row-based peak measurement with adaptive columns and gap baseline,_extract_three_lines Option A v4,unmeasurable signals,VERIFIED_BY_CODE_INSPECTION,none
+Hormone calculation,frontend never computes values,RD x 10 LH continuous mapping with Not Detected rule,numeric readings,VERIFIED_BY_CODE_INSPECTION,accuracy UNVERIFIED (see accuracy report)
+Calibration,none frontend,calibration presence probe in gate; LH multiplier 10 FSH 5.3/142,missing calibration,VERIFIED_BY_CODE_INSPECTION,tolerance undocumented
+Result generation,response shaping with error_type mapping and null-level guarantees,schema-validated AnalysisResponse,invalid vs valid results,VERIFIED_BY_CODE_INSPECTION,none
+Frontend result display,showResult with null->Not Detected and error-specific text,none,rendered results,VERIFIED_WITH_MINOR_GAP,no Number.isFinite guard
+Performance measurement,instrumentation present both sides,no captured timings,n/a,NOT_EXECUTED,terminal blocked; backend observed 503 during audit
+Physical camera tests,n/a,n/a,real-device behaviour,NOT_EXECUTED,requires physical LH/FSH cassettes and phones

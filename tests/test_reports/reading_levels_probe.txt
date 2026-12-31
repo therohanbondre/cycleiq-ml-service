@@ -1,0 +1,11 @@
+LH30/LH              result=VALID   level=26.2 type_verified=True err=None calc=1
+LH60/LH              result=VALID   level=46.6 type_verified=True err=None calc=1
+LH80/LH              result=INVALID level=None type_verified=False err=UNKNOWN_TEST_TYPE calc=0
+LHNeg/LH             result=INVALID level=None type_verified=False err=UNKNOWN_TEST_TYPE calc=0
+FSH30/FSH            result=VALID   level=20.9 type_verified=True err=None calc=1
+FSH60/FSH            result=VALID   level=33.4 type_verified=True err=None calc=1
+FSH1875/FSH          result=INVALID level=None type_verified=False err=LABELS_INVALID calc=0
+FSH1875/LH-mode      result=INVALID level=None type_verified=False err=WRONG_TEST_TYPE calc=0
+LH30/FSH-mode        result=INVALID level=None type_verified=False err=WRONG_TEST_TYPE calc=0
+tplLH/LH             result=VALID   level=None type_verified=True err=None calc=1
+tplLH/FSH-mode       result=INVALID level=None type_verified=False err=WRONG_TEST_TYPE calc=0

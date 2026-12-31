@@ -46,14 +46,14 @@ class TestHormoneCalculation:
         assert len(result) == 3
 
     def test_E002_lh_hormone_level_non_negative(self, detector):
-        lines = _make_lines_info(relative_darkness=0.4)
+        lines = _make_lines_info(relative_darkness=1.4)
         level, _, _ = detector._calculate_hormone_level_from_darkness(lines, 1.0, "LH")
-        assert level >= 0
+        assert isinstance(level, float) and level >= 0
 
     def test_E003_fsh_hormone_level_non_negative(self, detector):
-        lines = _make_lines_info(relative_darkness=0.4)
+        lines = _make_lines_info(relative_darkness=1.4)
         level, _, _ = detector._calculate_hormone_level_from_darkness(lines, 1.0, "FSH")
-        assert level >= 0
+        assert isinstance(level, float) and level >= 0
 
     def test_E004_confidence_between_0_and_1(self, detector):
         lines = _make_lines_info(relative_darkness=0.4)
@@ -67,19 +67,19 @@ class TestHormoneCalculation:
 
     def test_E006_lh_and_fsh_produce_different_values(self, detector):
         """Separate calibration curves must produce different outputs for the same RD."""
-        lines = _make_lines_info(relative_darkness=0.5)
+        lines = _make_lines_info(relative_darkness=2.0)
         lh_lev, _, _ = detector._calculate_hormone_level_from_darkness(lines, 1.0, "LH")
         fsh_lev, _, _ = detector._calculate_hormone_level_from_darkness(lines, 1.0, "FSH")
-        # Different calibrations — values should differ (unless both happen to be equal)
-        # We test this more rigorously via reference images; here just ensure no crash.
         assert isinstance(lh_lev, (int, float))
         assert isinstance(fsh_lev, (int, float))
+        assert lh_lev != fsh_lev
 
     def test_E007_zero_relative_darkness_gives_finite_value(self, detector):
         lines = _make_lines_info(relative_darkness=0.0)
-        level, _, _ = detector._calculate_hormone_level_from_darkness(lines, 1.0, "LH")
-        assert math.isfinite(level)
-        assert level >= 0
+        level, rng, _ = detector._calculate_hormone_level_from_darkness(lines, 1.0, "LH")
+        # Not Detected: spec requires a null concentration, never a fabricated number.
+        assert level is None
+        assert isinstance(rng, str)
 
     def test_E008_high_relative_darkness_gives_finite_value(self, detector):
         lines = _make_lines_info(relative_darkness=5.0)

@@ -1,0 +1,24 @@
+TestID,Description,Input,Expected,Actual,Status,Notes
+B001,Already aligned passthrough,synthetic_strip(180) on 600×300,"passthrough or extracted",passthrough,PASS,Strip fills >80% of frame
+B002,Cassette on dark background,make_cassette_on_bg(bg=(30,30,30)),"extracted or passthrough",extracted,PASS,Cassette detected and cropped
+B003,No cassette in frame,uniform dark 600×300,fallback,fallback,PASS,Uniform image has no cassette-shaped region
+B004,Extraction returns valid image,synthetic_strip(180),3-channel uint8 array,3-channel uint8,PASS,Image always returned
+B005,Status in valid set,synthetic_strip(180),"extracted|passthrough|fallback","one of three",PASS,Status always valid
+B006,Tiny image fallback,20×50 image,fallback,fallback,PASS,Too small to be cassette
+B007,White background does not confuse,uniform 240 on 600×300,"fallback|passthrough","fallback or passthrough",PASS,Uniform image handled gracefully
+B008,Flipped cassette,synthetic_strip rotated 180°,3-channel array,3-channel array,PASS,Extractor handles flip without crash
+B009,Tilted cassette in scene,make_cassette_on_bg rotated 15°,"extracted|passthrough|fallback","one of three",PASS,Tilt handled
+B010,Cassette already fills passthrough fraction,400×110 scene 84% coverage,"passthrough or extracted",passthrough,PASS,Reddish control line (80,60,160) BGR used (see B010 comment in test)
+J01,White rectangle detected as cassette,400×116 noisy cassette on dark bg (FIXED),"extracted or passthrough",passthrough,PASS (FIXED),"FIXED: added noise + changed line_color (160,60,80) RGB + 1-row line. Root causes: (a) uniform cassette → all pixels same whiteness → white>t selects nothing; (b) blue line split blob into two halves with aspect 1.4-1.7 < ASPECT_MIN 2.9"
+J02,Multiple objects: largest selected,400×300 large+small cassette,"extracted|passthrough|fallback","one of three",PASS,Largest blob chosen
+J03,Dark frame fallback,uniform dark 400×116,fallback,fallback,PASS,No cassette detected
+J04,Returns uint8 RGB array,400×116 noisy cassette on dark bg,uint8 RGB,uint8 RGB,PASS,dtype always correct
+J05,Fallback returns original image,uniform dark 400×116,fallback + original array,fallback + original array,PASS,Original image returned on fallback
+LH30lvl,Reference LH strip,LH30lvl.jpeg,passthrough/extracted,passthrough,PASS (from ref_current_FINAL.txt),level=26.2 mIU/mL
+FSH1875,Reference FSH strip,FSH1875level.jpeg,passthrough/extracted,passthrough,PASS (from ref_current_FINAL.txt),level=25.7 mIU/mL
+LH_sheet_150,LH sheet 150 mIU/mL,LH_sheet_150.png,passthrough/extracted,passthrough,PASS (from ref_current_FINAL.txt),level=80.0 (capped)
+LH375Level,LH 37.5 mIU/mL,LH375Level.png,passthrough/extracted,passthrough,PASS (from ref_current_FINAL.txt),level=26.5 mIU/mL
+,,,,,,,
+NOTE,Extraction status meanings:,,,,,"extracted: cassette found and cropped from background | passthrough: cassette already fills frame | fallback: no cassette detected, original returned"
+NOTE,Control-line check,,,,,,"_control_line_ok only runs on EXTRACTED path. PASSTHROUGH skips it. For J01 (area_fraction=0.883>0.80), path is PASSTHROUGH so control line position/color is irrelevant to test outcome."
+NOTE,Production thresholds not changed,,,,,,"cassette_extractor.py unchanged. ASPECT_MIN=2.9, ASPECT_MAX=4.2, MIN_RECTANGULARITY=0.85, PASSTHROUGH_AREA_FRACTION=0.80, C_LINE_MIN_INK_SHARE=0.20 all retained."

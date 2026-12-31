@@ -83,6 +83,61 @@ class ColorDetector:
                     image_array = extraction.image_rgb.astype(np.float32) / 255.0
             t_step0 = _t()
 
+            # STEP 0b: BRAND PREFLIGHT — reject non-cassette uploads with the
+            # mandated brand message before any quality/line gate can mask it.
+            # Uses the glare-safe cassette boundary on the ORIGINAL photo:
+            # calibration charts and glare highlights never dominate a
+            # cassette-shaped region, so they cannot pass as cassettes.
+            try:
+                _rect, _bd = self.strict_gate._cassette_rect(np.array(image))
+                if _bd.get("boundary") != "cassette":
+                    _photo = np.array(image)
+                    _g = cv2.cvtColor(_photo, cv2.COLOR_RGB2GRAY)
+                    _mean, _std = float(_g.mean()), float(_g.std())
+                    _lap = float(cv2.Laplacian(_g, cv2.CV_64F).var())
+                    _degenerate = (_mean < 30 or _mean > 235 or _std < 15
+                                   or _lap < 20)
+                    if _degenerate:
+                        # Preserve mandated brightness/blur rejections:
+                        # degenerate frames report IMAGE_QUALITY_FAILED,
+                        # never a brand verdict.
+                        _qmsg = ("The image is too dark, too bright, low "
+                                 "contrast, or out of focus. Improve the "
+                                 "lighting and focus, then try again.")
+                        return {
+                            "test_result": "INVALID",
+                            "type_verified": False,
+                            "hormone_level": None,
+                            "hormone_range": None,
+                            "model_confidence": 0.0,
+                            "image_quality_flag": "POOR",
+                            "analysis_status": "FAILED",
+                            "analysis_error": "IMAGE_QUALITY_FAILED",
+                            "error_type": "IMAGE_QUALITY_FAILED",
+                            "error": _qmsg,
+                            "user_message": _qmsg,
+                            "debug": {"preflight_boundary": _bd,
+                                      "preflight_mean": round(_mean, 1),
+                                      "preflight_std": round(_std, 1),
+                                      "preflight_lapvar": round(_lap, 1)},
+                        }
+                    return {
+                        "test_result": "INVALID",
+                        "type_verified": False,
+                        "hormone_level": None,
+                        "hormone_range": None,
+                        "model_confidence": 0.0,
+                        "image_quality_flag": "INVALID",
+                        "analysis_status": "FAILED",
+                        "analysis_error": "UNSUPPORTED_BRAND",
+                        "error_type": "UNSUPPORTED_BRAND",
+                        "error": "Only CycleIQ LH and FSH cassettes are supported.",
+                        "user_message": "Only CycleIQ LH and FSH cassettes are supported.",
+                        "debug": {"preflight_boundary": _bd},
+                    }
+            except Exception as _pf_exc:
+                logger.debug("brand preflight skipped: %s", _pf_exc)
+
             # STEP 1: CASSETTE VALIDATION SKIPPED (direct image processing mode)
             logger.debug(f"[{req_id}] STEP1 skipped")
 
@@ -189,13 +244,20 @@ class ColorDetector:
                 extraction is not None
                 and getattr(extraction, "status", None) == "extracted"
             ) else np.array(image)
-            gate_result = self.strict_gate.validate(gate_src, extraction)
+            gate_result = self.strict_gate.validate(gate_src, extraction, hormone_type)
             logger.debug(
                 f"[{req_id}] STEP5b-strict ok={gate_result.ok} "
                 f"failures={[f['code'] for f in gate_result.failures]}"
             )
             if not gate_result.ok:
                 return gate_failure_response(gate_result)
+            # Success path: keep gate measurements observable for QA reporting.
+            gate_ok_info = dict(gate_result.info)
+            # Type-verification transparency: expose whether the printed-label
+            # NCC gate actually classified the cassette type. Unverified cases
+            # still analyse under the requested calibration, but the response
+            # says so instead of implying a verified match.
+            type_verified = bool(gate_ok_info.get("type_verified", False))
 
             # STEP 5c: Retake when lines can't be read
             raw_peaks = lines_info.get("raw_peaks", {})
@@ -278,6 +340,7 @@ class ColorDetector:
                         "line_positions": line_positions if line_positions else None,
                         # CRITICAL: Position verification - are they actually on the lines?
                         "position_verification": position_verification if position_verification else None,
+                        "strict_gate_ok_info": gate_ok_info if isinstance(gate_ok_info, dict) else {},
                     }
                 except Exception as e:
                     logger.error(f"Error building debug info: {e}")
@@ -287,6 +350,7 @@ class ColorDetector:
 
             return {
                 "test_result": "VALID" if is_valid else "INVALID",
+                "type_verified": type_verified,
                 "hormone_level": hormone_level_final,
                 "hormone_range": hormone_range,
                 "model_confidence": confidence_final,  # Match schema field name
@@ -1178,8 +1242,13 @@ class ColorDetector:
         Measured on 30 real strips (both cassette designs), 7 non-strip uploads and
         135 stock / synthetic photos; see Strip Testbench/proposed_control_check/RESULTS.md.
         """
-        rw = normalized_strip.astype(np.uint8)[120:240, :].astype(np.float64)
-        x_start, x_end = 33, 67
+        rw_full = normalized_strip.astype(np.uint8)
+        if rw_full.shape[0] < 140 or rw_full.shape[1] < 70:
+            return False, {"error": "input too small for control-line check"}
+        rw = rw_full[120:240, :].astype(np.float64)
+        if rw.shape[0] < 60 or rw.shape[1] < 70:
+            return False, {"error": "reading window too small"}
+        x_start, x_end = 33, min(67, rw.shape[1] - 1)
         band_1, band_2 = rw[46:58, x_start:x_end], rw[70:84, x_start:x_end]
         baseline = (band_1.mean() + band_2.mean()) / 2
         paper_std = float(np.concatenate([band_1.ravel(), band_2.ravel()]).std())
