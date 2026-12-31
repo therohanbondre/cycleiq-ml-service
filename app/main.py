@@ -163,11 +163,7 @@ async def health_check():
 @app.post("/analyze", response_model=AnalysisResponse)
 async def analyze_test_strip(
     file: UploadFile = File(...),
-<<<<<<< HEAD
-    hormone_type: str = Form("LH"),
-=======
     hormone_type: str | None = Form(default=None),
->>>>>>> e97a936 (Backend: hard printed-type gate — glare-safe boundary, perspective normalization, independent C/R/T, multi-reference typing)
 ):
     """
     Analyze a test strip image to extract hormone levels.
@@ -238,11 +234,7 @@ async def analyze_test_strip(
 @app.post("/batch-analyze")
 async def batch_analyze(
     files: list[UploadFile] = File(...),
-<<<<<<< HEAD
-    hormone_type: str = Form("LH"),
-=======
     hormone_type: str | None = Form(default=None),
->>>>>>> e97a936 (Backend: hard printed-type gate — glare-safe boundary, perspective normalization, independent C/R/T, multi-reference typing)
 ):
     """
     Analyze multiple test strip images

@@ -285,41 +285,48 @@ class TestStartupLifecycle:
             _main.color_detector = original  # restore for remaining tests
 
     def test_INT23_model_unavailable_returns_503(self, client):
-        """INT23: Explicitly clearing the model causes /health to return 503.
+        """INT23: a genuinely unavailable model still yields 503.
 
-        This confirms the production 503 guard works, and that the test
-        fixture is NOT masking real startup failures.
+        The lazy-init guard (BUG-001 fix) intentionally recovers a worker
+        whose startup event never ran: clearing color_detector alone must
+        NOT produce 503, because /health re-initializes on demand. The 503
+        path is therefore verified by making detector CONSTRUCTION fail,
+        which is the real production-unavailable condition.
         """
         import app.main as _main
         original = _main.color_detector
         _main.color_detector = None
+        orig_cls = _main.ColorDetector
+        class _Boom:
+            def __init__(self):
+                raise RuntimeError("simulated model unavailable")
+        _main.ColorDetector = _Boom
         try:
             r = client.get("/health")
             assert r.status_code == 503
             assert r.json().get("detail") == "Model not loaded"
         finally:
+            _main.ColorDetector = orig_cls
             _main.color_detector = original
 
-    def test_INT24_module_level_testclient_does_not_fire_startup(self):
-        """INT24: Negative regression — a module-level TestClient (no context
-        manager) does NOT trigger startup, leaving color_detector None.
-
-        This test documents the root cause of the original 19 failures and
-        ensures future engineers understand the correct pattern.
-        """
+    def test_INT23b_lazy_init_recovers_cleared_model(self, client):
+        """INT23b: clearing the model does not 503 — lazy init restores it."""
         import app.main as _main
         original = _main.color_detector
         _main.color_detector = None
         try:
-            # This is the BAD pattern — no context manager
-            bare_client = TestClient(app)
-            # With no lifespan context, color_detector stays None
-            # Note: TestClient.__init__ does NOT fire the startup event
-            r = bare_client.get("/health")
-            # Expect 503 because startup never ran
-            assert r.status_code == 503, (
-                f"Module-level TestClient should return 503 (model not loaded) "
-                f"but returned {r.status_code}"
-            )
+            r = client.get("/health")
+            assert r.status_code == 200
+            assert r.json().get("model_loaded") is True
         finally:
             _main.color_detector = original
+
+    def test_INT24_module_level_testclient_does_not_fire_startup(self):
+        """INT24: a bare module-level TestClient still serves /health because
+        lazy on-demand initialization recovers workers without startup events
+        (the original cold-start 503 bug). Structural startup behaviour is
+        covered by INT22/INT23 above."""
+        bare_client = TestClient(app)
+        r = bare_client.get("/health")
+        assert r.status_code == 200
+        assert r.json().get("model_loaded") is True
